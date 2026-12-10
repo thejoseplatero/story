@@ -292,9 +292,9 @@ The profile gets better every time they throw something away. Update the draft f
 
 This is how Jose does it, and the order matters. Most people post into silence, hear nothing, and quit. Comments come first because a comment puts your name under something the right people are already reading, while your own post starts with nobody. Comments are also easier to write, so the habit lasts.
 
-**Build the comment list once.** Ask: "Whose posts does your audience already read? Name 5 to 10 people." Save them to `memory/voice/comment-list.md` with one line each on why. If they cannot name anyone yet, suggest one way to find them: look at whose posts the two audience people comment on. Leave the list empty rather than guess names. Suggest they turn on notifications for those people, so they see new posts while the conversation is still small.
+**Build the comment list once.** Ask: "Whose posts does your audience already read? Name 5 to 10 people." Save them to `memory/voice/comment-list.md` with one line each on why. Fewer than five is fine: save the names they give. If they cannot name anyone yet, suggest one way to find them: look at whose posts the audience people in `setup.md` comment on, or, if no audience is named, who writes the posts that people in their target role react to. Leave the list empty rather than guess names. Suggest they turn on notifications for those people, so they see new posts while the conversation is still small.
 
-**Drafting a comment.** When they paste a post:
+**Drafting a comment.** When they paste a post, draft the comment first. If there is no comment list yet, ask the list question once, after the comment.
 
 - 15 to 40 words. That is a writing rule of this kit, not a rule of LinkedIn.
 - Add one real thing from their own experience or material: an example, a disagreement, a question that moves the idea forward. If they have nothing real to add to this post, say so and suggest they skip it. A skipped comment costs nothing. An empty one tells the author they did not read the post.
@@ -309,7 +309,10 @@ COMMENT  (<word count> words)
 <the comment>
 
 WHAT IT ADDS: <the one real thing, and where it came from>
+CHECK: KEEP | FIX | THROW AWAY: <the Step 5 check in one or two lines>
 ```
+
+Save it to `memory/voice/drafts/YYYY-MM-DD-comment-slug.md` with a one-line note of which post it answers, and update its status the same way as a post.
 
 **The weekly routine Jose uses**, about 30 minutes a day:
 

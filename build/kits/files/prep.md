@@ -52,7 +52,7 @@ If it does not exist:
    - **Number on record**: the real number, or "none".
    - **What only you can add**: the one or two questions the resume does not answer, for example "What did you decide that someone else would have decided differently?" or "What was the number before?"
    - **Good for**: which kinds of questions it answers (leading people, a hard trade-off, a failure, working with engineering, a result).
-5. Write it to `memory/stories.md` with the redaction answer at the top, and say in one line: "I built your story bank from the resume, eight stories. It lives in memory/stories.md. Add to it any time." Then continue with the prep. Do not walk them through every story now.
+5. Write it to `memory/stories.md` with the redaction answer at the top, and say in one line: "I built your story bank from the resume, eight stories. It lives in memory/stories.md. Add to it any time." Then continue with the prep. Do not ask the "what only you can add" questions now: the sheet decides which stories this round needs, and those questions come right after it (see "After the sheet").
 
 If the person adds detail during any run ("the number before was 40%"), write it into `memory/stories.md` in their words, dated. That is how the bank gets better.
 
@@ -78,7 +78,8 @@ Do this if web search is available. If it is not, say so in one line, mark the s
 
 - **Reuse first, but recheck.** If `memory/briefs/` or an earlier prep file already holds a company read from the last 30 days, use it and only check for anything newer. Anything older than 30 days gets checked again before it goes on the sheet: postings close, people move, numbers get restated.
 - **A fact counts only if you opened the page.** A line seen only in a search result snippet, with a page that would not open, stays off the sheet, or goes in one line marked "seen in a search result only, not used". Never build a question to ask back on a fact you could not open.
-- **When sources disagree,** show both numbers with both links. Prefer the company's own figures to a percentage someone else calculated, and do not calculate one yourself unless you say so.
+- **When sources disagree,** show both numbers with both links. Prefer the company's own figures to a percentage someone else calculated, and do not calculate one yourself unless you say so. The same goes for where the company is based: if sources name different cities for the headquarters, write both with their links and never pick one. If the posting says where the team sits, quote it.
+- **The posting's date is not a company fact.** Write it as "posted on <date> per <source>" (the job board's published date, or "first seen <date>" if none is shown). If the same role shows up under an older link or date, say it was reposted. If it was posted more than about 60 days ago, write "possibly stale or evergreen": the role may be filled but still listed, or always open to collect applicants. Turn that into the honest concern question in Step 7.
 - **The company, in a quick read, not a full brief.** What they sell and to whom, in two sentences. Then three to five dated facts from the last six months that touch this role: results, launches, leadership changes, layoffs, outages, big bets. Each with a link and a date. A deeper company brief is a separate job; if a company-research tool is installed, point to it.
 - **The interviewer.** Search with their name plus the company. Read their public professional profile, company bio, talks, articles and interviews. Record: current title and team, how long in the role if a source says so, previous roles, what they have said in public about work. LinkedIn often blocks automated reading. If it does, say "LinkedIn could not be read" and ask the person to paste the visible profile text if they want it used. Never log in to anything.
 - **If you find nothing,** write "Nothing public found for this person. This read comes from the role only." That is a valid finding. Do not pad it.
@@ -179,7 +180,7 @@ Write it to `memory/prep/YYYY-MM-DD-company-round.md` (today's date, lowercase, 
 Interview: <day, date, time in their zone> (<time in your zone>). <length>. <format: video, on site, panel>. Or: "not booked yet. Ask for the time, length and format when the invite comes."
 Who: <name, title> (<link>). <Others, or "panel members not named yet">. Or: "not named yet. Ask the recruiter: <the line from Step 1>".
 Earlier rounds: <first round, or one line on what happened, with the file>.
-Prepared: <date>. Research: <done / NO RESEARCH>. Posting: <source / NO POSTING>.
+Prepared: <date>. Research: <done / NO RESEARCH>. Posting: <source, "posted on <date> per <source>", reposted or "possibly stale or evergreen" if true / NO POSTING>.
 
 ## The morning card
 - The real goal of this round: <one line>
@@ -201,7 +202,7 @@ What the posting says the team is missing: <quoted lines>
 Panel members not named: <the two most likely functions, taken from who the posting says this role works with, and the one thing each will listen for. Delete this line if everyone is named.>
 
 ## 3. The company, quick read
-<two sentences on what they sell. Three to five dated, linked facts that touch this role.>
+<two sentences on what they sell. Where they are based, with links (both cities if sources disagree). Three to five dated, linked facts that touch this role.>
 
 ## 4. Your opening, 90 seconds
 <draft>
@@ -240,20 +241,19 @@ If the round is a recruiter screen, add **The money question** after section 7: 
 
 ## The HTML prep sheet
 
-Also write `memory/prep/YYYY-MM-DD-company-round.html` from the same content and open it in their browser (macOS `open`, Linux `xdg-open`, Windows `start`). Close with the line "your prep sheet is open in the browser. Print it for the morning."
+Also write `memory/prep/YYYY-MM-DD-company-round.html` from the finished markdown, same content, same order, and open it in their browser (macOS `open`, Linux `xdg-open`, Windows `start`). If the markdown changes later, rebuild the HTML from it. Close with the line "your prep sheet is open in the browser. Print it for the morning."
 
-- One self-contained file. Google Fonts links are fine; everything else inline. No scripts.
-- The morning card comes first and fits on the top half of page one, large and readable at a glance. The rest follows in the same order as the markdown.
-- INFERENCE lines are visually different from facts (a mono label and a dashed left border), so the person can see at once what is known and what is guessed.
-- Every source is a real, clickable link.
-- Printable: `@page { margin: 18mm }`. In `@media print`: white background, no dot grain, no shadows, body about 10.5pt, tighter card padding. The morning card never splits and sits on page one. Long cards may split across pages, but a single story, table row, quote or inference line never does. Aim for about six printed pages. Links print with their address in small text.
-- It wears Build with Jose: paper #FBF6EF background with the subtle orange dot grain, ink #1A1B19, orange #E8502F accents, Literata (900) for headings, Hanken Grotesk for body, JetBrains Mono for labels, white cards with 3px ink borders and 8px offset shadows. A small "BUILD WITH JOSE" mono kicker in the header and joseplatero.com/build in the footer.
+- One self-contained file, no scripts. Google Fonts links are fine. Every source is a clickable link.
+- The morning card comes first, large, on the top half of page one, and never splits across pages.
+- Each INFERENCE line keeps its INFERENCE label in bold, so known and guessed look different in print too.
+- Print: `@page { margin: 18mm }`, white background, no shadows or background texture, body about 10.5pt. A story, a table row or an inference line never splits across pages.
+- On screen it wears Build with Jose: paper #FBF6EF, ink #1A1B19, orange #E8502F accents, Literata headings, Hanken Grotesk body, white cards with an ink border. "BUILD WITH JOSE" in the header and joseplatero.com/build in the footer.
 - Nothing on the sheet about how it was made: no mention of AI or Claude writing it. This rule is about the sheet, not the person. Their real AI experience, and AI skills the posting asks for, belong on the sheet like any other work.
 
 ## After the sheet
 
 - If `memory/applications.md` exists, append one dated line for this application with status "interview booked: <round>, <date>". Append, never rewrite earlier lines. If the file does not exist, skip this silently.
-- Close the open questions in the story bank. Every "before you tell it" line on the sheet is a place the interviewer is likely to push. Offer, one line: "Three of your stories are missing a detail only you know. Want to fill them now? Five minutes." If yes, ask them one at a time, write each answer into `memory/stories.md` in their words, dated, and update the sheet. If no, leave them on the sheet as homework.
+- Close the open questions in the story bank. Every "before you tell it" line on the sheet is a place the interviewer is likely to push. Offer, one line: "Three of your stories are missing a detail only you know. Want to fill them now? Five minutes." If yes, ask them one at a time, in the order the stories appear on the sheet (the lead story first, the reserve last), because the lead story is the one they will tell first. Questions for stories not on this sheet wait for a round that uses them. Write each answer into `memory/stories.md` in their words, dated, and update the sheet. If no, leave them on the sheet as homework.
 - Offer a rehearsal, one line: "Want to rehearse? I will play <name> for three questions." If yes: ask one question at a time, in the interviewer's likely style. After each answer, give feedback on specificity only: did it say what they did (not "we"), a decision, a real number or a clear "no number", and did it fit in about two minutes. Never comment on confidence or performance. Then say which story needs more work, and why.
 - Say once, plainly: "After the round, run /prep debrief <company>. The debrief is what makes the next round smarter."
 

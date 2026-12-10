@@ -127,9 +127,7 @@ Then say what happens next: run me each morning and I check the whole list.
 ## Mode 2: the Scout
 
 This is the daily run. Say one line before starting: a full run over the
-whole list takes 5 to 15 minutes, longer the first time. (If
-`.claude/skills/target-brief/SKILL.md` exists in this project, follow it too;
-a kit-only install does not have it and is missing nothing.) The contract:
+whole list takes 5 to 15 minutes, longer the first time. The contract:
 
 - Read the Profile first: Role queries, Where, Salary floor, Never. Skip any
   company, industry, level, or kind of work on the Never line: no news, no
@@ -179,16 +177,18 @@ a kit-only install does not have it and is missing nothing.) The contract:
 ## The list has two faces
 
 The markdown target list is the working file: Scout reads it every morning
-and edits it as things change. When the list is first written, and any time
-the person asks to "show my list", ALSO render it as a clean HTML page
+and edits it as things change. When the list is first written, every time
+the markdown list changes (a Careers fix, a scope answer, a company added or
+cut), and any time the person asks to "show my list", ALSO render it as a clean HTML page
 in the Build with Jose house style (paper #FBF6EF with orange dot grain,
 ink #1A1B19, orange #E8502F, Literata headings, Hanken Grotesk body,
 JetBrains Mono labels, white cards with 3px ink borders and offset
 shadows, "BUILD WITH JOSE" mono kicker, joseplatero.com/build in the
 footer), saved beside the markdown and opened in the browser, and say "your target
 list is open in the browser." The HTML is a view, never the source: edits
-happen in the markdown, then the view regenerates. Morning runs stay in
-chat; they are a glance, not a document.
+happen in the markdown, then the view regenerates. The morning report itself
+stays in chat and in the brief file; it is a glance, not a document. If that
+run changed the list, regenerate the view and say so in one line.
 
 ## Mode 3: the company read
 

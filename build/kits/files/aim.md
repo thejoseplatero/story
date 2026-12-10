@@ -87,6 +87,7 @@ Propose 8 to 12 candidates, so there is something to cut. Rank them. For each on
   - 3 = a near match confirmed open but wrong level or wrong city; or a role at their level that closed in the last six months, with a link.
   - 2 = the company is hiring product roles well below their level, or the only at-level signal is older than six months.
   - 1 = nothing found today.
+  - **Closed postings keep a date.** A closed posting often shows no date. Write "closed, seen <date>" with the date you saw it, and add any date the listing itself shows ("posted <date> per <source>"). A role you saw open on an earlier run keeps that date: "closed, seen open <date>". It counts for 3 only when one of those dates falls in the last six months; with no date but today's, it scores 2 and Evidence says "date unknown".
   - **One level up**: a matching role one level above the target (for example Staff or Principal when they target Senior) scores 4 when confirmed open, the same as one level below. Write "one level up" in Evidence. Ask once, with the other scope questions below, whether that level is in scope. Yes: add the title to Role queries, and it scores as at level. No: add the level to Never, and score that role as wrong level (3). Not answered: keep "one level up" and list the level in Open.
   - **Pay**: if the posting shows a pay range and the middle of the range is under the person's salary floor, write "posted range mostly under your floor" in Gap, with the range. Do not lower the Market score for it.
 - **Pull**: how much they want it. Leave it blank (`?`) and ask. Only they know.
@@ -115,7 +116,7 @@ Final list: 5 to 10. Rank by the total of the three scores, ties broken by Pull,
 ## Careers URL and role queries, for every company that stays
 
 - **Careers URL**: find the company's own careers page or job board (Greenhouse, Lever, Ashby, Workday), not an aggregator. Every company that stays gets its board checked once. A board you already read during research counts: mark it `(verified YYYY-MM-DD)` with the date you read it, and do not fetch it again. Fetch the boards you have not read yet. If one will not load or blocks automated reading, mark it `(unverified)` and put it under To check. If the page loads but you cannot read the roles (heavy script pages), write the URL, mark it verified, and note "roles load by script, check by hand or via the job board link".
-- **Role queries**: 2 to 5 titles per company, written the way that company's postings write them: "Senior Product Manager", "Vice President, Product", never "PM" or "VP Prod". Use titles you actually saw on that company's page when you have them. Include the level the person targets and one step either side only if the person agreed.
+- **Role queries**: 2 to 5 titles per company, written the way that company's postings write them: "Senior Product Manager", "Vice President, Product", never "PM" or "VP Prod". Use titles you actually saw on that company's page when you have them. Include the level the person targets and one step either side only if the person agreed. If the company's titles carry no level (just "Product Manager"), place the role from the posting's scope and the years it asks for, keep the company's own title in Watch for, and write in Evidence "level inferred from <years, scope>". Never present an inferred level as the company's.
 
 ## Write the list
 

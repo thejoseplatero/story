@@ -90,8 +90,9 @@ from there. Writing them is part of the work, not an offer: say in one
 line where they were saved and that "delete it" removes them. For
 anyone else's resume, nothing goes in `memory/`: write the record to the
 system temp folder and say it is not saved in the project. The page shows the FULL resume with the changes visible: rewritten
-passages carry a subtle highlight and a one-line margin note saying why
-("was: 'helped with the redesign'"), unchanged content sits unmarked. On
+passages carry a subtle highlight and a one-line note directly under the
+changed line saying why ("was: 'helped with the redesign'"), in the normal
+flow of the page, never positioned in the margin. Unchanged content sits unmarked. On
 screen it wears Build with Jose (paper, ink, orange, Literata headings,
 mono kicker) with a one-line legend for the highlights. In `@media print`
 the chrome, the highlights, and the notes all disappear and what prints is
@@ -134,14 +135,15 @@ the legend: a Build with Jose card that links back to the audit record
 this rewrite worked from ("From the audit: <link>", a relative link to the
 real file, for example ../audits/2026-12-09-audit.html) and summarizes every
 change in one line each, matching the highlights below. The person sees
-the whole delta at a glance instead of hunting margin notes. The block is
+the whole delta at a glance instead of hunting through the notes. The block is
 screen chrome: it never prints, and if no audit record exists the link is
 omitted rather than pointed at nothing.
 
 The standard print sheet, fixed by decision and not restyled per person:
 in print the record becomes Georgia serif on white, body around 12.5px
 with 1.5 line height, the name around 26px, section headings small Georgia
-in dark gray, plain small dark square bullets, roughly 14mm page margins.
+in dark gray, in the case the markdown uses (set `text-transform: none` in
+print, so screen capitals do not carry over), plain small dark square bullets, roughly 14mm page margins.
 No print-color-adjust anywhere (it drags screen styles into print), no
 colors, no chrome. Screen wears Build with Jose; print is this sheet,
 every time. Tune density to the content with the type scale, never by

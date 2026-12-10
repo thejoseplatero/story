@@ -96,9 +96,18 @@ remain.
 
 ## Inputs (ask, don't guess)
 
-1. Company name. Derive their real marketing site URL from it and confirm it with the user in one line before scanning; never scan a guessed domain silently.
+1. Company name. Derive their real marketing site URL from it. Never scan a guessed domain silently. If the posting or their careers page links to the site, it is not a guess: name it in the one confirm line below and start. Stop and wait for an answer only when the domain really is a guess (several regional sites, a similar name, no link found).
 2. The full job description. A posting URL counts as the natural way in:
-   fetch it, then confirm the role and company back in one line. If the fetch
+   fetch it, then confirm the role, company, and site to scan back in ONE
+   line, and keep working; the person can correct you. That line is the
+   only confirm before work starts. Ask nothing else unless the build cannot
+   go on without the answer. If the board loads its postings by script and
+   the fetch comes back empty, read the board's public feed instead:
+   Greenhouse `https://boards-api.greenhouse.io/v1/boards/<company>/jobs/<id>`,
+   Lever `https://api.lever.co/v0/postings/<company>/<id>`, Ashby
+   `https://api.ashbyhq.com/posting-api/job-board/<company>`, Workday the
+   `/wday/cxs/` JSON the board page itself calls. Never get around a block.
+   If the fetch
    fails, ask them to paste the whole thing, not a summary. Then trust only
    what the page actually displays. Job boards ship hidden template states
    in their HTML: a "this role has been filled" banner or an empty "no jobs
@@ -122,8 +131,10 @@ ships a broken element on a page you already sent.
 5. **The company's logo, as an image.** Get it yourself during the Phase 0
    scan: it is sitting in their site's nav or press page, so save it from
    there. Ask the candidate for it only if the scan cannot produce a clean
-   copy. Needed for Phase 0.5 below — never skip having it, and never reuse a
-   mark built for a different company's logo.
+   copy. Needed for Phase 0.5 below. Never skip having it, and never reuse a
+   mark built for a different company's logo. The logo is reference only: it
+   is used to design the candidate's mark, and it never appears on the pitch
+   page itself.
 
 **The candidate record comes from the real resume, never from memory.** Look
 before asking: the project's `memory/profile.md` and any resume file it names,
@@ -387,6 +398,10 @@ requirements:
    curve, and design-notes.md records the measured count. Never add loops a
    quiet brand would not run just to reach a number. A page that only
    animates on reveal is dead the moment the person stops scrolling.
+   A loop pauses while someone hovers or focuses an interactive component
+   it moves or sits on (`animation-play-state: paused` on `:hover` and
+   `:focus-within`): a moving button is hard to click. Under
+   `prefers-reduced-motion: reduce`, no ambient loop runs.
 2. **Full-JD coverage.** One section walks the ENTIRE posting, line by
    line, each line flagged with the receipt that answers it or the honest
    miss ("Every JD line, flagged"). This is where length comes from
@@ -455,7 +470,7 @@ Count the sections on the scanned product page nearest the role. The full
 build ships at least two-thirds that many sections; the draft at least
 half. A five-section page against a twelve-section brand fails the depth
 check no matter how good the five are. Long pages are how these brands
-build belief; a short page reads as a leaflet wearing their logo.
+build belief; a short page reads as a leaflet in their colors.
 
 ## Phase 0.5 — The candidate's mark (always required, always custom)
 
@@ -508,6 +523,14 @@ picture of their UI: a functioning rebuild. A chart that draws, a feed that
 updates, a cart that adds. This single component is where concept, brand,
 and motion meet, and it is the thing a hiring manager screenshots.
 
+**Made-up steps in a demo are labeled on the page.** A demo often shows a
+process the candidate ran when the record gives only its outline: a count
+of steps but not their names, a flow but not its screens. The filled-in
+parts are illustration. Say so on the page, next to the demo, in plain
+words ("Step names are illustrative. The count is real."), and in the
+source note in content.md. Nothing in a demo may read as the company's
+real product screen or as real data.
+
 ## The words live in content.md
 
 Every build writes `content.md` next to `index.html`, BEFORE the markup, and
@@ -542,7 +565,7 @@ layout or motion, and never overwrite a human edit with your own phrasing.
 - One focal object per viewport, especially in the hero. Satellite cards, floating chips, and toasts fighting the headline for attention get deleted, not rearranged into a smaller version of the same clutter.
 - No sticky-stack scrolling for content-dense sections; the trick only works when each panel is genuinely sparse enough to fit one viewport. If your content needs real reading time, let it scroll normally.
 - Overlays (offer takeovers, promo banners) should never push page layout around. Anchor them to a fixed edge, and open them on a real click or a real scroll-trigger — never as an unsolicited auto-popup that fires before the user has context.
-- In any "numbers you can check" section, the numbers must be the visually loudest element on the page, full stop. Watch CSS selector scoping here specifically — a selector meant for a caption can accidentally also match the big numeral inside it, silently shrinking the number you most wanted to be big. Verify computed font sizes of key numerals directly in the browser, don't trust the stylesheet by eye.
+- The type-size rule, stated once: the numbers in the "numbers you can check" section are the largest type on the page. Every other display line, the hero headline and the footer's closing statement included, is set smaller than them. A page with no numbers section gives the largest size to the hero headline. Watch CSS selector scoping here specifically. A selector meant for a caption can accidentally also match the big numeral inside it, silently shrinking the number you most wanted to be big. Verify computed font sizes of key numerals directly in the browser, don't trust the stylesheet by eye.
 - Decorative brand motifs (an arc, a glow, a texture) belong in padding/whitespace zones, never laid behind live text.
 - If the concept calls for light-colored cards on an otherwise dark page (product tiles, a cart drawer), that's a deliberate, sparing pop of light, not an accident of inconsistent theming.
 
@@ -572,7 +595,7 @@ visitor can land on or touch, and require a state for each:
 > inline and list links · the hero · **the footer** · back to top
 
 The footer is the reliable dead zone. Hold it to the hero's standard: a real
-closing statement at display size, structured columns, its own call to action, and
+closing statement at display size (below the numbers; see the type-size rule in Phase 3), structured columns, its own call to action, and
 at least one live or moving element. If the footer is the smallest type on the page
 and nothing in it responds to a cursor, the page is not done.
 
@@ -638,7 +661,7 @@ only when the person climbs the deployment ladder or asks for the pro layer.
 
 ## Phase 6 — Verify like QA, not like hope
 
-1. Browser pass at a narrow width (~390px) and a desktop width (~1280px): zero horizontal overflow (check via JS, `document.documentElement.scrollWidth - innerWidth`), no console errors, every interactive flow exercised end to end (add-to-cart through to a checkout link; a demo triggered through to its finished state; any dialog opened and closed).
+1. Browser pass at a narrow width (~390px) and a desktop width (~1280px): zero horizontal overflow (check via JS, `document.documentElement.scrollWidth - innerWidth`), no console errors, every interactive flow exercised end to end (add-to-cart through to a checkout link; a demo triggered through to its finished state; any dialog opened and closed). Check the narrow width with device emulation (a viewport setting in your automation, or the browser's device mode) or a real browser window made narrow. Headless Chrome has a minimum window size, so a headless screenshot at 390px can come back silently cropped from a wider layout and look broken when the page is fine. When a cropped headless image disagrees with the in-browser check, trust the browser check.
 2. Screenshot proof of each major section. If a preview pane is throttling and screenshots look stale or blank, fall back to asserting DOM state directly instead of trusting the pixels.
 3. With the pro layer: full `qa.mjs` green locally before every push; `--live` green after every deploy. Without it, the checks in this phase and Phase 6.5 are run by hand and recorded in design-notes.md.
 4. Read the whole page top to bottom once, as the actual recruiter would. Anything that makes you want to re-read it gets rewritten before you call it done.
@@ -646,7 +669,7 @@ only when the person climbs the deployment ladder or asks for the pro layer.
 ## Phase 6.5 — Design QA: side by side or it did not happen
 
 Before anything ships, screenshot the built page at desktop (1440) and mobile
-(390), full height, and put them next to the Phase 0 screenshots of the company's
+(390, emulated as Phase 6 says), full height, and put them next to the Phase 0 screenshots of the company's
 real site. Judge them as a pair:
 
 - Type scale and display ceiling within range of theirs.
@@ -670,7 +693,9 @@ against memory. Deployment happens only after this gate.
 The finished page carries nothing about how it was made: no kit credit, no
 course mention, no "brand measured from" notes, no scan dates, no AI mention.
 The candidate sends this to a hiring manager; every visible word must serve
-that reader. No placeholders either: run the pre-send check above. Where the
+that reader. No placeholders either: run the pre-send check above. No
+company logo: it was reference for the candidate's mark and never appears
+on the page, because it would suggest the company made or endorsed it. Where the
 record lives instead: design-notes.md and delight-inventory.md in the page
 folder, and the git log if there is a repo. The only exception is a
 demo page built for teaching, which carries a visible demo banner precisely

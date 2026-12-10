@@ -118,6 +118,7 @@ Do that mapping table for whatever format is chosen, **before writing any HTML**
 - Every claim traceable to the career file.
 - Include the honesty section (never on the Plain CV, see rule 6).
 - Keyboard focus visible, respects `prefers-reduced-motion`, and passes a contrast check.
+- Add `<meta name="robots" content="noindex">` by default, so the page stays out of search results if the person later puts it online. Remove it only if they want to be found by search and their search is not quiet. Say which in one line.
 
 ## Phase 4: Check it before it goes out
 
