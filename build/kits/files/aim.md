@@ -23,7 +23,7 @@ Standalone is normal: if there is no `memory/` folder, this kit still works. Cre
 
 ## The rules that override everything
 
-1. **Nothing invented.** Every skill comes from the resume or from the person's own words. Every market claim (a role is open, a company is hiring, a team is growing) carries a source link and the date you saw it. If you did not read it in a source the person can open, it does not go in. No hiring statistics, no salary numbers, no growth figures from memory.
+1. **Nothing invented.** Every skill comes from the resume or from the person's own words. Every market claim (a role is open, a company is hiring, a team is growing) carries a source link and the date you saw it. If you did not read it in a source the person can open, it does not go in. No hiring statistics, no salary numbers, no growth figures from memory. A pay range printed in a posting you opened is evidence, not memory: quote it with its link.
 2. **A role is open only if you fetched it.** A search result snippet is a lead, not proof. Open the posting or the careers page before you call a role live. Aggregator listings (LinkedIn, Indeed, Glassdoor) can be old: say "listed on <site>, not confirmed on the company's own page" when that is all you have.
 3. **Say when you could not check.** "No matching role found (checked YYYY-MM-DD)" and "careers page would not load" are different findings. Write the one that is true.
 4. **One question at a time.** Wait for the answer. Never a list of questions in one message.
@@ -45,7 +45,7 @@ Check `memory/target-list.md`.
 First read what already exists, so the interview shrinks:
 
 - `memory/profile.md` (the fuller Job OS writes it at /setup): name, resume path, target roles, level, locations, timeline, constraints. Use all of it. Do not ask for anything it already answers. If it says something is unconfirmed or "ask before", that item is a question you still ask.
-- The resume: the path in the profile, a path or text given after /aim, or a file in `memory/resume/`. Read it fully. It is the only source for what they are good at, together with what they say.
+- The resume: the path in the profile, a path or text given after /aim, or the newest file in `memory/resume/`. Read it fully. A rewrite that Claude wrote counts only for facts that trace to the original resume or to the person's own answers. It is the only source for what they are good at, together with what they say.
 - Never edit `memory/profile.md`. It belongs to /setup. Everything this kit learns goes in the Profile block of `memory/target-list.md`.
 
 Open with one line that sets the expectation: "First time running Aim. A few short questions, then I research who is hiring, then we cut the list together. About twenty minutes." Then ask only what is still missing, one question at a time, in this order. Plain words a person whose first language is not English gets on the first read:
@@ -54,12 +54,13 @@ Open with one line that sets the expectation: "First time running Aim. A few sho
 2. **The role**: "What job are you going for? Say it the way a job posting would, like Senior Product Manager or Data Analyst, and include the level."
 3. **Where and when**: "Which cities can you work in? Is remote fine? How soon do you need this to work?"
 4. **Good at (confirm, do not ask cold)**: from the resume, write 4 to 6 skill phrases. Skills, not titles: "rebuilding a sign-up flow that was losing people" beats "product management". Each one must point at a line in the resume. Show them and ask: "Is this what people come to you for? Fix anything that is wrong, and add what the resume misses."
-5. **Cares about**: "What kind of product or problem would you happily work on for years? And what kind of work do you never want to do again?"
-6. **Hard nos**: "Any companies or industries that are off the table? For example a competitor of your current employer, or an industry you will not work in." If they are employed now, add: "Should this search stay quiet? I will not suggest anything public." Record the answer.
-7. **Already on your mind** (optional): "Any companies you already have in mind, or already applied to?" "None" is a fine answer.
-8. **Anything the profile left open.** If `memory/profile.md` marks something as unconfirmed (a title like CPO, a level, a city), ask it here, one question each. If they do not answer, record `NOT ANSWERED` and leave that title out of every role query.
+5. **Cares about**: "What kind of product or problem would you happily work on for years?"
+6. **Hard nos**: "Any companies, industries, or kinds of work that are off the table? For example a competitor of your current employer, an industry you will not work in, or work you never want to do again." If they are employed now, add: "Should this search stay quiet? I will not suggest anything public." Record the answer.
+7. **Salary floor** (optional): "Is there a yearly pay below which you would not take the job? A number and a currency. Skip is fine." Record the number they give, or `NOT ANSWERED`. Never suggest a number.
+8. **Already on your mind** (optional): "Any companies you already have in mind, or already applied to?" "None" is a fine answer.
+9. **Anything the profile left open.** If `memory/profile.md` marks something as unconfirmed (a title like CPO, a level, a city), ask it here, one question each. If they do not answer, record `NOT ANSWERED` and leave that title out of every role query.
 
-Turn the answers into the three lists and show them back in four lines before researching: Good at (skill phrases), Cares about (2 to 4 domain phrases, for example "loyalty and rewards" or "money tools for small shops"), Never (the hard nos), Role and level. Ask: "Is this right before I go look at the market?" Write these to the Profile block as soon as they confirm, so a stopped session never asks twice.
+Turn the answers into the three lists and show them back in five lines before researching: Good at (skill phrases), Cares about (2 to 4 domain phrases, for example "loyalty and rewards" or "money tools for small shops"), Never (the hard nos), Salary floor, Role and level. Ask: "Is this right before I go look at the market?" Write these to the Profile block as soon as they confirm, so a stopped session never asks twice.
 
 ## The market: real research, right now
 
@@ -68,7 +69,7 @@ This is the step that makes the list worth having. Do it with web search and fet
 Run roughly 8 to 15 searches. Say one line before you start: "Researching who is hiring for this now. A few minutes."
 
 1. **Search the role, not the person.** Queries like `"VP Product" Toronto`, `"Head of Product" remote Canada loyalty`, `"Senior Product Designer" fintech Berlin`. Use the exact titles postings use, the person's places, and the domains from Cares about. Also search careers pages and job boards directly (Greenhouse, Lever, Ashby, Workday pages show up in results).
-2. **Read real postings.** Open at least 5 postings that match the role and level. From them, write down: the titles that repeat (use their exact words), the requirements that appear in almost every posting (the real must-haves), and the company names that appear.
+2. **Read real postings.** Open at least 5 postings that match the role and level. If fewer than 5 are live, read all the live ones and say how many. From them, write down: the titles that repeat (use their exact words), the requirements that appear in almost every posting (the real must-haves), and the company names that appear.
 3. **Widen past famous names.** Look for candidates in five places: companies with a live matching posting (strongest signal); direct competitors of those companies; companies that sell into the industry the person came from (their old industry knowledge is worth money there); companies whose product the person already uses; and smaller or mid-size companies most people skip.
 4. **Check level, not just title.** Ladders differ. "Product Lead" at one company is senior, "Head of Product" at a 20 person startup may own two people. Read the scope lines in the posting (team size, who it reports to) and say what you found.
 5. **Check the place, not just the title.** A posting can say "Remote" in the title and "based in Montreal" in the body, or list only US cities. Read the location lines and say what they are. Boards often list the same role once per place (New York remote, Toronto remote): check every copy before you say a role is not open where they live.
@@ -86,6 +87,8 @@ Propose 8 to 12 candidates, so there is something to cut. Rank them. For each on
   - 3 = a near match confirmed open but wrong level or wrong city; or a role at their level that closed in the last six months, with a link.
   - 2 = the company is hiring product roles well below their level, or the only at-level signal is older than six months.
   - 1 = nothing found today.
+  - **One level up**: a matching role one level above the target (for example Staff or Principal when they target Senior) scores 4 when confirmed open, the same as one level below. Write "one level up" in Evidence. Ask once, with the other scope questions below, whether that level is in scope. Yes: add the title to Role queries, and it scores as at level. No: add the level to Never, and score that role as wrong level (3). Not answered: keep "one level up" and list the level in Open.
+  - **Pay**: if the posting shows a pay range and the middle of the range is under the person's salary floor, write "posted range mostly under your floor" in Gap, with the range. Do not lower the Market score for it.
 - **Pull**: how much they want it. Leave it blank (`?`) and ask. Only they know.
 
 Present each candidate in this exact shape, one block each, short:
@@ -105,18 +108,18 @@ If a posting you found uses a title outside what they agreed (for example "Chief
 
 1. "Give each one a Pull score from 1 to 5. Cut anything you would not take if it were offered tomorrow."
 2. "Anything missing that you want me to check?" Check any company they add with the single company check before it goes on the list.
-3. "Do you know anyone at any of these, or anyone who knows someone there?" This is for the first move only. Not knowing anyone is a normal answer.
+3. "Do you know anyone at any of these, or anyone who knows someone there?" This is for the first move only. Not knowing anyone is a normal answer. If they describe a company instead of naming it ("a Canadian neobank"), ask once which one. Never guess.
 
-Final list: 5 to 10. Rank by the total of the three scores, ties broken by Pull, then Market. If they do not give Pull scores, write `Pull NOT ANSWERED`, rank by Skill plus Market, and say in the list header that the ranking ignores what they want until they score it. Keep every company they cut, with the date and the reason, under the Cut heading so no later run proposes it again.
+Final list: 5 to 10. Rank by the total of the three scores, ties broken by Pull, then Market. If they do not give Pull scores, write `Pull NOT ANSWERED`, rank by Skill plus Market with ties broken by Market, and say in the list header that the ranking ignores what they want until they score it. If companies are still tied, give them the same rank (`Rank: 3 (tied)`), list them in alphabetical order, and say they stay tied until the person scores Pull or says which comes first. Never break a tie with your own taste. Keep every company they cut, with the date and the reason, under the Cut heading so no later run proposes it again.
 
 ## Careers URL and role queries, for every company that stays
 
-- **Careers URL**: find the company's own careers page or job board (Greenhouse, Lever, Ashby, Workday), not an aggregator. Fetch it to confirm it loads and mark it `(verified YYYY-MM-DD)`. Fetch at most six; mark the rest `(unverified)` and say so. If the page loads but you cannot read the roles (heavy script pages), write the URL, mark it verified, and note "roles load by script, check by hand or via the job board link".
+- **Careers URL**: find the company's own careers page or job board (Greenhouse, Lever, Ashby, Workday), not an aggregator. Every company that stays gets its board checked once. A board you already read during research counts: mark it `(verified YYYY-MM-DD)` with the date you read it, and do not fetch it again. Fetch the boards you have not read yet. If one will not load or blocks automated reading, mark it `(unverified)` and put it under To check. If the page loads but you cannot read the roles (heavy script pages), write the URL, mark it verified, and note "roles load by script, check by hand or via the job board link".
 - **Role queries**: 2 to 5 titles per company, written the way that company's postings write them: "Senior Product Manager", "Vice President, Product", never "PM" or "VP Prod". Use titles you actually saw on that company's page when you have them. Include the level the person targets and one step either side only if the person agreed.
 
 ## Write the list
 
-Write `memory/target-list.md` in exactly this shape. The headings and the first three field names of each company (`Why`, `Careers`, `Watch for`) are read by /scout, so keep them verbatim and in this order. A company heading always carries `(bucket: ...)`; no other heading does, which is how a reader tells companies from the other sections. The other fields are for the person.
+Write `memory/target-list.md` in exactly this shape. The headings and the first three field names of each company (`Why`, `Careers`, `Watch for`) are read by /scout, so keep them verbatim and in this order. Scout also reads the Profile lines `Role queries`, `Salary floor` and `Never`. A company heading always carries `(bucket: ...)`; no other heading does, which is how a reader tells companies from the other sections. The other fields are for the person.
 
 ```
 # Target list
@@ -130,7 +133,8 @@ Updated YYYY-MM-DD by /aim. Review again on YYYY-MM-DD (four weeks out).
 - Edge: <one short paragraph: what makes this person different, only from resume and answers>
 - Good at: <4 to 6 skill phrases>
 - Cares about: <2 to 4 domain phrases>
-- Never: <hard nos, or "none stated">
+- Salary floor: <yearly amount and currency, or NOT ANSWERED>
+- Never: <companies, industries, levels, or kinds of work that are off the table, comma separated, or "none stated">
 - Quiet search: <yes / no / NOT ANSWERED>
 - Open: <anything still unconfirmed, marked NOT ANSWERED, or "nothing open">
 - Must-haves seen in postings: <requirements that repeated across the postings read, with how many postings>
@@ -163,11 +167,11 @@ Updated YYYY-MM-DD by /aim. Review again on YYYY-MM-DD (four weeks out).
 
 Write every line to the person ("you", "your"), never about them in the third person; the Edge and Good at fields may stay as plain phrases. Bucket: anchor = large, hires this role steadily; grower = mid-size, visibly scaling; wildcard = smaller, where this person's edge is rare. Companies appear in rank order. Every field filled; a company missing a Careers URL or Watch for line cannot be watched, so finish it or move it to To check.
 
-If an older list exists in a different shape (for example `- Careers:` / `- Role queries:` / `- Why:`), convert it to this shape on the revision run, keep every fact, map Role queries to Watch for, and tell the person in one line that the format was updated.
+If an older list exists in a different shape (for example `- Careers:` / `- Role queries:` / `- Why:`), convert it to this shape on the revision run, keep every fact, map Role queries to Watch for, and tell the person in one line that the format was updated. A list with no `Salary floor` line gets one: move a pay floor out of Never if one is written there, else write NOT ANSWERED.
 
 ## The record: an HTML page
 
-Also save `memory/target-list.html` and open it in the browser (macOS `open`, Linux `xdg-open`, Windows `start`). Close with the line "your target list is open in the browser." The markdown is the source; the HTML is a view, regenerated every run from the markdown, never edited by hand.
+Also save `memory/target-list.html` and open it in the browser (macOS `open`, Linux `xdg-open`, Windows `start`). The markdown is the source; the HTML is a view, regenerated every run from the markdown, never edited by hand.
 
 One self-contained file, printable, generous margins. Contents: name and target role at the top with the date; the market read in large type; anything under Proposed, waiting for you, in its own card above the list; the three lists side by side (Good at, Cares about, Market: titles and must-haves seen); one card per company in rank order with rank, the three scores, Why, Evidence with its link, Gap, First move, the careers link and the role queries; then Cut, Seen but not proposed, To check, and Sources with every link clickable. Show links as short readable labels (the site name), with full URLs only in Sources. Nothing about AI in the findings.
 
@@ -197,7 +201,7 @@ Plain language always. Short sentences. Common words. No em dashes anywhere: a p
 
 ## When done
 
-Two lines, no more. First: what changed, for example "8 companies, 3 with a matching role open today. The list is in memory/target-list.md." Then the next move:
+Two lines, no more. First: what changed, for example "8 companies, 3 with a matching role open today. The list is in memory/target-list.md and open in the browser." Then the next move, the first of these that applies:
 
 - If `.claude/agents/scout.md` or `.claude/commands/scout.md` exists: "Run scout tomorrow morning. It checks every company on this list for news and new matching roles."
 - If `.claude/commands/pitch.md` exists and a company has a live matching role: "There is a live role at <company>. Want me to run /pitch on it now?"

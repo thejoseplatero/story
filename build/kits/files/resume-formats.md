@@ -12,8 +12,9 @@ system. Do it for them, do not make them create files by hand:
    - Everything between FILE 2 markers -> .claude/skills/resume-formats/formats/CATALOG.md
    - Everything between FILE 3 markers -> .claude/skills/resume-formats/career.example.md
 3. Confirm in one line that it is installed. Then tell them the one thing to
-   try: "render my career as a pricing page" (it will build career.md with
-   them first, once).
+   try: "pick a resume format for <who will read it>", for example "for a
+   fintech hiring manager" (it reads their resume and audits first, then
+   asks only what is missing).
 
 Do not summarize the kit back at them and do not ask setup questions first.
 Install, confirm, and give them the one thing to try.
@@ -22,7 +23,7 @@ KIT CONTENT BELOW THIS LINE -->
 <<<FILE 1: .claude/skills/resume-formats/SKILL.md>>>
 ---
 name: resume-formats
-description: Turn one career file into any format, from a plain CV to an API reference, a pricing page, a museum retrospective or a playable arcade cabinet. Write your career once in career.md, then render it into whichever format fits the person you are trying to reach. Use when someone needs a resume, a portfolio piece, a leave-behind, a personal site, or a memorable artifact for a specific application.
+description: Turn one career file into any format, from a plain CV to an API reference, a pricing page, a museum retrospective or a playable arcade cabinet. Write your career once in memory/career.md, then render it into whichever format fits the person you are trying to reach. Use when someone needs a resume, a portfolio piece, a leave-behind, a personal site, or a memorable artifact for a specific application.
 ---
 
 # Resume Formats
@@ -31,16 +32,16 @@ Most people rewrite their whole career every time they need a different artifact
 
 This skill separates two things that usually get tangled:
 
-- **Your career data.** Facts, numbers, quotes, stories. Written once in `career.md`. Never changes for the audience.
+- **Your career data.** Facts, numbers, quotes, stories. Written once in `memory/career.md`. Never changes for the audience.
 - **The format.** The grammar of a familiar object: an API reference, a pricing page, a case study, a museum wall. Changes constantly.
 
 The insight the whole skill rests on: **a format is a borrowed grammar.** People already know how to read a pricing page. When your career arrives in that shape, they read it fluently and they remember it, because nobody else sent one.
 
 ## Before you start: fill in your own details
 
-- Your career file: `<CAREER_FILE>` (default `career.md`, made in Phase 0)
+- Your career file: `<CAREER_FILE>` (default `memory/career.md`, made in Phase 0)
 - Where built files go: `<OUTPUT_DIR>` (default `./out`)
-- Anything that must never be published: `<REDACTION_LIST>` (former employer client names, NDA'd projects, unannounced work)
+- Anything that must never be published: `<REDACTION_LIST>` (former employer client names, NDA'd projects, unannounced work). It lives in the career file's "Never publish" section, collected in Phase 0.
 
 ## Rules for Claude running this skill
 
@@ -49,11 +50,15 @@ The insight the whole skill rests on: **a format is a borrowed grammar.** People
 3. **Ask, do not guess.** If a format needs a fact the career file lacks, stop and ask one question. Do not fill the gap with a plausible sounding sentence.
 4. **Simple language.** Short sentences. This gets used by people whose first language is not English.
 5. **One file, standalone.** Every artifact is a single HTML file with inline CSS and JS. No build step, no dependencies, no external assets except fonts. It has to open by double clicking, forever.
-6. **Honesty section is not optional.** Every long format carries a place where the person names a real gap. It is the most persuasive part of any artifact and the first thing people try to cut.
+6. **Honesty section is not optional, except on the Plain CV.** Every other long format carries a place where the person names a real gap. It is the most persuasive part of those artifacts and the first thing people try to cut. The Plain CV never carries one: it is the document that gets submitted, and a submitted resume that critiques itself works against the person. Its gaps belong in the interview.
 
-## Phase 0: Build the career file (once, then reuse forever)
+## Phase 0: Build the career file (once, then keep it in step)
 
-If `<CAREER_FILE>` does not exist, make it before anything else. Ask these questions one at a time and wait for each answer. Do not move on until the person has answered.
+The career file lives at `memory/career.md`, beside the rest of the job search, never at the project root.
+
+If it does not exist, make it before anything else, and start from what earlier kits already saved. Read, if present: the newest `memory/resume/YYYY-MM-DD-rewrite.md` (else the resume named in `memory/profile.md`, else a resume file the person points to), the probe answers in `memory/audits/`, `memory/profile.md`, and `memory/stories.md`. Fill every part of the structure in `career.example.md` those sources answer, and note where each fact came from.
+
+Then ask only what the draft cannot answer, one question at a time, waiting for each answer. The full list is below; skip every question the draft already answers. Usually that leaves quotes, teaching, gaps not yet named, links, and what must never be published.
 
 1. Name, current title, current employer, and the one line you would use to describe what you do.
 2. For each role, most recent first: title, employer, dates, and what you were actually responsible for. Scope matters more than title, so ask for team size and budget or reach if they are known.
@@ -65,14 +70,17 @@ If `<CAREER_FILE>` does not exist, make it before anything else. Ask these quest
 8. Links: site, writing, LinkedIn, anything live.
 9. Anything that must never be published.
 
-Write it to `<CAREER_FILE>` in the structure shown in `career.example.md`. Then read it back and ask the person to correct anything wrong. **This file is the source of truth for every artifact after this.**
+Write it to `<CAREER_FILE>` in the structure shown in `career.example.md`, and say in one line that it is saved there. Then read it back and ask the person to correct anything wrong. **This file is the source of truth for every artifact after this.**
+
+**Keeping it in step with the resume.** The resume in `memory/resume/` is the document that gets submitted; the career file is the fuller record behind every format. At the start of every run, compare dates: if a rewrite in `memory/resume/` is newer than the career file, read it, show what it adds or changes, and update the career file once the person confirms. A new fact learned while building a format goes into the career file, and say that the resume does not have it yet (/rewrite can add it). This skill never edits the resume files.
 
 ## Phase 1: Pick the format
 
 Ask who the artifact is for and what happens after they see it. Then choose from `formats/CATALOG.md`. Match the format to the reader, not to the person's taste:
 
 - A recruiter with 40 applications open: the **plain CV**. Nothing clever. Clever loses here.
-- A hiring manager at a company you badly want: the **company-branded pitch page** (see the `target-employer` skill, which does this one properly).
+- A hiring manager at a company you badly want: the **company-branded pitch page**. That is the pitch kit's job (it installs at `.claude/skills/pitch/SKILL.md`; say "build my pitch page" plus the posting link). If it is not installed, say so.
+- A product designer's hiring manager: the **case study**, the grammar they already read in portfolios.
 - An engineering-heavy team: **API reference**, **terminal**, **status page**, **changelog**.
 - A product or business audience: **PR-FAQ**, **memo**, **battlecard**, **pricing page**, **ROI model**, **case study**.
 - A design or brand audience: **editorial monograph**, **museum retrospective**, **noir**.
@@ -108,7 +116,7 @@ Do that mapping table for whatever format is chosen, **before writing any HTML**
 - Mobile first. Most of these get opened on a phone from a link in a message.
 - Real content only. No lorem, no placeholder boxes, no "coming soon".
 - Every claim traceable to the career file.
-- Include the honesty section.
+- Include the honesty section (never on the Plain CV, see rule 6).
 - Keyboard focus visible, respects `prefers-reduced-motion`, and passes a contrast check.
 
 ## Phase 4: Check it before it goes out
@@ -150,8 +158,11 @@ person's career, pick another format.
 ### 1 · Plain CV
 For: recruiters with 40 tabs open, portals that want a PDF.
 Grammar: name, roles newest first, outcomes as bullets, education, done.
-Mapping: direct. No cleverness survives here, so bring none.
-Look: one clean sans, black on white, prints on two pages.
+Mapping: direct. No cleverness survives here, so bring none. No honesty
+section: this is the submitted document (rule 6).
+Look: if a rewrite exists in `memory/resume/`, the Plain CV is that resume:
+use its record and PDF, do not build a second plain resume. Otherwise one
+clean typeface, black on white, one column, prints on two pages.
 Risk: none. This is the format you always also have.
 
 ### 2 · One-pager
@@ -182,6 +193,9 @@ For: product and business audiences, Amazon-shaped orgs.
 Grammar: future press release announcing the hire, then the hard questions.
 Mapping: the FAQ carries the honesty section: "Has this person done X?" gets
 the real answer. Strongest questions are the ones a skeptic would ask.
+Quotes: only real, cited ones, or the person's own words labeled as theirs;
+never an invented executive or customer quote. Never name a real company as
+the hirer.
 Look: newswire plain, then document plain.
 Risk: low with PM audiences; explain-the-joke risk elsewhere.
 
@@ -189,7 +203,8 @@ Risk: low with PM audiences; explain-the-joke risk elsewhere.
 For: consultants, agencies, senior ICs.
 Grammar: situation, constraint, approach, result, what I would do differently.
 Mapping: one role or project told fully; numbers where they exist.
-Look: editorial with pull-quotes from real testimonials.
+Look: editorial with pull-quotes from real testimonials; if there are none,
+the person's own words labeled as theirs, or no quote.
 Risk: none.
 
 ### 7 · Battlecard

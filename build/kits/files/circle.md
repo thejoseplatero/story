@@ -29,7 +29,15 @@ Standalone is normal. If there is no `memory/` folder, this kit still works: cre
 
 Get today's date from the system (`date +%F`) at the start of every run. Never guess it. Every "how long ago" comes from that date, in whole weeks, rounded down.
 
-Every reply below has a fixed shape. Use it exactly, starting with the first word shown. In Add and Draft only, add at most one extra line, and only for a real risk the user should know about (for example, the thing they promised to send contains their employer's internal work). Say a risk once; do not repeat it in the review or a pull up. No commentary, no restating what you just wrote.
+People rarely remember the exact day. Approximate dates are normal. Store what the user gave, never a made-up day:
+
+- A month only ("met in November"): write `2026-11`. To count from it, use the 15th of that month.
+- A rough day ("about two weeks ago", "early October"): write `about 2026-11-25`, your best day from their words.
+- No date at all: write `unsure`.
+
+Any date worked out from an approximate one is also approximate: write `about` in front of it (`Next: about 2026-12-27`, "about 12 weeks quiet"). A loose cadence like "we talk every few weeks" is fine: write `Every: about 4 weeks`.
+
+Every reply below has a fixed shape. Use it exactly, starting with the first word shown. In Add and Draft only, add at most one extra line, and only for a real risk the user should know about (for example, the thing they promised to send contains their employer's or a former employer's internal work, or other people's personal messages). Say the risk at Add. If the risk is about something the user will send, say it again in the Draft that sends it, because that is the moment it matters. Do not repeat it in the review or a pull up. No commentary, no restating what you just wrote.
 
 ## First run
 
@@ -73,10 +81,10 @@ Field rules:
 - `Who`, `Cares about`, `Last touch`, `Next` are read by other Job OS commands (/start). Keep those four names exactly.
 - Write only what the user said. If they did not say it, the field says `unsure`. "Young daughter, age unsure" is right. A plausible guess is wrong.
 - `I owe`: small promises the user made. `nothing` when clear. Unkept small promises are the fastest way a relationship goes cold.
-- `Knows I am looking`: `yes`, `no`, or `unsure`. Only `yes` lets a draft mention the search. If `memory/profile.md` says the search is confidential, that means: never to anyone marked `no` or `unsure`. Someone marked `yes` already knows, so a draft to them may mention it when it fits.
+- `Knows I am looking`: `yes`, `no`, or `unsure`. Only `yes` lets a draft mention the search. If `memory/profile.md` says the search is confidential, that means: never to anyone marked `no` or `unsure`. Someone marked `yes` already knows, so a draft to them may mention it when it fits. A recruiter who talked with the user about a role counts as `yes`.
 - `Private`: anything said in confidence, and any sensitive health, family, money, or immigration detail. It stays for memory. It never goes into a draft, a log line, a summary, or any other file. Ordinary life news the person shared openly (kids starting school, a marathon, a move) is not private: it goes in `Cares about` or `Last talked about`, and a draft may mention it lightly. When unsure which it is, put it in `Private` and ask.
 - `Every`: how often it makes sense to be in touch with this person. Default `6 weeks` when the user does not say. A former close colleague might be 3 months. Someone who went quiet: 3 months.
-- `Next`: a date and what would make it worth reaching out. `Next` date = `Last touch` date + `Every`. Two exceptions: if something is owed, `Next` is within a week of today, because a promise does not wait for the cadence; if something real is coming sooner (a new job, a launch), use that date.
+- `Next`: a date and what would make it worth reaching out. `Next` date = `Last touch` date + `Every`. If `Last touch` is `unsure`, `Next` is `unsure` too. Two exceptions: if something is owed, `Next` is within a week of today, because a promise does not wait for the cadence; if something real is coming sooner (a new job, a launch), use that date.
 - `Log`: append only. Never rewrite or delete old log lines, except when removing a person completely.
 
 ## Route by intent from $ARGUMENTS
@@ -106,7 +114,7 @@ I owe: ...
 Next: 2026-08-25, send the target list.
 ```
 
-Leave out any line that is `unsure` or `none`. Then the one optional risk line, if any. Then ask at most two short questions, only about things that are missing and would make a future message better: what they care about, what was promised, whether they know the user is looking. If the entry is already useful, ask nothing. Never ask for things the user would have to look up.
+Leave out any line that is `unsure` or `none`, except `Next`: if there is no `Last touch` and nothing owed, write "Next: unsure. When did you last talk?" Then the one optional risk line, if any. Then ask at most two short questions, only about things that are missing and would make a future message better: what they care about, what was promised, whether they know the user is looking. If the entry is already useful, ask nothing. Never ask for things the user would have to look up.
 
 If the person is already in the file, update their block instead of adding a second one, append a log line, and say "Updated" instead of "Added".
 
@@ -128,14 +136,18 @@ Worth a message
 Quiet, nothing real to say yet
 - Mei Chen, 12 weeks quiet. Wait. A reason would be: news about her clinic project.
 
+No date on file
+- Rana Saleh. When did you last talk? A month is enough.
+
 Everyone else is in touch recently enough.
 ```
 
 Rules:
 
 - "You owe" comes first, always, whatever the dates say. Overdue or not, a promise is a reason.
-- "Worth a message" needs a real hook from the entry: something they care about, something they are working on, a promise, a question the user can genuinely ask about their work. At most three names. Three real messages is a good week.
+- "Worth a message" needs a real hook from the entry, by the same test as Draft (below). At most three names. Three real messages is a good week.
 - Someone is overdue but there is nothing real to send: they go in "Quiet, nothing real to say yet" with the word "Wait" and one line on what would change that. Overdue is not a reason by itself.
+- Anyone with `Last touch: unsure` goes under "No date on file", never guessed into another section. One line each, asking when they last talked.
 - If nobody is due and nothing is owed, say so in one line: "Nobody is due this week. Nothing to send." That is a good result, not a failure.
 - Each line: name, how long it has been in weeks, the hook in plain words. No scores, no counts of replies, no percentages.
 - If `memory/briefs/` exists, check the newest brief for a company where someone in the circle works. That is a hook. Say it came from the brief so the user can check it.
@@ -168,6 +180,8 @@ Something real is one of these, and it must be in the entry or in what the user 
 - Something for them: an article, a tool, an introduction, a piece of news they would want, connected to what they care about or work on.
 - A congratulations on something that really happened.
 - A genuine question about their work that the user actually wants answered.
+- An update on something they helped with: the user acted on their advice.
+- For someone the user knows well (a friend, a former colleague): a genuine question about life news they shared openly with the user, like a new baby, a move, or a race. It must be in `Cares about` or `Last talked about`, never in `Private`. Someone met once does not count.
 
 The weekly review uses this same test. A question about a project in `Working on` counts as real when the person has been quiet longer than `Every`: "how did the booking flow rebuild go?" is a fine message to an old colleague. If the review put someone under "Worth a message", the draft delivers that hook. It never says wait for a hook the review already called real.
 
@@ -182,6 +196,8 @@ Draft for Priya. Rewrite it in your own words before you send it.
 Built on: the promise from 2026-07-14 and her onboarding project.
 Before you send: add the list. I did not attach anything.
 ```
+
+If a risk from Add is still open for the thing being sent, add it to the "Before you send" line in one sentence. For example: "The guidelines doc was written for your former employer. Check that it holds nothing internal before you send it, or send your own summary instead."
 
 **If there is nothing real**, the answer is wait. Reply in exactly this shape:
 
@@ -257,12 +273,13 @@ Which rooms were worth it. One row per event, filled the same night.
 |---|---|---|---|---|---|
 ```
 
-The four types:
+The five types:
 
 - **Practitioner**: peers doing the job. Best for honest answers about what teams are really like.
 - **Industry**: panels and industry nights. Hiring managers come. More useful, less warm.
 - **Workshop**: the user is seen doing the work, which counts for more than being seen networking.
 - **Community**: newcomer and affinity groups. Warm, high trust, often overlooked.
+- **Expo**: trade shows and conference floors with vendor booths. Most people there are selling. Useful for seeing who is in the market, rarely for real conversations.
 
 **Add a room** ("room: Toronto Product Meetup last night, mostly mid-level PMs, met Priya and Dan, would go again"): add the row, keeping the table in date order. Pick the type from what they said. `Again?` is `yes`, `no`, or `maybe` plus a few words; if they did not say, write `unsure`. Reply in exactly this shape:
 
@@ -270,6 +287,8 @@ The four types:
 Added: 2026-12-08, Toronto Product Meetup, Practitioner. Again: yes.
 Met Priya and Dan. Priya is in your circle. Add Dan?
 ```
+
+If the user gives two rooms at once, add both rows and write one "Added" line per room, then the "Met" lines.
 
 If `Again?` is `unsure` or you had to guess the type, add one question line at the end: "Would you go again? I marked it Practitioner, say if that is wrong." Nothing else.
 

@@ -14,14 +14,14 @@ Install, confirm, and give them the one thing to try.
 KIT CONTENT BELOW THIS LINE -->
 ---
 name: pitch
-description: Build a world-class, company-branded landing page pitching a candidate for a specific job posting. Inputs are a full live scan of the company's site, the job description, the candidate's record, and the company's logo. Output is a standalone repo deployed to GitHub Pages (and optionally a custom domain via FTP), noindexed, markdown-editable, gated by its own automated QA suite. Use when someone is applying somewhere and wants a version "for them."
+description: Build a world-class, company-branded landing page pitching a candidate for a specific job posting. Inputs are a full live scan of the company's site, the job description, the candidate's record, and the company's logo. Output is one local page folder (index.html plus content.md for the words) that opens in the browser, noindexed and editable by the person. Publishing (a GitHub Pages repo, optionally a custom domain) and an automated QA suite are optional layers added only when asked. Use when someone is applying somewhere and wants a version "for them."
 ---
 
 # Target Employer
 
 One company, one role, one page that sells the candidate the way the company sells its own product. Not a template swap: a recruiter should open it and feel it was built specifically for their brand, using their own product's mechanics as the organizing metaphor.
 
-Two full worked examples, built with this exact skill, are linked in the README. Read them before building a new one — their `design-notes.md` files and git logs are a record of every mistake already made once, so you don't repeat it.
+Three finished pages built with this skill are live: joseplatero.com/pointclickcare, joseplatero.com/affirm, and joseplatero.com/thomsonreuters. Open them before building a new one, if a browser is available. Look for: the concept carried into the nav and floating chrome, the section that walks every line of the posting, separate rooms for numbers, quotes, and evidence, headings named in the product's own language, the honest gap shown in the open, the slow always-running motion, and the candidate's mark in the nav echoing that company's logo. The exemplar anatomy below names the same five things in words, so the build still works if the pages cannot be opened.
 
 ## First run: Claude interviews you. Nobody edits this file.
 
@@ -69,8 +69,8 @@ their look with the candidate mapped to the posting and the honest gap named,
 opened locally in the browser. Label it a draft. It is real enough to see the
 idea and light enough for a classroom.
 
-**The full build: for when a real application is on the line, 30 to 45
-minutes.** The browser brand scan with signature moves, the custom mark, the
+**The full build: for when a real application is on the line. Plan on two
+to three hours, longer on a large site; say so when it starts.** The browser brand scan with signature moves, the custom mark, the
 working interactive element, and the side-by-side design QA. One page, one
 folder, opens locally; publish via the deployment ladder when they want a
 link. Never start it without saying so.
@@ -145,7 +145,7 @@ Walk all of it:
 - Open 1-2 secondary pages (a product or category page, a "how it works" page) and any mega-menu
 - Extract measured tokens via JS in the page: computed colors, font-family, border-radius on buttons/panels, nav treatment. If browser tooling is blocked on a domain, fall back to `curl -A "Mozilla/5.0" <url>` plus grepping their live CSS bundles for hex colors, font-family, and border-radius — real measured values beat a guess every time.
 - Capture their copy voice as a formula (benefit headline + one concrete sub + one verb-first CTA + numbers as proof — or whatever their actual pattern is)
-- Write everything to `design-notes.md` in the new repo. This file is the contract for every later edit; "vibes" are not a reference, and neither is memory of what a *different* company's brand looked like.
+- Write everything to `design-notes.md` in the page folder. This file is the contract for every later edit; "vibes" are not a reference, and neither is memory of what a *different* company's brand looked like.
 
 ### The deep scan protocol. Six stages, instruments named, run in order.
 
@@ -166,7 +166,31 @@ Chrome they already have. NEVER install the full `playwright` package; it
 downloads entire browsers and the person did not sign up for that. If npm
 or Chrome is missing, drop a rung without drama; the protocol's other
 stages still run on rung two, just with the motion numbers recovered from
-frame diffs instead of getAnimations().
+frame diffs instead of getAnimations(). If the session has a built-in
+browser (the desktop app's browser pane) or a browser extension, that is
+rung one too, and it needs no install.
+
+**When a rung fails, use this fallback order and write each drop in
+design-notes.md.**
+- **Headless Chrome hits a bot block** (a challenge page, a "What happened?"
+  page, a 403). Never work around a block: no stealth plugins, no faked
+  browser fingerprints, no retry loops. Move to a real browser the person
+  can see (the built-in browser pane or their own Chrome), which loads the
+  site as an ordinary visit. If that is blocked too, read only the public
+  CSS bundles with curl, label the build a draft, and say so.
+- **The browser pane is shared, or will not screenshot a background tab.**
+  Do not fight for the screen. Take the screenshots you can while the tab
+  is in front, then read the rest from the page itself: computed styles,
+  `getAnimations()`, transition and `@keyframes` rules, and `:hover` rules
+  from the stylesheets. These stand in for the timed entrance frames in
+  Stage 3 and the hover shots in the evidence pack. Declare what was read
+  instead of seen.
+- **The brand fonts are licensed** (most paid faces are). Never copy the
+  font files onto the page. Pick a named free look-alike with an open
+  license that matches the letterforms you zoomed on in Stage 4, and record
+  the substitution in design-notes.md: the real face, the stand-in, and why
+  it was chosen. Tell the person at handoff that it is the closest free
+  match, not the real face.
 
 **Stage 2, multi-page census.** Minimum four pages: the homepage, the
 product page closest to the ROLE, one content page (blog, research, docs),
@@ -224,7 +248,7 @@ display heading on the work index. Same brand. The posting page showed none of i
 ### The scan produces artifacts, or it did not happen.
 
 Prose impressions get skipped under time pressure; files with minimums cannot
-be. A full build's Phase 0 is not complete until these exist in the repo:
+be. A full build's Phase 0 is not complete until these exist in the page folder:
 
 1. **`design-notes.md`** — the measured tokens (already required below).
 2. **`delight-inventory.md`** — MINIMUM 12 entries across all 6 categories,
@@ -276,8 +300,9 @@ shows. Capture in the browser and record in `design-notes.md`:
 - **Display type ceiling.** The largest heading anywhere on the site, not on the
   posting page.
 
-Then build to that level. A restrained brand still earns motion; restraint means
-one curve and few effects, not zero. If the scan finds video and the page ships
+Then build to that level. The measured level wins over any motion count
+elsewhere in this file (see the ambient layer below). A restrained brand still
+earns motion; restraint means one curve and few effects, not zero. If the scan finds video and the page ships
 with none, the scan was decoration.
 
 ### Name the signature moves, then steal one whole.
@@ -353,11 +378,15 @@ The two reference pages were deep-scanned like any brand, and five things
 separate them from every page that came back "too short." All five are
 requirements:
 
-1. **The ambient layer.** At least three subtle infinite loops running at
-   all times (measured on Affirm: seven, at 5-40s periods: a floating
-   phone, a glowing chip, breathing arcs, marquee lanes, a nudging dock).
-   A page that only animates on reveal is dead the moment the person stops
-   scrolling. Slow, quiet, always moving.
+1. **The ambient layer.** Subtle infinite loops running at all times
+   (measured on Affirm: seven, at 5-40s periods: a floating phone, a
+   glowing chip, breathing arcs, marquee lanes, a nudging dock). The count
+   scales with the brand: count the always-running loops on the scanned
+   site. If it runs three or more, the page runs at least three. If it
+   runs fewer, the page runs at least one, slow and in their dominant
+   curve, and design-notes.md records the measured count. Never add loops a
+   quiet brand would not run just to reach a number. A page that only
+   animates on reveal is dead the moment the person stops scrolling.
 2. **Full-JD coverage.** One section walks the ENTIRE posting, line by
    line, each line flagged with the receipt that answers it or the honest
    miss ("Every JD line, flagged"). This is where length comes from
@@ -409,6 +438,16 @@ person's shopping list: the photos to take, the clip to record, the two
 quotes to request. A page that omits the sections instead teaches them
 their record is thin; a page that stages the sections teaches them what to
 go collect.
+
+**Placeholders never leave the folder. The pre-send check.** Mark every
+placeholder with a `data-placeholder` attribute when you build it. Before
+the person sends the link, publishes, or deploys, and at handoff, search the
+page for `data-placeholder` and for the word "placeholder". Each hit is
+either filled with the real photo, clip, or quote, or removed (or hidden with
+the `hidden` attribute). A section left with no real content is removed
+whole. The page is never sent with a placeholder tile, quote card, or video
+frame on it. Tell the person at handoff that this check exists and that you
+run it before any publish step.
 
 ## The depth check has a number
 
@@ -472,7 +511,9 @@ and motion meet, and it is the thing a hiring manager screenshots.
 ## The words live in content.md
 
 Every build writes `content.md` next to `index.html`, BEFORE the markup, and
-the page is assembled from it. One block per page section, in page order,
+the page is assembled from it. This is the only content system at every
+speed, the pro layer included: no `content/` folder, no template, no build
+script. One block per page section, in page order,
 holding the EXACT words that appear on the page: heading, body, labels,
 numbers, button text. Under each block, a one-line source note saying where
 each claim came from (resume line, interview answer, or the posting). Not a
@@ -509,6 +550,9 @@ layout or motion, and never overwrite a human edit with your own phrasing.
 
 Prose advice gets skimmed. A standard holds only when it is a failing test. Three
 rules make that work:
+
+At full-build speed, run these checks by hand in the browser and record the
+results in design-notes.md. The pro layer encodes them in `qa.mjs`.
 
 **1. The scan is the spec. Assert measured values, not the existence of a value.**
 Never write a test that asks "is there an easing curve." Write the number the scan
@@ -562,10 +606,14 @@ default. Record where the subject sits in the asset manifest.
 
 ## Phase 5 — Engineering skeleton
 
-- Own standalone public repo, `<GITHUB_USERNAME>/<company-slug>` — **not** buried inside another project's repo. Public repo visibility is fine (repo visibility and search-engine indexability are two different axes — see the noindex point below); if there's ever doubt about whether to make a specific repo public or private, ask, don't assume the last answer still applies to a new company.
+Every build, at every speed, is one local folder that opens from disk. The
+repo, the QA script, and deployment below are the optional layer: they run
+only when the person climbs the deployment ladder or asks for the pro layer.
+
+- **When publishing (ladder rung two or three):** own standalone public repo, `<GITHUB_USERNAME>/<company-slug>` — **not** buried inside another project's repo. Public repo visibility is fine (repo visibility and search-engine indexability are two different axes — see the noindex point below); if there's ever doubt about whether to make a specific repo public or private, ask, don't assume the last answer still applies to a new company.
 - Add `<meta name="robots" content="noindex, nofollow, noarchive">` to the page. **Do not** also add a root `robots.txt` `Disallow` for this path — a `Disallow` blocks crawlers from ever fetching the page at all, which means they never get to read the `noindex` tag either, and that combination can paradoxically produce a bare, snippet-less search result if the link ever leaks elsewhere. `noindex` alone, with crawling allowed, is the correct combination. No Open Graph tags, so no rich link-preview card encourages wider sharing.
-- Content pipeline: prose lives in `content/*.md` files (raw HTML fragments, not literal markdown prose), structure lives in `template.html` with `<!--content:token-->` markers, and a small zero-dependency `scripts/build.mjs` stitches them into `index.html`. Verify a byte-identical round trip before the first commit.
-- `scripts/qa.mjs`, zero dependencies, checking at minimum: noindex present (critical section, checked first), document integrity (balanced tags, unique ids), CSS integrity (brace balance, no orphaned top-level declarations, load-bearing selectors present), the page's own structural/design rules from Phase 3 (encode every one as a failing test, so a regression is caught automatically instead of relying on someone noticing), accessibility (`rel=noopener` on external links, `prefers-reduced-motion` respected), responsive breakpoints present, `node --check` on all inline JS, brand/copy rules from Phase 4, and a `--live` mode that fetches the deployed URL(s) and checks for 200 status, byte-for-byte parity with the local build, and continued `noindex` presence.
+- Words: `content.md`, as described above. No other content pipeline.
+- **Pro layer only:** `scripts/qa.mjs`, zero dependencies, checking at minimum: noindex present (critical section, checked first), document integrity (balanced tags, unique ids), CSS integrity (brace balance, no orphaned top-level declarations, load-bearing selectors present), the page's own structural/design rules from Phase 3 (encode every one as a failing test, so a regression is caught automatically instead of relying on someone noticing), accessibility (`rel=noopener` on external links, `prefers-reduced-motion` respected), responsive breakpoints present, `node --check` on all inline JS, brand/copy rules from Phase 4, and a `--live` mode that fetches the deployed URL(s) and checks for 200 status, byte-for-byte parity with the local build, and continued `noindex` presence.
 - Any count-up animation driven by `requestAnimationFrame` needs a `setTimeout` fallback to its final value — rAF silently pauses in backgrounded/occluded browser tabs, which can leave a number stuck at 0 for anyone who isn't looking at the tab the instant it entered view.
 - **Deployment is a ladder, and the build never blocks on it.** Ask what they
   have before assuming anything:
@@ -586,13 +634,13 @@ default. Record where the subject sits in the asset manifest.
   The page itself must be built so every rung works: one folder, relative
   paths, no build step, so the same files open from disk and serve from
   Pages identically.
-- Commit per logical phase, with commit messages that explain *why*, not just *what*. Push only once `qa.mjs` is fully green.
+- When there is a repo: commit per logical phase, with commit messages that explain *why*, not just *what*. Run the placeholder pre-send check before every push, and with the pro layer push only once `qa.mjs` is fully green.
 
 ## Phase 6 — Verify like QA, not like hope
 
 1. Browser pass at a narrow width (~390px) and a desktop width (~1280px): zero horizontal overflow (check via JS, `document.documentElement.scrollWidth - innerWidth`), no console errors, every interactive flow exercised end to end (add-to-cart through to a checkout link; a demo triggered through to its finished state; any dialog opened and closed).
 2. Screenshot proof of each major section. If a preview pane is throttling and screenshots look stale or blank, fall back to asserting DOM state directly instead of trusting the pixels.
-3. Full `qa.mjs` green locally before every push; `--live` green after every deploy.
+3. With the pro layer: full `qa.mjs` green locally before every push; `--live` green after every deploy. Without it, the checks in this phase and Phase 6.5 are run by hand and recorded in design-notes.md.
 4. Read the whole page top to bottom once, as the actual recruiter would. Anything that makes you want to re-read it gets rewritten before you call it done.
 
 ## Phase 6.5 — Design QA: side by side or it did not happen
@@ -617,19 +665,20 @@ with their colors?** If yes, it fails, no matter how many checks passed. Fix,
 re-shoot, compare again. The comparison happens against screenshots, never
 against memory. Deployment happens only after this gate.
 
-## The page ships clean. Provenance lives in the repo, never on the page.
+## The page ships clean. Provenance lives in the folder, never on the page.
 
 The finished page carries nothing about how it was made: no kit credit, no
 course mention, no "brand measured from" notes, no scan dates, no AI mention.
 The candidate sends this to a hiring manager; every visible word must serve
-that reader. Where the record lives instead: design-notes.md and
-delight-inventory.md in the repo, and the git log. The only exception is a
+that reader. No placeholders either: run the pre-send check above. Where the
+record lives instead: design-notes.md and delight-inventory.md in the page
+folder, and the git log if there is a repo. The only exception is a
 demo page built for teaching, which carries a visible demo banner precisely
 because it is NOT a real application.
 
 ## Phase 7 — Log it
 
-Keep one running ledger file (e.g. `job-applications.md`) with one line per page built: date, company, role, repo + live URL(s), status. Chat history is not a durable record — the ledger is.
+Append one dated line per page built to `memory/applications.md` (create it if it does not exist): date, company, role, posting link, page folder or live URL, status. The other kits (tailor, prep, offer) read and write the same file, so use that name exactly. Chat history is not a durable record — the ledger is.
 
 ## What this skill is not
 

@@ -15,13 +15,13 @@ KIT CONTENT BELOW THIS LINE -->
 
 The Resume Rewrite. The audit said what is wrong; this is where the resume actually gets better. Built on one rule: everything written comes from the person, nothing comes from thin air.
 
-Input: a resume (file path or pasted text in $ARGUMENTS, else the one from `memory/profile.md`, else ask).
+Input: a resume (file path or pasted text in $ARGUMENTS, else the newest `memory/resume/YYYY-MM-DD-rewrite.md`, else the one named in `memory/profile.md`, else ask).
 When more than one resume-like file is visible (a demo one-pager, an old
 version, a tailored copy, the full CV), never pick silently: name the
 candidates with their dates and lengths, defaulting to the fullest recent
 one, and confirm. Then say which source this rewrite used, in the first
 line of the conversation. A rewrite of the wrong source is thin in ways no
-later rule can catch. If an audit for this resume exists in this conversation or `memory/audits/`, start from its three fixes. If not, run the /audit rubric first and show the short version.
+later rule can catch. If an audit for this resume exists in this conversation or `memory/audits/`, start from its three fixes and its probe answers. Anything the probe already answered is material: use it as given and never ask it again. If not, run the /audit rubric first and show the short version.
 
 Standing alone is normal. If /audit is not installed here, do not send the person off to get it: read the resume yourself, form the three biggest fixes with the same honesty rules that govern everything below, show them in short form, and proceed. This kit never requires another kit.
 
@@ -29,7 +29,7 @@ Say up front, before the first question: "This is the slow kit. Twenty to forty 
 
 Then work, in this order:
 
-**1. The interview, one question at a time.** Every vague bullet the audit flagged becomes a question: "what did you actually do on the redesign?", "how big was that, roughly?", "what happened after?". One question per message, plain English. Their answers are the only new material allowed. If they do not know a number, the bullet gets written without one; a real bullet without a metric beats a fake metric.
+**1. The interview, one question at a time.** Every vague bullet the audit flagged and the probe did not already answer becomes a question: "what did you actually do on the redesign?", "how big was that, roughly?", "what happened after?". One question per message, plain English. Their answers are the only new material allowed. If they do not know a number, the bullet gets written without one; a real bullet without a metric beats a fake metric.
 
 **2. The rewrite, section by section.** Headline first (what they are, at what scope), then experience newest first, each bullet rebuilt as a decision or contribution with its consequence. Keep their voice plainer, not fancier. Show each section as it is rewritten, with one line on why it changed, so they learn the pattern and not just the output.
 
@@ -44,8 +44,11 @@ produced ("integrated ML recommendations (SQL, BigQuery), revenue +18%"),
 which is also where keyword-scanning actually credits them. The rewrite
 folds the source's skills wall into the bullets that deserve the tools and
 compresses what remains into one compact line near the end, after
-experience; anything no bullet supports gets cut and the person is told
-why. Same treatment for "Skills:" footer lines repeated under each role.
+experience. Real tools stay in that line even when no bullet names them:
+content parity wins. Only methods and self-claims ("Scrum", "stakeholder
+management", "design thinking") may go, and only by a decision said out
+loud and agreed. Same treatment for "Skills:" footer lines repeated under
+each role.
 
 Hard rules, same as /audit: no invented metrics, titles, scope, or jobs.
 Source anchoring is absolute: every role, date, and claim in the rewrite
@@ -78,7 +81,15 @@ rewrite is not a resume anyone can send, so it is not a rewrite.
 The record is dual, on purpose: the markdown file is the working copy this
 system reads and edits; the finished rewrite ALSO renders as a print-ready
 HTML page saved beside the markdown and opened in the browser (macOS
-`open`). The page shows the FULL resume with the changes visible: rewritten
+`open`). For the user's own resume, both go in `memory/resume/`, written
+in this order: `YYYY-MM-DD-rewrite.md` (the words), then
+`YYYY-MM-DD-rewrite.html` (the record), and later
+`YYYY-MM-DD-rewrite.pdf`, all with the same date. The newest
+`-rewrite.md` is the current resume; /tailor and the other kits read it
+from there. Writing them is part of the work, not an offer: say in one
+line where they were saved and that "delete it" removes them. For
+anyone else's resume, nothing goes in `memory/`: write the record to the
+system temp folder and say it is not saved in the project. The page shows the FULL resume with the changes visible: rewritten
 passages carry a subtle highlight and a one-line margin note saying why
 ("was: 'helped with the redesign'"), unchanged content sits unmarked. On
 screen it wears Build with Jose (paper, ink, orange, Literata headings,
@@ -89,10 +100,11 @@ a plain, complete resume.
 The words live in the markdown, and the person is told so once, in the
 right place: the record's screen-only legend (the line that already
 explains the highlights, and already disappears in print) ends with "The
-words live in resume.md. Edit any line, then say 'sync my resume.'" The
-file name in that sentence is a LINK to the actual markdown file, saved in
-the same folder as the record (href="resume.md"), so one click shows the
-person the exact words they can edit. Never link a file that does not
+words live in <the markdown's real file name, for example
+2026-12-09-rewrite.md>. Edit any line, then say 'sync my resume.'" The
+file name in that sentence is a LINK to that markdown file, in the same
+folder as the record (href="2026-12-09-rewrite.md"), so one click shows
+the person the exact words they can edit. Never link a file that does not
 exist; the markdown is written first, the record second. On
 "sync my resume", apply the markdown as the single source of truth for the
 words, regenerate the HTML, and say "refresh the tab." Never overwrite a
@@ -104,11 +116,12 @@ print engine, which uses the record's print stylesheet, so the PDF is the
 clean, complete resume with no highlights and no chrome:
 
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-      --headless --print-to-pdf="resume.pdf" --no-pdf-header-footer \
-      "file:///full/path/to/the/record.html"
+      --headless --print-to-pdf="/full/path/to/YYYY-MM-DD-rewrite.pdf" \
+      --no-pdf-header-footer "file:///full/path/to/YYYY-MM-DD-rewrite.html"
 
-(On Windows or Linux, find chrome/chromium on PATH first.) Tell them where
-the PDF landed. Then run the slop scan before calling it done: extract the
+(On Windows or Linux, find chrome/chromium on PATH first.) The PDF takes
+the record's name and sits beside it, so a tailored PDF never overwrites
+it. Tell them where the PDF landed. Then run the slop scan before calling it done: extract the
 PDF's text and search it for process vocabulary ("was:", "rewrite", "chip
 row", "skills rule", "screen only", "sync", "Build with Jose", "GENERATED
 BY", and anything else that describes the making rather than the person).
@@ -118,7 +131,8 @@ manual route: open the record, Cmd+P, save as PDF; the result is identical.
 
 The record opens with its own CHANGES BLOCK, above the resume and below
 the legend: a Build with Jose card that links back to the audit record
-this rewrite worked from ("From the audit: <link>") and summarizes every
+this rewrite worked from ("From the audit: <link>", a relative link to the
+real file, for example ../audits/2026-12-09-audit.html) and summarizes every
 change in one line each, matching the highlights below. The person sees
 the whole delta at a glance instead of hunting margin notes. The block is
 screen chrome: it never prints, and if no audit record exists the link is
@@ -151,6 +165,6 @@ record. Close with: "your rewrite is open in
 the browser. Print to PDF from there when you need to submit it." If the
 markdown is edited later, regenerate the HTML and say "refresh the tab."
 
-Afterward: for the user's own resume, offer to save to `memory/resume/YYYY-MM-DD-rewrite.md` and note it in `memory/profile.md` as the current version. For anyone else's, output only, store nothing. If they have a specific posting in hand, the next move is /tailor.
+Afterward: if they have a specific posting in hand, the next move is /tailor.
 
 $ARGUMENTS

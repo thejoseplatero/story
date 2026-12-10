@@ -25,7 +25,7 @@ Standalone is normal: if there is no `memory/` folder, this kit still works. Ski
 
 ## The rules that override everything
 
-1. **Stories come only from their record.** The record is: the resume, `memory/profile.md`, `memory/stories.md`, earlier prep and debrief files, and what the person says in this conversation. Never invent a story, a number, a title, a team size or a result. If a story has no result on record, write "no result on record". If it has no number, write "no number, tell it as a decision".
+1. **Stories come only from their record.** The record is: the resume, `memory/profile.md`, `memory/stories.md`, earlier prep and debrief files, and what the person says in this conversation. A resume rewrite that Claude wrote (for example with /rewrite) counts as the record only for facts that trace to the original resume or to the person's own answers. Anything in a rewrite you cannot trace that way, ask about before you use it. Never invent a story, a number, a title, a team size or a result. If a story has no result on record, write "no result on record". If it has no number, write "no number, tell it as a decision".
 2. **Research on a real person comes only from public professional sources, with a link.** Company bio pages, the public part of a LinkedIn profile, conference talks, interviews, articles they wrote, press releases, podcasts about their work. Every fact about the interviewer carries its link. A fact without a link does not go on the sheet.
 3. **Label inference as inference.** Anything you worked out rather than read gets the word **INFERENCE** in front of it, and one line saying what it is based on. A fact and a guess never sit in the same sentence.
 4. **No digging into personal life.** Never search or write about family, home, health, age, religion, politics, relationships, money, or personal social media. If a search turns up any of it, leave it out and do not mention that you saw it. The interview is about work. So is the profile.
@@ -67,8 +67,8 @@ Read memory first. Ask only for what is missing, one question at a time, never a
 | Company and role | $ARGUMENTS, then `memory/applications.md` (if the argument is empty and exactly one application says "interview booked", use it) | Ask which interview this is, one line, and stop. |
 | The job posting | A path, URL or pasted text in the argument; a posting file already in the folder; the posting link in `memory/applications.md` | Ask for it. Work from the real text, never from the job title. If the posting is gone, say so and mark the posting section NO POSTING. Never imagine what it said. |
 | Round type | The argument or conversation | Ask: "Which round is this, and who set it up?" The calendar invite title is not proof. |
-| Who is in the room | The argument or conversation | Ask for name and job title of everyone they know will be there, and a LinkedIn URL if they have one. If they do not know, give them the line to send the recruiter: "Could you tell me who I will be meeting and their roles, so I can prepare properly?" It is a normal question and recruiters answer it. |
-| Date, time, length, format | The argument or conversation | Ask once. If the interviewer is in another time zone, write the time in both zones. |
+| Who is in the room | The argument or conversation | Ask for name and job title of everyone they know will be there, and a LinkedIn URL if they have one. If they do not know, give them the line to send the recruiter: "Could you tell me who I will be meeting and their roles, so I can prepare properly?" It is a normal question and recruiters answer it. Then build the sheet anyway: see "No name yet" below. |
+| Date, time, length, format | The argument or conversation | Ask once. If the interviewer is in another time zone, write the time in both zones. If it is not booked yet, write "not booked yet" and build the sheet: everything except timing still works. |
 | Earlier rounds | `memory/prep/` and `memory/debriefs/` files for this company | If none, this is the first round. Say "first round" on the sheet. |
 | What they are worried about | Ask directly, once: "What part of this round worries you most?" | If they say nothing, still write the honest gap. Everyone has one. |
 
@@ -82,6 +82,7 @@ Do this if web search is available. If it is not, say so in one line, mark the s
 - **The company, in a quick read, not a full brief.** What they sell and to whom, in two sentences. Then three to five dated facts from the last six months that touch this role: results, launches, leadership changes, layoffs, outages, big bets. Each with a link and a date. A deeper company brief is a separate job; if a company-research tool is installed, point to it.
 - **The interviewer.** Search with their name plus the company. Read their public professional profile, company bio, talks, articles and interviews. Record: current title and team, how long in the role if a source says so, previous roles, what they have said in public about work. LinkedIn often blocks automated reading. If it does, say "LinkedIn could not be read" and ask the person to paste the visible profile text if they want it used. Never log in to anything.
 - **If you find nothing,** write "Nothing public found for this person. This read comes from the role only." That is a valid finding. Do not pad it.
+- **No name yet.** If the person does not know who they will meet, skip the interviewer search. Section 2 then reads the role, not a person: one line, "No name yet. This read comes from the role only.", then what someone in this role is judged on, what would make them look bad, and what the posting says the team is missing, each marked INFERENCE. No Facts line. What the sheet cannot cover without a name: facts about the person, questions built on their public work, and their likely style. Tell the person in one line: "When you get the name, run /prep again. Only section 2 and the questions change."
 - **Same name, different person.** If you cannot be sure a source is about this interviewer (same company or same career path), leave it out.
 
 ### Step 3: pick the round model
@@ -159,7 +160,7 @@ Find the one thing they may probe that is really thin. Read for it in three plac
 
 Write the question you expect, then a plain answer that does three things: name the gap, show the nearest real thing from the record, and say how they would close it. No denial, no three sentences of apology. If they already did something real to close it, use it. If they have not, do not invent it: write what they could do before the round.
 
-If there is a second real gap, list it in one line under the first. Never more than two.
+If there is a second real gap, list it in one line under the first. Never more than two. Any other gap goes into Likely questions as a question with its answer.
 
 ### Step 7: questions to ask back
 
@@ -175,8 +176,8 @@ Write it to `memory/prep/YYYY-MM-DD-company-round.md` (today's date, lowercase, 
 
 ```markdown
 # Prep: <Company>, <Role>, <Round>
-Interview: <day, date, time in their zone> (<time in your zone>). <length>. <format: video, on site, panel>.
-Who: <name, title> (<link>). <Others, or "panel members not named yet">.
+Interview: <day, date, time in their zone> (<time in your zone>). <length>. <format: video, on site, panel>. Or: "not booked yet. Ask for the time, length and format when the invite comes."
+Who: <name, title> (<link>). <Others, or "panel members not named yet">. Or: "not named yet. Ask the recruiter: <the line from Step 1>".
 Earlier rounds: <first round, or one line on what happened, with the file>.
 Prepared: <date>. Research: <done / NO RESEARCH>. Posting: <source / NO POSTING>.
 
@@ -247,7 +248,7 @@ Also write `memory/prep/YYYY-MM-DD-company-round.html` from the same content and
 - Every source is a real, clickable link.
 - Printable: `@page { margin: 18mm }`. In `@media print`: white background, no dot grain, no shadows, body about 10.5pt, tighter card padding. The morning card never splits and sits on page one. Long cards may split across pages, but a single story, table row, quote or inference line never does. Aim for about six printed pages. Links print with their address in small text.
 - It wears Build with Jose: paper #FBF6EF background with the subtle orange dot grain, ink #1A1B19, orange #E8502F accents, Literata (900) for headings, Hanken Grotesk for body, JetBrains Mono for labels, white cards with 3px ink borders and 8px offset shadows. A small "BUILD WITH JOSE" mono kicker in the header and joseplatero.com/build in the footer.
-- Nothing about AI on the sheet itself.
+- Nothing on the sheet about how it was made: no mention of AI or Claude writing it. This rule is about the sheet, not the person. Their real AI experience, and AI skills the posting asks for, belong on the sheet like any other work.
 
 ## After the sheet
 
@@ -300,7 +301,7 @@ INFERENCE: <what it might mean, labeled, held loosely>
 
 4. Read signals with care. One warm moment is not an offer. One cold moment is not a rejection. Write what happened, then the inference, labeled. Never tell the person how it went based on mood.
 5. Any new real detail from the debrief (a number they remembered, a better way to tell a story) goes into `memory/stories.md`, dated, in their words. Ask before adding it.
-6. Offer a thank-you note: three or four sentences, sent by them, that names one real thing from the conversation. Draft it only from what they told you. Never send it for them.
+6. Offer a thank-you note: three or four sentences, sent by them, that names one real thing from the conversation. Draft it only from what they told you. Never send it for them. If they do not know the interviewer's name, leave the greeting as `[name]` and tell them to ask the recruiter for it.
 7. If `memory/applications.md` exists, append one dated line: "interviewed: <round>, <date>".
 8. End with one line: the single most useful thing to do before the next round.
 

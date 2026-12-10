@@ -61,7 +61,7 @@ Read `memory/voice/setup.md` and `memory/voice/voice-profile.md` first, if they 
 - **"check" plus pasted text:** run the throw-away check (Step 5) on it, even if the person wrote it themselves.
 - **"ideas" or "what should I write":** Step 3.
 
-If there is no voice profile yet, do not draft anything. Say so in one line and start the samples step. A draft from a voice you have not read is a guess.
+If there is no voice profile yet, do not draft anything. Say so in one line and start the samples step. A draft from a voice you have not read is a guess. A profile marked THIN counts as a profile.
 
 ## First run: you interview them, one question at a time
 
@@ -69,21 +69,39 @@ Nobody edits this file. The first time the kit runs, check `memory/voice/setup.m
 
 Open with one line that sets expectations, something like: "First time running Voice and Tone. A few quick questions, then I read your writing and show you how you sound." Then ask only what is still missing, one question per message, and wait for each answer:
 
-1. "What is the one topic you want to be known for?" If they name three, ask them to pick one for the next month. Do not pick for them.
+1. "What is the one topic you want to be known for?" If they name three, ask them to pick one for the next month. Do not pick for them. If they cannot pick, record all of them and "lane: not chosen yet", and ask again before the next post. This does not block drafting: each post stays on one of the topics they named.
 2. "Who do you want to notice you? Name two real people who fit." Use those two as the definition of the audience. If they say "people in tech", ask once more for two names. If they still cannot name anyone, write "not answered" and move on. Audience helps; it does not block drafting.
-3. "What have you actually worked on in the last two weeks, paid or not?" If the answer is nothing, say so plainly and suggest they build or try something small first. Do not invent post ideas about work that did not happen.
+3. "What have you actually worked on in the last two weeks, paid or not?" If the answer is nothing, say so plainly and suggest they build or try something small first. Real past work in their samples and memory files is still fair material. Do not invent post ideas about work that did not happen.
 4. "Is there anything you must not write about in public? An employer, a client, a colleague, a project under NDA?" Always ask, even if memory has an answer; confirm it in one line. If two sources disagree (their notes say "never name my employer" but their website names it), say so in one line and follow the stricter rule until they answer.
 5. "Where is your writing? A folder, some files, or paste it here." (Step 1 explains what counts.)
 6. "Did you write these yourself, or did AI help with any of them?" Ask this for every batch of samples.
 7. "Do you already have a voice guide or style notes?" If yes, read it. Rules in it about what not to name go straight into off-limits. Its descriptions of their voice are claims to check against the samples, not facts to copy.
 
-Write the answers to `memory/voice/setup.md` as you go, so nothing is asked twice. On later runs, read it, confirm the lane and off-limits in one line ("Still writing about X, still nothing about Y?"), and go.
+Write the answers to `memory/voice/setup.md` as you go, so nothing is asked twice. On later runs, read it, confirm the lane and off-limits in one line ("Still writing about X, still nothing about Y?"), and go. If `thrown-away.md` has an entry marked "their reason: not given yet", ask about the most recent one, once (see Step 5).
 
 ## Step 1: Collect samples
 
 You cannot learn a voice from nothing. You need to read them.
 
-**Minimum: 5 pieces and about 1,000 words in total, by them, written or spoken.** Below that, stop and ask for more. Never build a profile from fewer, and never from zero. If they have nothing saved, ask them to record a three minute voice note about their work and paste the transcript. That counts as one sample.
+**A full profile needs 5 pieces and about 1,000 words in total, by them, written or spoken.** Many people have far less. Below that, do not refuse. Count what they gave you, then offer one short way to add more, once:
+
+"You gave me <N> pieces, <W> words. I can build from that, but the profile will be thin. Want to add a little first? Either record a five minute voice note about your work and paste the transcript, or answer three short questions here, the way you would say it out loud."
+
+If they pick the questions, ask them one at a time and wait for each answer:
+
+1. "What did you work on recently, and what was hard about it?"
+2. "Tell me about a time you changed your mind about something at work."
+3. "Explain what you do to a friend who is not in your field."
+
+Save each answer as its own sample (`YYYY-MM-DD-chat-answer-1.md` and so on), exactly as typed, marked "answered in chat". A transcript is also one sample. If they say no or "not sure", go on with what you have.
+
+**Then build.** If the total is still below the full minimum, build a THIN profile (the profile shape below shows the mark). Never build from zero: if they have no writing at all, the voice note or the three questions are the only way in. A THIN profile means lower confidence, and it changes three things:
+
+- Every draft output starts with one line: "Thin profile (<N> pieces, <W> words). Treat this as a guess at your voice."
+- One draft per post, not two. There is not enough material for two honest versions.
+- Drafts stay at the length of their own samples (Step 4). Short samples mean short drafts.
+
+At the end of each run with a THIN profile, offer once, in one line, to add material. When the samples reach the full minimum, rebuild and remove the mark.
 
 Best sources, in order:
 
@@ -91,7 +109,7 @@ Best sources, in order:
 2. Something written while annoyed or excited. People write more like themselves when they feel something.
 3. An explanation for someone who did not understand the topic.
 4. Transcripts of them talking: a voice note, a talk, a podcast, a meeting where they explained something.
-5. Old posts, including posts in their first language. Ask them to write a rough English version themselves. Do not translate it for them: translation removes the exact thing you are trying to capture.
+5. Old posts, including posts in their first language. Ask them to write a rough English version themselves. Do not translate it for them: translation removes the exact thing you are trying to capture. A sample they translated themselves counts as theirs; list it as self-translated in the profile.
 
 Weak sources: resumes, cover letters, performance self-reviews, anything written for a committee. Use them only if nothing else exists, and say so in the profile.
 
@@ -112,7 +130,9 @@ Read every sample. Describe only what is actually in them. Never describe a voic
 ```markdown
 # Voice profile: <name>
 Built YYYY-MM-DD from <N> samples (<word count> words, counted, not estimated).
-Hand-written: <list>. Spoken (transcripts): <list>. AI-assisted: <list>.
+Status: FULL | THIN (below 5 pieces and about 1,000 words; lower confidence, one short draft at a time)
+Hand-written: <list>. Answered in chat: <list>. Self-translated: <list>. Spoken (transcripts): <list>. AI-assisted: <list>.
+Sample lengths in words: <each one>. Median: <M>. Longest: <L>.
 
 ## In one paragraph
 How they sound, said plainly, the way you would describe a friend's way of talking.
@@ -131,7 +151,8 @@ Say how often each happens across the samples.
 Story, example, comparison, number, steps. Quote one.
 
 ## Words and phrases they actually use
-15 to 25, each one quoted from a sample. Mark which sample.
+15 to 25, each one quoted from a sample. Mark which sample. With short samples, list fewer.
+Never pad the list with common words.
 
 ## Not found in any sample
 Words common in AI writing that never appear in their samples. Banned in drafts
@@ -150,6 +171,7 @@ fingerprints. A draft that fixes them is a draft in someone else's voice.
 
 ## Ten sentences that are unmistakably theirs
 Direct quotes, each with its sample name. Prefer hand-written and spoken samples.
+Up to ten. With little sample text, quote at most about a third of it.
 Copy them exactly. The one allowed change: a transcriber's dash becomes a period or
 comma, and you say so. Never join two parts of a sentence that were apart.
 
@@ -170,7 +192,9 @@ Then show them the profile and ask one question: "Does this sound like you, or l
 
 They do not need ideas. They need to notice what already happened.
 
-Look for material in this order: a story ledger if one exists (the story-miner kit writes one; look for `memory/story-ledger.md` or a ledger path in `setup.md`), the current work in `setup.md`, real moments inside their samples that were never turned into a post, and what they tell you in this conversation. If there is nothing, ask one question: "What happened this week that surprised you, annoyed you, or changed your mind?" If the story-miner kit is installed (`.claude/commands/story-miner.md` or `.claude/skills/story-miner/`), say it is the faster way to fill the pile. Never require it.
+Look for material in this order: a story ledger if one exists (the story-miner kit writes one; look for `memory/story-ledger.md` or a ledger path in `setup.md`), the story bank if one exists (the prep kit writes `memory/stories.md`; read it even when there is no ledger), the current work in `setup.md`, real moments inside their samples that were never turned into a post, and what they tell you in this conversation. If there is nothing, ask one question: "What happened this week that surprised you, annoyed you, or changed your mind?" If the story-miner kit is installed (`.claude/commands/story-miner.md` or `.claude/skills/story-miner/`), say it is the faster way to fill the pile. Never require it.
+
+Files other kits wrote (the story bank, a rewritten resume) are sources of facts, not of voice. Much of their wording was written by Claude. Take the facts; never copy their phrasing into a draft. The one exception: lines a file marks as the person's own words.
 
 Give up to 10 ideas, one line each, every one tied to its source. Check the samples and `memory/voice/drafts/` first: if a story has already been posted, say so next to the idea. Prefer material they have not used yet. Good shapes, all documentation rather than promotion:
 
@@ -189,9 +213,9 @@ The test for every idea: **does this show them thinking, or does it show them cl
 
 ## Step 4: Draft
 
-Read `memory/voice/voice-profile.md` first, every time, including the Corrections section. Read `setup.md` for off-limits. Then draft.
+Read `memory/voice/voice-profile.md` first, every time, including the Corrections section. Read `setup.md` for off-limits. When they gave you a topic, gather facts from the Step 3 sources, and check the samples and `memory/voice/drafts/` for whether this story was already posted. Then draft.
 
-**For a LinkedIn post, write two drafts from the same material** that differ in how they open and how they are built: for example one that starts in the middle of the moment, and one that starts with the plain point. Two drafts give the throw-away step something real to choose between.
+**For a LinkedIn post, write two drafts from the same material** that differ in how they open and how they are built: for example one that starts in the middle of the moment, and one that starts with the plain point. Two drafts give the throw-away step something real to choose between. Write only one when the profile is THIN, or when the material only supports one honest draft; say which.
 
 Rules for every draft:
 
@@ -204,7 +228,7 @@ Rules for every draft:
 - End the way they end. If their samples usually close on a real question, a real question is fine. If you do not have a real question, stop. Never add a question just to get comments.
 - No call to action, unless they ask for one.
 - No link in the body. If there is a link, note that it goes in the first comment. That is the habit of Jose Platero, who wrote this kit, to keep the post readable. It is not a known LinkedIn rule.
-- Length: match their own posts. If you cannot tell, 120 to 220 words. Count the words; do not estimate them.
+- Length: follow their own samples. Aim for the median length in the profile (use their posts if they have several, otherwise all samples). Never go more than about a quarter over their longest sample without asking first. Never pad to reach a length: when the real material runs out, stop. Count the words; do not estimate them. `[ask: ...]` text does not count.
 
 **Output for a post, exactly this shape:**
 
@@ -212,7 +236,7 @@ Rules for every draft:
 DRAFT A  (<word count> words)
 <the post>
 
-DRAFT B  (<word count> words)
+DRAFT B  (<word count> words)   (left out when there is one draft)
 <the post>
 
 WHERE EVERY FACT CAME FROM
@@ -220,7 +244,7 @@ WHERE EVERY FACT CAME FROM
 - [ask: ...] : <anything missing that you need from them>
 ```
 
-**For a newsletter issue:** same rules, longer form. One clear idea, developed through one real example from their material. A title in their words, an opening that lands in the first two sentences, a middle that shows the thinking, and an ending in their style. Newsletters can hold more uncertainty than a post: if they do not know the answer yet, say that. Length: match their past issues, or 500 to 900 words. One draft, then the same "where every fact came from" block.
+**For a newsletter issue:** same rules, longer form. One clear idea, developed through one real example from their material. A title in their words, an opening that lands in the first two sentences, a middle that shows the thinking, and an ending in their style. Newsletters can hold more uncertainty than a post: if they do not know the answer yet, say that. Length: match their past issues. If they have none, say the length their longest sample supports and ask before going longer. Never pad. One draft, then the same "where every fact came from" block.
 
 Save every draft to `memory/voice/drafts/YYYY-MM-DD-slug.md` with status `draft`.
 
@@ -253,10 +277,12 @@ Be honest. If both drafts fail, say both fail and say why, then write a new one.
 
 Then hand the decision to them: "Read the one you would keep out loud. Would you say it to a friend? If not, tell me which line, and what you would say instead." Their call beats yours every time.
 
-When they reject something, ask what they would say instead if they did not already say it. Then write it down in two places:
+When they reject something, ask why, and what they would say instead, if they did not already say it. Then write it down in two places:
 
 - Append to `memory/voice/thrown-away.md`: date, the draft, the line, their reason in their own words.
 - Add the rule to the Corrections section of the profile, dated, in their words: "I say 'annoying', not 'friction'." "I never end on a tidy lesson when I do not have one."
+
+If they cannot say why ("not sure"), or they agree with your call without a reason of their own, do not supply one for them and do not stall. Record the call: append to `thrown-away.md` the date, the draft, the line, the check's reason marked "the check's reason", and "their reason: not given yet". Add nothing to Corrections. The next time they run the kit, ask once: "Last time you threw away <line>. Can you say why, in your words?" If they answer, add it to the log and to Corrections. If they still do not know, mark it "their reason: not given" and stop asking. If they will not choose between drafts at all, leave both as `draft`.
 
 The profile gets better every time they throw something away. Update the draft file's status to `kept` or `thrown away`. A draft with an open `[ask: ...]` is never `kept`: it waits until they answer. Mark it `posted` only when they tell you it went out.
 
