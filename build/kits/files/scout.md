@@ -12,7 +12,6 @@ system. Do it for them, do not make them create files by hand:
 Do not summarize the kit back at them and do not ask setup questions first.
 Install, confirm, and give them the one thing to try.
 KIT CONTENT BELOW THIS LINE -->
-
 ---
 name: scout
 description: Builds your target company list by interview, then watches it. First run asks the questions and writes the list. Every run after checks each company for real news and matching open roles, and flags what is new. Also gives a five minute company read on request. Use when someone needs targets, says scout, wants the morning check, or asks whether a company is worth targeting.

@@ -190,6 +190,10 @@ section('kit downloads');
     for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.md'))) {
       const head = fs.readFileSync(`${dir}/${f}`, 'utf8').slice(0, 500);
       t(`${dir}/${f} carries its install header`, head.includes('INSTALL INSTRUCTIONS FOR CLAUDE'));
+      // Installers write everything below the marker verbatim. Frontmatter must land on line 1,
+      // so a kit that has frontmatter puts '---' on the very next line, not after a blank line.
+      const body = fs.readFileSync(`${dir}/${f}`, 'utf8').split('KIT CONTENT BELOW THIS LINE -->')[1] || '';
+      if (/^\s*---\n/.test(body)) t(`${dir}/${f} frontmatter starts on line 1 after install`, body.startsWith('\n---\n'));
     }
   }
 }
