@@ -22,11 +22,15 @@
   .sub { font-size:18px; max-width:56ch; }
   h2 { font-family:"JetBrains Mono",monospace; font-weight:700; font-size:14px;
        letter-spacing:.16em; text-transform:uppercase; color:var(--orange); margin:44px 0 16px; }
+  .phase { margin:56px 0 18px; border-top:3px solid var(--ink); padding-top:18px; }
+  .phase h2 { margin:0 0 6px; }
+  .phase p { font-size:16px; max-width:60ch; color:#3A3B37; }
   .box { background:#fff; border:3px solid var(--ink); box-shadow:8px 8px 0 var(--ink); padding:22px 24px; }
   .box ul { list-style:none; }
   .box li { padding:6px 0 6px 26px; position:relative; font-size:16px; }
   .box li::before { content:""; position:absolute; left:0; top:15px; width:11px; height:11px; background:var(--orange); }
   .box li b { font-weight:700; }
+  .box code, .spec code { font-family:"JetBrains Mono",monospace; font-size:.9em; background:var(--wash); padding:1px 6px; }
   .kits { display:flex; flex-direction:column; gap:18px; }
   .kit { background:#fff; border:3px solid var(--ink); box-shadow:8px 8px 0 var(--ink); padding:22px 24px; }
   .kit .top { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
@@ -48,24 +52,30 @@
   .steps { font-size:17px; line-height:2.1; }
   .steps span { font-family:"JetBrains Mono",monospace; color:var(--orange); font-weight:700; margin-right:10px; }
   .steps code { font-family:"JetBrains Mono",monospace; background:var(--wash); padding:2px 8px; }
+  .map { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .map div { background:#fff; border:2px solid var(--ink); padding:12px 12px 10px; font-size:14px; line-height:1.4; }
+  .map b { display:block; font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.1em; color:var(--orange); margin-bottom:6px; }
+  .map a { color:var(--ink); }
   .note { margin-top:34px; font-size:14.5px; color:var(--dim); max-width:60ch; }
   .note a { color:var(--orange); }
   .offer { margin-top:44px; position:relative; background:#fff; border:3px solid var(--ink);
            box-shadow:8px 8px 0 var(--orange); padding:28px 26px 26px; }
   .offer h2 { margin-top:0; }
-  .offer .price { margin-top:10px; font-size:17px; }
-  .offer .price b { font-size:26px; color:var(--orange); }
-  .offer .price span { display:block; margin-top:4px; font-size:14px; color:var(--dim); }
   .offer .cta { display:inline-block; font-family:"JetBrains Mono",monospace; font-weight:700; font-size:14px;
                 letter-spacing:.1em; background:var(--orange); color:#fff; text-decoration:none; padding:12px 20px; }
-  .offer .more { margin-left:16px; color:var(--orange); font-size:14.5px; }
+  @media (max-width:620px) {
+    .map { grid-template-columns:1fr 1fr; }
+    .kit .top { flex-direction:column; gap:12px; }
+    .spec { grid-template-columns:1fr; gap:2px; }
+    .spec b { padding-top:10px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="kick">Build with Jose · the workshop</div>
-  <h1>Four kits. <span>Yours.</span></h1>
-  <p class="sub">Plain text files. No code. Each one installs itself when you hand it to Claude, then runs as a conversation.</p>
+  <div class="kick">Build with Jose · start here</div>
+  <h1>Eleven kits. <span>Yours.</span></h1>
+  <p class="sub">Plain text files. No code. Each one installs itself when you hand it to Claude, then runs as a conversation. You do not need all eleven today. Start with the first four, and add the rest when the moment comes.</p>
 
   <h2>Before you start</h2>
   <div class="box"><ul>
@@ -74,38 +84,71 @@
     <li><b>Your resume as a file</b> (PDF is fine), and 30 quiet minutes.</li>
   </ul></div>
 
-  <h2>Install, once</h2>
+  <h2>Install, once per kit</h2>
   <div class="steps">
     <div><span>1</span>Make an empty folder, like <code>my-job-search</code>, and open Claude Code in it.</div>
     <div><span>2</span>Download a kit below, drag the file into Claude, and say: <code>install this</code></div>
     <div><span>3</span>Claude installs it and tells you the one thing to try. That is everything.</div>
   </div>
+  <p class="note" style="margin-top:14px;">Install every kit into the same folder. That is how they share what they learn.</p>
 
-  <h2>The kits, in the order to run them</h2>
+  <h2>How the kits work together</h2>
+  <div class="box"><ul>
+    <li>Everything lives in a <b>memory/</b> folder inside your job-search folder, in plain text you can open, read and edit.</li>
+    <li>The first kit you give your resume to keeps an exact copy at <code>memory/resume/original.md</code>. Every other kit reads it from there, so you hand it over once.</li>
+    <li>When you tell a kit something new, like a number, a gap, or "I have never done that", it writes one dated line to <code>memory/facts.md</code>. Every kit reads that file before it asks you anything. You never answer the same question twice.</li>
+    <li>Nothing is invented. Every claim on every page traces to your resume or to your own words. Pay numbers and your walk-away stay out of the shared files.</li>
+    <li>Nothing is sent for you. The kits draft. You read, change, and send.</li>
+  </ul></div>
+
+  <h2>The map</h2>
+  <div class="map">
+    <div><b>WEEK ONE</b><a href="#aim">Aim</a>, <a href="#scout">Scout</a>, <a href="#audit">Audit</a>, <a href="#rewrite">Rewrite</a></div>
+    <div><b>A ROLE APPEARS</b><a href="#tailor">Tailor</a>, <a href="#pitch">Pitch</a>, <a href="#resume-formats">Resume formats</a></div>
+    <div><b>EVERY WEEK</b><a href="#voice">Voice and tone</a>, <a href="#circle">Circle</a></div>
+    <div><b>WHEN IT HAPPENS</b><a href="#prep">Prep</a>, <a href="#offer">Offer</a></div>
+  </div>
+
+  <!-- ============ WEEK ONE ============ -->
+  <div class="phase">
+    <h2>Week one: aim, then fix your resume</h2>
+    <p>Pick where you are going before you polish anything. Then make the resume honest and strong for that target.</p>
+  </div>
   <div class="kits">
 
-    <div class="kit">
-      <div class="top"><div><h3>1 · Scout</h3><p class="lead">Builds your target company list by interview, then watches it every morning.</p></div>
-      <a class="dl" href="../workshop/downloads/scout.md" download="scout.md">DOWNLOAD</a></div>
+    <div class="kit" id="aim">
+      <div class="top"><div><h3>1 · Aim</h3><p class="lead">Your short list of companies and role titles worth your time, each with a written reason.</p></div>
+      <a class="dl" href="../kits/files/aim.md" download="aim.md">DOWNLOAD</a></div>
       <div class="spec">
-        <b>SAY</b><div>"build my target list"</div>
-        <b>IT ASKS</b><div>Four questions, one at a time: the role, where, what you care about, your edge.</div>
-        <b>YOU GET</b><div>10-12 proposed companies in three buckets. You cut to 8. Saved to a file it watches from then on, with a clean browser view when you ask to see it: say "scout" any morning for news and new roles, or "tell me about [company]" for a five minute should-I-work-there read.</div>
-        <b>TIME</b><div>About 20 minutes first run. The morning check: 5 to 15 minutes, it runs while you make coffee.</div>
+        <b>SAY</b><div>/aim</div>
+        <b>IT ASKS</b><div>One question at a time: what you are good at, what you care about, where and how you want to work, your salary floor, and anything you will never do again. It reads your resume first, so it skips what is already there.</div>
+        <b>YOU GET</b><div>5 to 10 companies, ranked, each with why it fits, proof from real open postings, and the honest gap. Real research on who is hiring now, with links. You cut and add. Saved to <code>memory/target-list.md</code> with a clean browser view.</div>
+        <b>WHEN</b><div>First, before anything else. Run it again whenever something changes: a new interest, a company gone quiet, a rejection that taught you something.</div>
+      </div>
+    </div>
+
+    <div class="kit" id="scout">
+      <div class="top"><div><h3>2 · Scout</h3><p class="lead">The morning watch on your list: real news and new matching roles, and a quiet day reported as quiet.</p></div>
+      <a class="dl" href="../kits/files/scout.md" download="scout.md">DOWNLOAD</a></div>
+      <div class="spec">
+        <b>SAY</b><div>"scout" any morning. Or "tell me about [company]" for a five minute should-I-work-there read.</div>
+        <b>IT ASKS</b><div>Nothing, if Aim built your list. Without Aim, it interviews you first and builds a simpler list itself.</div>
+        <b>YOU GET</b><div>Every company checked on its own job board. News only from pages it actually opened. NEW flags on roles that match you, and a flag when a posted pay range sits mostly under your floor.</div>
+        <b>TIME</b><div>5 to 15 minutes. It runs while you make coffee.</div>
       </div>
       <details><summary>WHAT A MORNING RUN LOOKS LIKE (SAMPLE)</summary><pre>NEW  Senior Product Designer at Wealthsimple, posted yesterday. Link in the brief.
 Shopify: no design roles matching your query today.
 KOHO: quiet week. Nothing worth your time. That is a valid finding.</pre></details>
     </div>
 
-    <div class="kit">
-      <div class="top"><div><h3>2 · Audit</h3><p class="lead">Reads your resume the way a hiring manager reads it. Ten seconds, then deep.</p></div>
-      <a class="dl" href="../workshop/downloads/audit.md" download="audit.md">DOWNLOAD</a></div>
+    <div class="kit" id="audit">
+      <div class="top"><div><h3>3 · Audit</h3><p class="lead">Reads your resume the way a hiring manager reads it. Ten seconds, then deep.</p></div>
+      <a class="dl" href="../kits/files/audit.md" download="audit.md">DOWNLOAD</a></div>
       <div class="spec">
         <b>SAY</b><div>/audit your-resume.pdf &nbsp;(drag the file in, or paste the text)</div>
-        <b>IT ASKS</b><div>Only your target role, if you have not said it.</div>
-        <b>YOU GET</b><div>The honest ten second call (read or skip), then the three fixes that matter most, each with a rewrite built only from facts already on your page. Nothing invented. Then it offers to dig like an interviewer would: a few questions that surface what your resume undersold or left out.</div>
-        <b>TIME</b><div>About 5 minutes. Fixing what it finds: an evening.</div>
+        <b>IT ASKS</b><div>Only your target role, if you have not said it. Then it offers to dig like an interviewer would: up to five questions that surface what your resume undersold.</div>
+        <b>YOU GET</b><div>The honest ten second call (read or skip), then the three fixes that matter most, each with a rewrite built only from facts already on your page. It checks how a PDF reads to a machine, too. A clean report opens in your browser.</div>
+        <b>TIME</b><div>About 5 minutes, plus the questions if you say yes.</div>
       </div>
       <details><summary>WHAT THE OUTPUT LOOKS LIKE (SAMPLE)</summary><pre>The ten second read. A template sidebar, "passionate problem solver",
 then your real title. My call: skip. Here is why, and the fix.
@@ -115,14 +158,14 @@ Fix 2. "Helped with the redesign" hides you. What did you actually do?
 Fix 3. Your strongest work is on the last line of the page. Move it up.</pre></details>
     </div>
 
-    <div class="kit">
-      <div class="top"><div><h3>3 · Rewrite</h3><p class="lead">The deep one. Spend the most time here: the audit finds what is wrong, this is where it gets fixed.</p></div>
-      <a class="dl" href="../workshop/downloads/rewrite.md" download="rewrite.md">DOWNLOAD</a></div>
+    <div class="kit" id="rewrite">
+      <div class="top"><div><h3>4 · Rewrite</h3><p class="lead">The deep one. Spend the most time here: the audit finds what is wrong, this is where it gets fixed.</p></div>
+      <a class="dl" href="../kits/files/rewrite.md" download="rewrite.md">DOWNLOAD</a></div>
       <div class="spec">
-        <b>SAY</b><div>/rewrite &nbsp;(after your audit; it picks up the fixes automatically)</div>
-        <b>IT ASKS</b><div>One question at a time, built from what your audit flagged: "what did you actually do on the redesign?", "how big was that, roughly?", "what happened after?" Your answers are the only new material it is allowed to use. Say "write it" whenever you want and it builds from what you have.</div>
-        <b>YOU GET</b><div>Your resume rebuilt section by section, each change explained in one line so you learn the pattern, not just the output. It ends with the honest remainder: the gaps no wording can fix, and the practical move for each one. The finished rewrite opens in your browser, print to PDF when you need to submit.</div>
-        <b>TIME</b><div>The slow kit, on purpose: 20 to 40 minutes of real questions. This is where the audit's findings become your resume.</div>
+        <b>SAY</b><div>/rewrite &nbsp;(after your audit; it picks up the fixes and your answers)</div>
+        <b>IT ASKS</b><div>Only what the audit's questions did not already answer, one question at a time. Your answers are the only new material it may use. Say "write it" whenever you want.</div>
+        <b>YOU GET</b><div>Your resume rebuilt, each change explained in one line so you learn the pattern. Every sentence is checked against your original resume and your answers. It ends with the honest remainder: the gaps no wording can fix, and the practical move for each. You get the record in your browser and a PDF ready to submit.</div>
+        <b>TIME</b><div>The slow kit, on purpose: 20 to 40 minutes of real questions.</div>
       </div>
       <details><summary>WHAT THE QUESTIONS FEEL LIKE (SAMPLE)</summary><pre>Kit:  Your audit flagged "helped with the redesign" as the most
       valuable vague line. What did you actually do on it?
@@ -133,34 +176,128 @@ Kit:  Then the line is: "Led the redesign rollout across three
       teams; support tickets on the flow dropped by roughly a
       third." Your words, no invention. Next question.</pre></details>
     </div>
+  </div>
 
-    <div class="kit">
-      <div class="top"><div><h3>4 · Pitch</h3><p class="lead">When a real posting appears: a page that pitches you, in that company's own brand.</p></div>
-      <a class="dl" href="../workshop/downloads/pitch.md" download="pitch.md">DOWNLOAD</a></div>
+  <!-- ============ A ROLE APPEARS ============ -->
+  <div class="phase">
+    <h2>A real role appears</h2>
+    <p>Scout flags it, or a friend sends it. Now shape your materials for that one posting.</p>
+  </div>
+  <div class="kits">
+
+    <div class="kit" id="tailor">
+      <div class="top"><div><h3>5 · Tailor</h3><p class="lead">One resume shaped for one posting, with the honest gap report.</p></div>
+      <a class="dl" href="../kits/files/tailor.md" download="tailor.md">DOWNLOAD</a></div>
       <div class="spec">
-        <b>SAY</b><div>"build my pitch page" plus the job posting link</div>
-        <b>IT ASKS</b><div>For your resume, the posting, and anything it will not guess. It scans the company's real site for their brand before writing a line.</div>
-        <b>YOU GET</b><div>A draft page in their look in about fifteen minutes: your experience mapped to their posting, one honest gap named on purpose. Works on your laptop immediately. When a role is real, say "full build" for the deep version with their brand measured properly and a link to send.</div>
-        <b>TIME</b><div>Draft: about 15 minutes. Full build: 30 to 45, worth it once per company you seriously want.</div>
+        <b>SAY</b><div>/tailor plus the posting link</div>
+        <b>IT ASKS</b><div>Little. It checks the role is still open on the company's own board and saves the posting text, because postings close. If the fit is a stretch, it says so and asks before doing the work.</div>
+        <b>YOU GET</b><div>A match map of what the posting wants against what you have, then the targeted resume as a record and a PDF. The coaching stays on your screen and never prints on the resume you send.</div>
+        <b>WHEN</b><div>For each posting you seriously want, before you apply.</div>
       </div>
-      <details><summary>SEE A FINISHED ONE (LIVE)</summary><pre>joseplatero.com/qatom, built live at this workshop.
-Also: joseplatero.com/affirm and /pointclickcare.</pre></details>
     </div>
 
+    <div class="kit" id="pitch">
+      <div class="top"><div><h3>6 · Pitch</h3><p class="lead">A page that pitches you for that role, in that company's own brand.</p></div>
+      <a class="dl" href="../kits/files/pitch.md" download="pitch.md">DOWNLOAD</a></div>
+      <div class="spec">
+        <b>SAY</b><div>"build my pitch page" plus the job posting link</div>
+        <b>IT ASKS</b><div>A few things it will not guess. It already has your resume and facts from the other kits. It scans the company's real site for their brand before writing a line.</div>
+        <b>YOU GET</b><div>A draft page in their look: your experience mapped to their posting, one honest gap named on purpose. When a role is real, say "full build" for the deep version with their brand measured properly. It checks for empty placeholders before you send anything.</div>
+        <b>TIME</b><div>Draft: about 15 minutes. Full build: plan two to three hours, worth it once per company you seriously want.</div>
+      </div>
+      <details><summary>SEE FINISHED ONES (LIVE)</summary><pre>joseplatero.com/pointclickcare
+joseplatero.com/affirm
+joseplatero.com/thomsonreuters</pre></details>
+    </div>
+
+    <div class="kit" id="resume-formats">
+      <div class="top"><div><h3>7 · Resume formats</h3><p class="lead">Optional. Your career written once, rendered in the shape your reader already knows.</p></div>
+      <a class="dl" href="../kits/files/resume-formats.md" download="resume-formats.md">DOWNLOAD</a></div>
+      <div class="spec">
+        <b>SAY</b><div>"pick a resume format for" plus who will read it, like "a design hiring manager"</div>
+        <b>IT ASKS</b><div>Who the reader is, then only what your other files do not already hold.</div>
+        <b>YOU GET</b><div>The format that fits that reader: a case study, a memo, a PR-FAQ, and more, with the mapping worked out. It never invents a number and never turns "contributed to" into "led".</div>
+        <b>WHEN</b><div>When a plain resume will not stand out to the person reading it.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ EVERY WEEK ============ -->
+  <div class="phase">
+    <h2>Every week</h2>
+    <p>The slow habits that make the right people find you, and remember you.</p>
+  </div>
+  <div class="kits">
+
+    <div class="kit" id="voice">
+      <div class="top"><div><h3>8 · Voice and tone</h3><p class="lead">Posts and comments that sound like you, not like a robot.</p></div>
+      <a class="dl" href="../kits/files/voice-and-tone.md" download="voice-and-tone.md">DOWNLOAD</a></div>
+      <div class="spec">
+        <b>SAY</b><div>/voice-and-tone plus a folder or file of things you have written</div>
+        <b>IT ASKS</b><div>Who wrote each piece, and what is off limits. Not much writing yet? That is fine. It starts from what you have, marks the profile as a first guess, and offers a few short questions to learn more.</div>
+        <b>YOU GET</b><div>A voice profile, then LinkedIn drafts at your own length. Every draft gets a keep, fix, or throw away check, and nothing claims a fact you did not give it. It also helps you comment first on other people's posts.</div>
+        <b>WHEN</b><div>Jose's own routine is about 30 minutes a day: comments first, and two posts a week.</div>
+      </div>
+    </div>
+
+    <div class="kit" id="circle">
+      <div class="top"><div><h3>9 · Circle</h3><p class="lead">Remember people properly. A useful note when it is time, never a sales pipeline.</p></div>
+      <a class="dl" href="../kits/files/circle.md" download="circle.md">DOWNLOAD</a></div>
+      <div class="spec">
+        <b>SAY</b><div>/circle add someone you met this week. Once a week: /circle review</div>
+        <b>IT ASKS</b><div>At most one follow-up when you add someone. "Met in November" is a fine answer.</div>
+        <b>YOU GET</b><div>Who is due a touch and why, and a short draft that leads with something useful to them. When there is nothing real to say, it says wait. Nothing pings you and nothing sends. Optional: a log of which meetups and events were worth going back to.</div>
+        <b>WHEN</b><div>Once a week, when you sit down and ask. And the same night you meet someone.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ WHEN IT HAPPENS ============ -->
+  <div class="phase">
+    <h2>When it happens</h2>
+    <p>Install these now, use them the day you need them.</p>
+  </div>
+  <div class="kits">
+
+    <div class="kit" id="prep">
+      <div class="top"><div><h3>10 · Prep</h3><p class="lead">An interview is coming. Know the room before you walk in, and debrief after.</p></div>
+      <a class="dl" href="../kits/files/prep.md" download="prep.md">DOWNLOAD</a></div>
+      <div class="spec">
+        <b>SAY</b><div>/prep Company, round, interviewer name &nbsp;(no name or date yet is fine)</div>
+        <b>IT ASKS</b><div>The posting, and who is in the room if you know. The first time, it builds your story bank from your resume.</div>
+        <b>YOU GET</b><div>A printable sheet: what this round wants, a read on the interviewer from public sources with facts and guesses kept apart, which of your stories to tell, likely questions, the honest gap and how to answer it, and what to ask back. After the interview: "/prep debrief".</div>
+        <b>WHEN</b><div>As soon as the interview is booked, and the night before at the latest.</div>
+      </div>
+    </div>
+
+    <div class="kit" id="offer">
+      <div class="top"><div><h3>11 · Offer</h3><p class="lead">The number landed. Read the package, plan the counter, practise the call.</p></div>
+      <a class="dl" href="../kits/files/offer.md" download="offer.md">DOWNLOAD</a></div>
+      <div class="spec">
+        <b>SAY</b><div>/offer and paste the offer letter, or the file path to it</div>
+        <b>IT ASKS</b><div>Your own research and your walk-away number, which stays private. A verbal offer? It helps you get it in writing first.</div>
+        <b>YOU GET</b><div>The whole package broken down, salary, contract or hourly. An anchor and a counter with the reasoning shown, a reply draft, and a rehearsal where Claude plays the recruiter. It never invents a market number and never sends anything.</div>
+        <b>WHEN</b><div>The day the offer arrives, before you reply.</div>
+      </div>
+      <details><summary>WHAT IT WILL NOT DO</summary><pre>It prepares and rehearses. That is the whole job.
+It is never legal, tax, or financial advice.
+For a contract question, pay a lawyer for an hour.</pre></details>
+    </div>
   </div>
 
   <h2>When something breaks</h2>
   <div class="box"><ul>
     <li>Paste the error into Claude and say: <b>fix it</b>. That is not a joke. That is how this whole way of working goes.</li>
-    <li>Files it creates live in a <b>memory/</b> folder next to your kits, in plain text you can read and edit.</li>
+    <li>Lost? Tell Claude: "I do not understand what folder I am in, help me." It will explain, and it will not judge you.</li>
+    <li>Want something gone? Say "delete it". Every file is yours, in <b>memory/</b>.</li>
   </ul></div>
 
+  <p class="note">Claude can get facts wrong, confidently. Every kit tells you where to check its work. Do that part. It is the difference between a system and a mess. More detail on every kit: <a href="/build/kits/">joseplatero.com/build/kits</a>.</p>
+
   <div class="offer">
-    <h2 style="margin:0 0 6px;">The course: one day in Toronto, Nov 7</h2>
-    <p>The whole system, with Jose in the room while you build it.</p>
-    <p class="price"><b>$299</b></p>
-    <p style="margin-top:14px;"><a class="cta" href="https://luma.com/zno2hqvh">Register on Luma</a>
-    <a class="more" href="https://joseplatero.com/build/?utm_source=workshop&utm_medium=event&utm_campaign=build-start">More about the course</a></p>
+    <h2 style="margin:0 0 6px;">The course</h2>
+    <p>Build the whole system in one day, with Jose in the room while you do it.</p>
+    <p style="margin-top:16px;"><a class="cta" href="https://joseplatero.com/build/?utm_source=start&utm_medium=site&utm_campaign=build-start">See the course</a></p>
   </div>
 </div>
 </body>
