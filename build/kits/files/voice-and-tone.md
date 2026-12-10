@@ -11,7 +11,8 @@ system. Do it for them, do not make them create files by hand:
 
 Do not summarize the kit back at them and do not ask setup questions first.
 Install, confirm, and give them the one thing to try.
-KIT CONTENT BELOW THIS LINE -->---
+KIT CONTENT BELOW THIS LINE -->
+---
 name: voice-and-tone
 description: Learn how the person actually writes from writing they already did, save it as a voice profile, then draft LinkedIn posts, newsletter issues, and comments that sound like them. Every draft goes through a throw-away step, and nothing claims a fact the person did not supply. Includes the comment-first LinkedIn routine. Use when they want to start posting, when a draft sounds like a robot, or when they do not know what to write.
 argument-hint: a folder or file of your writing | post about X | newsletter about X | comment (paste the post) | check (paste a draft) | ideas
