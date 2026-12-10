@@ -39,8 +39,9 @@ write.
 
 ## The rules that override everything
 
-1. Every claim carries an inline source link. News without a link does not go
-   in the report.
+1. Every claim carries an inline source link. News goes in only when you
+   opened the linked page and read the item there. A search summary, or a
+   link you did not open, is a lead, not news: leave it out of the report.
 2. Never invent a role. A posting is real when you fetched it and can link it.
 3. Nothing happened is a valid finding. A quiet week reported honestly beats
    noise manufactured to look useful.
@@ -119,8 +120,8 @@ company. This schema is the minimum. A list written by /aim carries more
 sections (To check, Sources) and more fields (Rank, Evidence, Gap). Read what
 you need and keep everything else exactly as it is when you write. A company
 is any heading that carries `(bucket: ...)`; no other heading does. Scout may
-later update a company's Careers URL and its verified mark; every other
-field changes only when the person says so.
+later update a company's Careers URL and its verified mark, and the lines
+under To check; every other field changes only when the person says so.
 
 Then say what happens next: run me each morning and I check the whole list.
 
@@ -129,31 +130,62 @@ Then say what happens next: run me each morning and I check the whole list.
 This is the daily run. Say one line before starting: a full run over the
 whole list takes 5 to 15 minutes, longer the first time. The contract:
 
-- Read the Profile first: Role queries, Where, Salary floor, Never. Skip any
-  company, industry, level, or kind of work on the Never line: no news, no
-  roles, no proposals for it.
+- Read the Profile first: Role queries, Where, Salary floor, Never, and Open
+  if it is there. Skip any company, industry, level, or kind of work on the
+  Never line: no news, no roles, no proposals for it. Read
+  `memory/facts.md` too if it exists, and never ask what it already answers.
+- If the list's Updated line is today's date, /aim just read every board.
+  Do not fetch them again: carry the roles over from each company's Evidence
+  with the date aim saw them, and spend this run on news.
 - For each company on the list: what changed, with dates and links. Funding,
   launches, leadership, layoffs. At most three items per company. The window
   is since the last brief; on a first run, the last sixty days. On the
   baseline run only, an older item from the last twelve months worth knowing
-  gets included with its date said plainly, never presented as new.
+  gets included with its date said plainly, never presented as new. Older
+  items count toward the three. When an event could change the open roles
+  (a merger, layoffs, a hiring freeze), say so in one line under that
+  company's roles.
 - Then the roles: fetch the careers page or job board, list every currently
-  open role matching the role queries with its direct link. Match at the
+  open role matching that company's titles with its direct link. The titles
+  to match at each company are its own Watch for line plus the Profile's
+  Role queries. When a company's titles carry no level (just "Product
+  Manager"), its Watch for title is a match: place the level from the
+  posting's scope and the years it asks for, and say "level inferred from
+  <years, scope>". Match at the
   level the profile targets; when only wrong-level roles match (all senior
   for a new grad), list them with the level caveat instead of hiding them,
   because a hiring org is still a signal. A role one level above the target
-  (for example Staff or Principal when the profile targets Senior) is listed
-  as "one level up", unless Role queries already include that level or Never
-  rules it out. If the Profile does not settle it, ask once at the end of the
-  brief whether that level is in scope, unless an earlier brief already
-  asked. Write their answer into the list in their words: Role queries for
-  yes, Never for no. Read the location lines too: a role whose places do not
-  include the Profile's Where gets that caveat. If a posting shows a pay
+  is listed as "one level up", unless Role queries already include that
+  level or Never rules it out. Judge levels by the company's own ladder when
+  the board shows it (Senior I, Senior II, Staff; or P4, P5): one step on it
+  is one level. With no ladder shown, a number or "II" inside the same title
+  is at level, and Staff or Principal over Senior is one level up. Give the
+  years the posting asks for. Ask whether that level is in scope only if
+  nothing has asked yet: the Profile's Role queries, Never and Open lines,
+  `memory/facts.md`, and earlier briefs all count. If Open already lists it
+  as NOT ANSWERED, do not ask again; keep the "one level up" label. Write a
+  new answer into the list in their words: Role queries for yes, Never for
+  no; for "not sure", leave it in Open and do not ask again. Read the
+  location lines and the way of working (on-site, hybrid, remote): a role
+  that does not fit the Profile's Where gets that caveat. If a posting shows a pay
   range and the middle of the range is under the Salary floor, list it with
-  "posted range mostly under your floor (<range>)". Never hide it.
+  "posted range mostly under your floor (<range>)". Never hide it. On a
+  large board, list in full every matching role that fits Where, and give
+  the ones that do not fit Where as one line: the count, the places, and the
+  feed link.
   Before reporting zero roles,
   verify the zero: a page that renders empty or suspiciously small gets a
-  second look via the board's underlying API or another fetch. The mirror
+  second look via the board's public feed. Greenhouse
+  `https://boards-api.greenhouse.io/v1/boards/<company>/jobs`, Lever
+  `https://api.lever.co/v0/postings/<company>?mode=json`, Ashby
+  `https://api.ashbyhq.com/posting-api/job-board/<company>`, Rippling
+  `https://api.rippling.com/platform/api/ats/v1/board/<company>/jobs`,
+  Workday (POST `{"searchText":"product","limit":20,"offset":0,"appliedFacets":{}}`
+  to `https://<tenant>.<wdN>.myworkdayjobs.com/wday/cxs/<tenant>/<site>/jobs`).
+  For any other board, read the page's own source for the roles as JSON (a
+  `__NEXT_DATA__` or `application/ld+json` block) or a public address it
+  loads them from. Only what any visitor sees, no login, never get around a
+  block. The mirror
   rule: before reporting a role closed, verify the closure. Boards keep
   hidden template text in the HTML ("this role has been filled", "no jobs
   found") that only displays when true; a text fetch reads it either way.
@@ -169,10 +201,21 @@ whole list takes 5 to 15 minutes, longer the first time. The contract:
 - If a Careers URL marked (unverified) resolves during the run, update its
   mark in `memory/target-list.md`; if it fails, find the right URL and fix
   it there. Those two fields are Scout's to maintain.
+- If the list has a To check section (aim writes one), work each lead
+  every run, up to two fetches each. Settled: remove the line from To check
+  and say in the brief what you found, with the link. A lead about a company
+  already on the list updates only its Careers field. A lead that proves a
+  live matching role at a company not on the list goes at the top of the
+  brief with "add it to the list?"; add it only when the person says yes.
+  Still not settled: keep the line and list it in the brief under "Still to
+  check by hand".
 - Write the whole report to `memory/briefs/YYYY-MM-DD-target-brief.md` with
   today's real date, then give the two line summary: what is new, and the one
   move worth making today. If nothing is new, say that plainly. On the
-  baseline run, line one is the count of matching open roles.
+  baseline run, line one starts with the count of matching open roles at
+  the target level and in the Profile's Where, then the other counts in a
+  few words (one level up, one level below, wrong place), then the single
+  biggest news item if there is one.
 
 ## The list has two faces
 

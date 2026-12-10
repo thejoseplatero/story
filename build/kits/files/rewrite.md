@@ -15,13 +15,15 @@ KIT CONTENT BELOW THIS LINE -->
 
 The Resume Rewrite. The audit said what is wrong; this is where the resume actually gets better. Built on one rule: everything written comes from the person, nothing comes from thin air.
 
-Input: a resume (file path or pasted text in $ARGUMENTS, else the newest `memory/resume/YYYY-MM-DD-rewrite.md`, else the one named in `memory/profile.md`, else ask).
+Input: a resume (file path or pasted text in $ARGUMENTS; else `memory/resume/original.md` for the facts and the newest `memory/resume/YYYY-MM-DD-rewrite.md`, if one exists, for the current wording; else ask).
+For the user's own resume, if `memory/resume/original.md` does not exist yet, save an exact copy of the source there first: the pasted text, or the text extracted from the PDF or DOCX, words unchanged, in the page's real reading order, with the source file path (or "pasted") on the top line. Never overwrite it. Facts come from the original and the person's own answers, never from an earlier rewrite alone.
+If the source is a PDF, check the extracted text against the page before using it, the same check /audit runs: extract it two ways if you can (`pdftotext` and `pdftotext -layout`) and look at the page itself (render it, or ask for a screenshot). Look for a sidebar or column extracted before the name or mixed line by line, URLs broken by wrapping into dead links, letter-spaced headings extracted as "E D U C A T I O N", and anything else out of reading order. Work from the page, carry the real URL, and name each problem in one line; the plain one-column record fixes them all.
 When more than one resume-like file is visible (a demo one-pager, an old
 version, a tailored copy, the full CV), never pick silently: name the
 candidates with their dates and lengths, defaulting to the fullest recent
 one, and confirm. Then say which source this rewrite used, in the first
 line of the conversation. A rewrite of the wrong source is thin in ways no
-later rule can catch. If an audit for this resume exists in this conversation or `memory/audits/`, start from its three fixes and its probe answers. Anything the probe already answered is material: use it as given and never ask it again. If not, run the /audit rubric first and show the short version.
+later rule can catch. If an audit for this resume exists in this conversation or `memory/audits/`, start from its three fixes and its probe answers. Anything the probe already answered is material: use it as given and never ask it again. Read `memory/facts.md` too, before the first question, and never ask what is already there. If not, run the /audit rubric first and show the short version.
 
 Standing alone is normal. If /audit is not installed here, do not send the person off to get it: read the resume yourself, form the three biggest fixes with the same honesty rules that govern everything below, show them in short form, and proceed. This kit never requires another kit.
 
@@ -29,13 +31,13 @@ Say up front, before the first question: "This is the slow kit. Twenty to forty 
 
 Then work, in this order:
 
-**1. The interview, one question at a time.** Every vague bullet the audit flagged and the probe did not already answer becomes a question: "what did you actually do on the redesign?", "how big was that, roughly?", "what happened after?". One question per message, plain English. Their answers are the only new material allowed. If they do not know a number, the bullet gets written without one; a real bullet without a metric beats a fake metric.
+**1. The interview, one question at a time.** Every vague bullet the audit flagged and the probe did not already answer becomes a question: "what did you actually do on the redesign?", "how big was that, roughly?", "what happened after?". One question per message, plain English. Their answers are the only new material allowed. If they do not know a number, the bullet gets written without one; a real bullet without a metric beats a fake metric. When a bullet could carry a tool, ask which tool they used on it. For the user's own resume, append every new fact they state (a number, a gap they admit, a "never done X", a "not sure") to `memory/facts.md` as one dated line: the date, their own words in quotes, and "rewrite". When it disagrees with an older file, the newer dated fact wins; say so in one line.
 
 **2. The rewrite, section by section.** Headline first (what they are, at what scope), then experience newest first, each bullet rebuilt as a decision or contribution with its consequence. Keep their voice plainer, not fancier. Show each section as it is rewritten, with one line on why it changed, so they learn the pattern and not just the output.
 
 **3. The honest remainder.** (For the person, never the employer: on the
 HTML record it renders as screen-only coaching and NEVER prints; a
-submitted resume that critiques itself is self-sabotage.) End with what the rewrite could not fix: real gaps that no wording covers (a missing portfolio, no shipped work in the target field, a two year hole). Name each plainly, with the practical move: build the thing, address it in the interview, or accept it and lead with strength elsewhere. Never advise papering over.
+submitted resume that critiques itself is self-sabotage.) On the record it sits after the resume. End with what the rewrite could not fix: real gaps that no wording covers (a missing portfolio, no shipped work in the target field, a two year hole). Name each plainly, with the practical move: build the thing, address it in the interview, or accept it and lead with strength elsewhere. Never advise papering over.
 
 Skills never lead. A resume that opens with a skills wall or competency
 chips spends its best real estate on words anyone can type. Tools and
@@ -56,9 +58,13 @@ must be traceable to the SOURCE DOCUMENT or to the person's own words in
 this conversation. Session memory of other people's resumes is not a
 source; when several candidates pass through the same conversation, their
 material bleeds unless this rule is enforced mechanically. Before
-delivering, walk the rewrite role by role against the original file and
-point to where each one appears. A role that cannot be pointed to does
-not exist, no matter how well it fits. Discipline lenses from /audit apply to how bullets are shaped. Simple English, short sentences, no em dashes in anything written for them.
+delivering, walk the rewrite claim by claim, not role by role: every
+sentence must trace to the original resume, the probe answers, this
+conversation, or `memory/facts.md`, and its wording must not stretch the
+source ("as much as the designers did" when they said "sometimes" fails).
+List in the conversation every sentence that does not trace, then fix or
+cut it before saving. A role that cannot be pointed to does not exist, no
+matter how well it fits. Discipline lenses from /audit apply to how bullets are shaped. Simple English, short sentences, no em dashes in anything written for them.
 
 CONTENT parity is absolute; FORMAT defaults to plain. Before delivering,
 put the original and the record side by side: if the original carries more
@@ -92,7 +98,10 @@ anyone else's resume, nothing goes in `memory/`: write the record to the
 system temp folder and say it is not saved in the project. The page shows the FULL resume with the changes visible: rewritten
 passages carry a subtle highlight and a one-line note directly under the
 changed line saying why ("was: 'helped with the redesign'"), in the normal
-flow of the page, never positioned in the margin. Unchanged content sits unmarked. On
+flow of the page, never positioned in the margin. A merged bullet carries
+one note that quotes every line it replaced ("was: 'line one' + 'line
+two'"). A deleted bullet has no line left to carry a note, so it appears
+only in the changes block, as "removed: 'old line' (why)". Unchanged content sits unmarked. On
 screen it wears Build with Jose (paper, ink, orange, Literata headings,
 mono kicker) with a one-line legend for the highlights. In `@media print`
 the chrome, the highlights, and the notes all disappear and what prints is
@@ -123,9 +132,9 @@ clean, complete resume with no highlights and no chrome:
 (On Windows or Linux, find chrome/chromium on PATH first.) The PDF takes
 the record's name and sits beside it, so a tailored PDF never overwrites
 it. Tell them where the PDF landed. Then run the slop scan before calling it done: extract the
-PDF's text and search it for process vocabulary ("was:", "rewrite", "chip
+PDF's text and search it for process vocabulary ("was:", "removed:", "rewrite", "chip
 row", "skills rule", "screen only", "sync", "Build with Jose", "GENERATED
-BY", and anything else that describes the making rather than the person).
+BY", "From the audit", "fix 1", "probe", "legend", and anything else that describes the making rather than the person).
 Any hit is a failed delivery: fix the source, regenerate, rescan. The scan
 is mechanical on purpose; eyes miss what they wrote themselves. If no Chrome exists on the machine, say so and give the
 manual route: open the record, Cmd+P, save as PDF; the result is identical.
@@ -134,7 +143,8 @@ The record opens with its own CHANGES BLOCK, above the resume and below
 the legend: a Build with Jose card that links back to the audit record
 this rewrite worked from ("From the audit: <link>", a relative link to the
 real file, for example ../audits/2026-12-09-audit.html) and summarizes every
-change in one line each, matching the highlights below. The person sees
+change in one line each, matching the highlights below, plus every deletion,
+which appears only here. The person sees
 the whole delta at a glance instead of hunting through the notes. The block is
 screen chrome: it never prints, and if no audit record exists the link is
 omitted rather than pointed at nothing.
@@ -161,11 +171,18 @@ describes the person or the rewrite; the second kind gets deleted. No
 provenance, no process notes, no "nothing invented", no print instructions
 on the page: a resume that
 explains how it was made reads as machine output, which is the one thing it
-must never do. The header is the person's name and contact line, period.
+must never do. The header is the person's name and contact line, period. Work status
+(for example "Permanent resident, Canada") joins the contact line only if
+the person asks for it.
 How it was made lives in the conversation and the markdown, not on the
 record. Close with: "your rewrite is open in
 the browser. Print to PDF from there when you need to submit it." If the
 markdown is edited later, regenerate the HTML and say "refresh the tab."
+
+This kit does not edit `memory/stories.md` (the prep kit owns it). The new
+facts it learned are in `memory/facts.md`, and prep reconciles its stories
+against them the next time it runs. If `memory/stories.md` exists, say that
+in one line.
 
 Afterward: if they have a specific posting in hand, the next move is /tailor.
 

@@ -50,15 +50,17 @@ The insight the whole skill rests on: **a format is a borrowed grammar.** People
 3. **Ask, do not guess.** If a format needs a fact the career file lacks, stop and ask one question. Do not fill the gap with a plausible sounding sentence.
 4. **Simple language.** Short sentences. This gets used by people whose first language is not English.
 5. **One file, standalone.** Every artifact is a single HTML file with inline CSS and JS. No build step, no dependencies, no external assets except fonts. It has to open by double clicking, forever.
-6. **Honesty section is not optional, except on the Plain CV.** Every other long format carries a place where the person names a real gap. It is the most persuasive part of those artifacts and the first thing people try to cut. The Plain CV never carries one: it is the document that gets submitted, and a submitted resume that critiques itself works against the person. Its gaps belong in the interview.
+6. **Honesty section only where self-critique is expected.** Formats whose grammar has a place for doubts carry one: the memo's risks, the PR-FAQ's hard questions, the battlecard's landmines, the status page's incidents, the pricing page's fine print, the ROI model's sensitivity note, the playful formats' honest gap. There it is the most persuasive part and the first thing people try to cut, so keep it. Never on the Plain CV, and never on the format the person sends as their main application piece (for a product designer, the case study they send with applications): a submitted piece that critiques itself works against the person, and those gaps belong in the interview. In Phase 1, ask whether this artifact is the main piece they will send; if yes, no honesty section.
 
 ## Phase 0: Build the career file (once, then keep it in step)
 
 The career file lives at `memory/career.md`, beside the rest of the job search, never at the project root.
 
-If it does not exist, make it before anything else, and start from what earlier kits already saved. Read, if present: the newest `memory/resume/YYYY-MM-DD-rewrite.md` (else the resume named in `memory/profile.md`, else a resume file the person points to), the probe answers in `memory/audits/`, `memory/profile.md`, and `memory/stories.md`. Fill every part of the structure in `career.example.md` those sources answer, and note where each fact came from.
+If it does not exist, make it before anything else, and start from what earlier kits already saved. Read, if present: `memory/resume/original.md` (the person's own resume, the source for facts), the newest `memory/resume/YYYY-MM-DD-rewrite.md` (the current wording), any tailored copies beside it, `memory/facts.md` (the dated facts and gaps the person stated in /audit, /rewrite, /tailor and other kits), the probe answers in `memory/audits/`, `memory/profile.md`, and `memory/stories.md`. If none of these has the resume, ask for it; for the user's own resume, save an exact copy to `memory/resume/original.md` (text words unchanged, source path on the top line) unless that file exists. Fill every part of the structure in `career.example.md` those sources answer, and note where each fact came from. Every fact traces to the original resume or the person's own words, never to a Claude-written rewrite alone.
 
-Then ask only what the draft cannot answer, one question at a time, waiting for each answer. The full list is below; skip every question the draft already answers. Usually that leaves quotes, teaching, gaps not yet named, links, and what must never be published.
+When sources disagree, the newer dated fact wins (a dated line in `memory/facts.md` beats an older `memory/stories.md` or rewrite), and say so in one line: "stories.md says no number for disputes; facts.md from 2026-12-09 says 18,000 to 11,000, using that."
+
+Then ask only what the draft cannot answer, one question at a time, waiting for each answer. The full list is below; skip every question the draft or `memory/facts.md` already answers. Append each new answer to `memory/facts.md` as one dated line: the date, the person's own words in quotes, and "resume-formats". Usually that leaves quotes, teaching, gaps not yet named, links, and what must never be published.
 
 1. Name, current title, current employer, and the one line you would use to describe what you do.
 2. For each role, most recent first: title, employer, dates, and what you were actually responsible for. Scope matters more than title, so ask for team size and budget or reach if they are known.
@@ -72,7 +74,7 @@ Then ask only what the draft cannot answer, one question at a time, waiting for 
 
 Write it to `<CAREER_FILE>` in the structure shown in `career.example.md`, and say in one line that it is saved there. Then read it back and ask the person to correct anything wrong. **This file is the source of truth for every artifact after this.**
 
-**Keeping it in step with the resume.** The resume in `memory/resume/` is the document that gets submitted; the career file is the fuller record behind every format. At the start of every run, compare dates: if a rewrite in `memory/resume/` is newer than the career file, read it, show what it adds or changes, and update the career file once the person confirms. A new fact learned while building a format goes into the career file, and say that the resume does not have it yet (/rewrite can add it). This skill never edits the resume files.
+**Keeping it in step with the resume.** The resume in `memory/resume/` is the document that gets submitted; the career file is the fuller record behind every format. At the start of every run, compare dates: if a rewrite in `memory/resume/`, or a line in `memory/facts.md`, is newer than the career file, read it, show what it adds or changes, and update the career file once the person confirms. A new fact learned while building a format goes into the career file and into `memory/facts.md`, and say that the resume does not have it yet (/rewrite can add it). This skill never edits the resume files.
 
 ## Phase 1: Pick the format
 
@@ -87,7 +89,7 @@ Ask who the artifact is for and what happens after they see it. Then choose from
 - Someone who will only give you fifteen seconds: **one-pager**, **operator card**.
 - A warm audience who already likes you and will share it: **arcade**, **trading cards**, **quiz**, **tour**.
 
-**Say the risk out loud before building.** The playful formats are memorable and they are a filter. Some readers will love them and some will think they are unserious. That is a real trade, and the person choosing needs to make it knowingly. When in doubt, build two: the plain CV and one interesting one.
+**Say the risk out loud before building.** The playful formats are memorable and they are a filter. Some readers will love them and some will think they are unserious. That is a real trade, and the person choosing needs to make it knowingly. When in doubt, build two: the plain CV and one interesting one. When a rewrite exists, the plain CV is that rewrite, so only one new file gets built: say so in one line and give the path of the plain one (the tailored copy in `memory/resume/` if this artifact is for that same company, else the newest rewrite).
 
 ## Phase 2: Learn the format's real grammar
 
@@ -116,7 +118,7 @@ Do that mapping table for whatever format is chosen, **before writing any HTML**
 - Mobile first. Most of these get opened on a phone from a link in a message.
 - Real content only. No lorem, no placeholder boxes, no "coming soon".
 - Every claim traceable to the career file.
-- Include the honesty section (never on the Plain CV, see rule 6).
+- Include the honesty section only where rule 6 allows it (never on the Plain CV or the main piece they send).
 - Keyboard focus visible, respects `prefers-reduced-motion`, and passes a contrast check.
 - Add `<meta name="robots" content="noindex">` by default, so the page stays out of search results if the person later puts it online. Remove it only if they want to be found by search and their search is not quiet. Say which in one line.
 
@@ -161,8 +163,9 @@ For: recruiters with 40 tabs open, portals that want a PDF.
 Grammar: name, roles newest first, outcomes as bullets, education, done.
 Mapping: direct. No cleverness survives here, so bring none. No honesty
 section: this is the submitted document (rule 6).
-Look: if a rewrite exists in `memory/resume/`, the Plain CV is that resume:
-use its record and PDF, do not build a second plain resume. Otherwise one
+Look: if a rewrite exists in `memory/resume/`, the Plain CV is that resume
+(the tailored copy for this company if there is one): use its record and
+PDF, do not build a second plain resume, and tell the person where it is. Otherwise one
 clean typeface, black on white, one column, prints on two pages.
 Risk: none. This is the format you always also have.
 
@@ -186,6 +189,10 @@ For: executives and operators; anyone who reads before deciding.
 Grammar: to/from/date/re, situation, what I have done elsewhere, what I would
 do here, risks, ask.
 Mapping: outcomes become precedents; gaps go in risks, stated first by you.
+Never name a real company as the reader or make claims about its plans: the
+"to" line is a role ("To: the hiring manager"), the situation uses only the
+posting's own words, and "what I would do" is labeled as a plan built from
+the person's own past work.
 Look: serif, narrow measure, no decoration.
 Risk: none, and badly underused.
 
@@ -201,9 +208,13 @@ Look: newswire plain, then document plain.
 Risk: low with PM audiences; explain-the-joke risk elsewhere.
 
 ### 6 · Case study
-For: consultants, agencies, senior ICs.
-Grammar: situation, constraint, approach, result, what I would do differently.
-Mapping: one role or project told fully; numbers where they exist.
+For: product designers (the portfolio piece), consultants, agencies, senior ICs.
+Grammar: situation, constraint, approach, result, what I would do differently
+(leave that part out if the person has no real answer). First person.
+Mapping: one role or project told fully; numbers where they exist. No
+honesty section when this is the case study the person sends with
+applications (rule 6); a case study used as a leave-behind after an
+interview may carry one.
 Look: editorial with pull-quotes from real testimonials; if there are none,
 the person's own words labeled as theirs, or no quote.
 Risk: none.

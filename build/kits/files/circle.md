@@ -24,6 +24,10 @@ $ARGUMENTS
 - `memory/warm-circle.md`: the people. Read it first, every run.
 - `memory/rooms.md`: the room catalogue. Optional. Only exists if the user starts it.
 - `memory/profile.md`: read it if it exists, for the user's name and anything they keep confidential (for example a job search their employer must not hear about). Never write to it.
+- `memory/voice/voice-profile.md`: how the user writes. Read it before every draft, if it exists. Never write to it.
+- `memory/facts.md`: facts about the user, shared with the other kits. Read it if it exists, before you ask the user anything about themselves or draft a line about their own work. Never ask what is already there.
+
+**Facts about the user go in `memory/facts.md`. Facts about other people stay in `memory/warm-circle.md`.** When the user tells you a new fact about themselves or their own work (a result, a number, a new job, something they made or promised to share), append one line to `memory/facts.md`: `- YYYY-MM-DD: "<their own words>" (circle, <what was being added or drafted>)`. Create the file at the first new fact. Never put another person's details there. If `memory/facts.md` and an older file (for example `memory/stories.md`) disagree about the user, use the newer dated fact and say so in one line.
 
 Standalone is normal. If there is no `memory/` folder, this kit still works: create `memory/` and the file at the first save, not before.
 
@@ -84,7 +88,7 @@ Field rules:
 - `Knows I am looking`: `yes`, `no`, or `unsure`. Only `yes` lets a draft mention the search. If `memory/profile.md` says the search is confidential, that means: never to anyone marked `no` or `unsure`. Someone marked `yes` already knows, so a draft to them may mention it when it fits. A recruiter who talked with the user about a role counts as `yes`.
 - `Private`: anything said in confidence, and any sensitive health, family, money, or immigration detail. It stays for memory. It never goes into a draft, a log line, a summary, or any other file. Ordinary life news the person shared openly (kids starting school, a marathon, a move) is not private: it goes in `Cares about` or `Last talked about`, and a draft may mention it lightly. When unsure which it is, put it in `Private` and ask.
 - `Every`: how often it makes sense to be in touch with this person. Default `6 weeks` when the user does not say. A former close colleague might be 3 months. Someone who went quiet: 3 months.
-- `Next`: a date and what would make it worth reaching out. `Next` date = `Last touch` date + `Every`. If `Last touch` is `unsure`, `Next` is `unsure` too. Two exceptions: if something is owed, `Next` is within a week of today, because a promise does not wait for the cadence; if something real is coming sooner (a new job, a launch), use that date.
+- `Next`: a date and what would make it worth reaching out. `Next` date = `Last touch` date + `Every`. If `Last touch` is `unsure`, `Next` is `unsure` too. Two exceptions: if something is owed, `Next` is within a week of today, because a promise does not wait for the cadence; if something real is coming sooner (a new job, a launch), use that date. If the date worked out at Add is already in the past, `Next` is within a week of today. If there is no reason yet, write `look again` after the date.
 - `Log`: append only. Never rewrite or delete old log lines, except when removing a person completely.
 
 ## Route by intent from $ARGUMENTS
@@ -114,7 +118,7 @@ I owe: ...
 Next: 2026-08-25, send the target list.
 ```
 
-Leave out any line that is `unsure` or `none`, except `Next`: if there is no `Last touch` and nothing owed, write "Next: unsure. When did you last talk?" Then the one optional risk line, if any. Then ask at most two short questions, only about things that are missing and would make a future message better: what they care about, what was promised, whether they know the user is looking. If the entry is already useful, ask nothing. Never ask for things the user would have to look up.
+Leave out any line that is `unsure` or `none`, except `Next`: if there is no `Last touch` and nothing owed, write "Next: unsure. When did you last talk?" Then the one optional risk line, if any. Then ask at most two short questions, only about things that are missing and would make a future message better: what they care about, what was promised, whether they know the user is looking, which company they work at (when the role is known but the company is not). If the entry is already useful, ask nothing. Never ask for things the user would have to look up.
 
 If the person is already in the file, update their block instead of adding a second one, append a log line, and say "Updated" instead of "Added".
 
@@ -219,8 +223,12 @@ Rules for every draft:
 - Never invent a fact about the person: no new role, launch, trip, or news that is not in the entry or the user's words. Never invent a link, an article title, or a company. Where a link goes, write `[link]` and say in "Before you send" that the user must add the real one.
 - Never describe what the user is sending beyond what they told you. If they said "my prompt chain", the draft says "my prompt chain", not how many steps it has or how it works.
 - If more than three months have passed, it is fine to say so plainly in one short phrase ("this is out of nowhere, but..."). Do not apologise at length.
-- The user's voice: simple English, short sentences, common words, contractions fine. No em dashes. No exclamation marks unless the user writes that way. No clichés. It should sound like something the user would say out loud to this person.
-- Check the draft before showing it: would it work for ten people? Then it is not specific enough. Rewrite it or say wait.
+- The user's voice: if `memory/voice/voice-profile.md` exists, follow it, including its Corrections section. Where it and this list differ (for example, it says the user never uses contractions), the profile wins. If there is no profile: simple English, short sentences, common words, contractions fine. Either way: no em dashes, no exclamation marks unless the user writes that way, no clichés. It should sound like something the user would say out loud to this person.
+- A line about the user's own work (a result, something they learned) must come from what they said today, `memory/facts.md`, or a file they wrote, never from a guess.
+- Check the draft before showing it, line by line:
+  - Would it work for ten people? Then it is not specific enough. Rewrite it or say wait.
+  - Does any line describe the thing being sent (what is in it, what it covers, who it helps) beyond the user's own words? Cut that line. "Here is the doc I mentioned" is enough.
+  - Does every fact trace to the entry, the user's words today, or `memory/facts.md`? Cut anything that does not.
 
 Never send anything. Never offer to send. Never open an email client or a messaging app. The user sends from their own account.
 
@@ -235,7 +243,7 @@ Then update the block:
 - `Last touch`: today (or the date the user gives) and what happened, in a few words.
 - `Last talked about`: update if there was a real conversation or reply.
 - `I owe`: clear what was done. Add anything new the user promised.
-- New facts the user tells you (new job, new project, a child, a move) go into the right field. Only what the user said.
+- New facts the user tells you about this person (new job, new project, a child, a move) go into the right field. Only what the user said. New facts about the user themselves go in `memory/facts.md`, not in this block.
 - `Next`: new date from `Every`, and the next real reason if there is one, else "nothing planned".
 - Append one log line.
 
@@ -260,14 +268,14 @@ Removal leaves no tombstone, no "removed on" line, no reason. Gone means gone.
 
 ## Room catalogue (optional)
 
-For people who go to meetups, panels, workshops, community groups. One file, `memory/rooms.md`, one row per event, filled the same night. It records which rooms were actually worth going to, so the user stops going back to the wrong ones.
+For people who go to meetups, panels, workshops, community groups. One file, `memory/rooms.md`, one row per event, best filled the same night. Older events are fine: a month is enough for the date. It records which rooms were actually worth going to, so the user stops going back to the wrong ones.
 
 Create it on the first room, with this header:
 
 ```markdown
 # Rooms
 
-Which rooms were worth it. One row per event, filled the same night.
+Which rooms were worth it. One row per event, best filled the same night.
 
 | Date | Event | Type | Who was there | Who I met | Again? |
 |---|---|---|---|---|---|

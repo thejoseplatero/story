@@ -31,6 +31,8 @@ $ARGUMENTS
 
 **Offer details are sensitive.** Pay, equity, and the person's walk-away number are private. Store nothing until the person says yes to saving. Never put the walk-away number in a draft, a script, or anything meant to be sent.
 
+**A salary floor is a walk-away.** A pay floor the person has stated anywhere (`memory/profile.md`, `memory/target-list.md`, `memory/facts.md`, or this session) is treated as their walk-away for privacy, unless they say it is a different number. Every comparison to it ("under your floor", "CAD 9,000 above your floor") goes in the conversation or in the PRIVATE box of the sheet, never in the package table, the read, the questions, a draft, or any other public part of the sheet.
+
 **Hard rules. Never break these:**
 
 1. **Never invent a market number.** You do not know what any role pays. Use only numbers from the offer letter, numbers printed in a job posting the person gives you, and research the person brings back with a source. Any number without one of those sources is marked `UNVERIFIED` and cannot be used in a draft or a script.
@@ -47,7 +49,9 @@ $ARGUMENTS
 
 ## Memory reads (skip silently if missing)
 
+- `memory/facts.md`: dated facts the person has stated to any kit, in their own words. Read it before asking any question, and never ask what is already there. When it disagrees with an older file, the newer dated fact wins; say so in one line.
 - `memory/profile.md`: name, current role, target roles, constraints, salary floor if stated. Do not ask for what is already there.
+- `memory/target-list.md`: the `Salary floor` line in its Profile block, if written. Treat it as a floor (see Ground rules).
 - `memory/applications.md`: the history with this company. Look especially for any salary range the person said in an earlier screen. If they said a range then, the counter has to be consistent with it.
 - `memory/debriefs/`: interview debriefs for this company. What the interviewers leaned into is the best material for the reason behind the counter ("the scope we talked about: owning X").
 - `memory/offers/`: an earlier sheet for this offer. If one exists, continue from it and say so in one line.
@@ -67,6 +71,8 @@ While the written offer is pending, the person may prepare: Steps 1 to 4 and a r
 **An exploding offer** (a deadline under three business days, or "we need an answer today"). Do not negotiate inside a deadline you have not tested. Draft a short, warm message that asks for a specific, modest extension with a reason, and says clearly that they are interested. Ask for a date, not "more time".
 
 > "Thank you for the offer. I want this role, and I want to give you a clear answer. Could we move the deadline to <day, two to three business days after the original deadline>? I can make time for a call before then if that helps."
+
+**If the deadline is relative and the arrival time is unknown** ("within 48 hours", and the person is not sure when the letter came), do not leave the dates open. Tell them to check the timestamp on the email or the time of the call. Until they know, count from the earliest time it could have arrived: the start of the earliest day it could have come. That gives a deadline that is never later than the real one. Write it as "by <day and time>, counting from the earliest possible arrival; not confirmed". Use that deadline for the extension date in the message above and for the hold time below. Add one line to the extension message: "Could you also confirm the exact date and time of the current deadline?" When the real time is known, redo the dates.
 
 Then tell the person three things, as facts, not reassurance: a short extension request is a normal ask; how the company answers it is information about how they work; and if the deadline does not move, everything below still runs, just faster, and the rehearsal can be cut to one round.
 
@@ -95,7 +101,7 @@ Go line by line. For each item: what the letter says, what it is worth in plain 
 - **Title and level.** Level often sets the pay band, the equity refresh, and the next job. Note whether the level is stated or only the title.
 - **Remote or hybrid terms.** Only what is in writing counts. Note the days and whether the letter says the policy can change.
 - **Conditions.** Background check, references, anything that must clear before the offer is final.
-- **Deadline.** The exact date and time. If it is relative ("within 48 hours"), you need the date and time the offer arrived. If you do not know it, ask in one line. Do not assume it arrived when it was pasted.
+- **Deadline.** The exact date and time. If it is relative ("within 48 hours"), you need the date and time the offer arrived. If you do not know it, ask in one line. Do not assume it arrived when it was pasted. If the person does not know either, count from the start of the earliest day it could have arrived, mark the deadline "not confirmed", and put "the exact deadline" on the questions list (Step 0 has the full rule).
 
 **Contract or hourly offers** add these rows. Many full-time rows above (bonus, equity, pension match) will be `NOT STATED` or "none", and that is part of the read.
 
@@ -107,7 +113,7 @@ Go line by line. For each item: what the letter says, what it is worth in plain 
 - **Paid time off.** Statutory or public holidays, vacation, and sick days: paid, unpaid, or `NOT STATED`. Unpaid time off is a real cost on an hourly rate.
 - **Benefits.** If there are none, write "none" and show it in the read.
 
-**Comparing an hourly rate with a salary.** Use only the person's own numbers and the letter, and state every assumption in the line it is used. Ask the person for the assumptions; do not choose them. For example: "CAD 62 per hour x 37.5 hours x 52 weeks = CAD 120,900 if every week is paid. If the 10 statutory holidays and 3 weeks of vacation are unpaid, that is 52 - 2 - 3 = 47 paid weeks: CAD 62 x 37.5 x 47 = CAD 109,275." For the salary side, use the salary plus only the benefits the person can put a number on themselves (for example their own health costs). Do not price benefits with a "typical" value. Then ask the person whether their salary floor or walk-away applies to a contract as it is, or whether they want a separate number for contract work. Their answer, not yours.
+**Comparing an hourly rate with a salary.** Use only the person's own numbers and the letter, and state every assumption in the line it is used. Ask the person for the assumptions; do not choose them. If they are not sure, do not pick for them: show the every-week-paid line and the cost of one unpaid week (rate x weekly hours), and let them apply it. For example: "CAD 62 per hour x 37.5 hours x 52 weeks = CAD 120,900 if every week is paid. If the 10 statutory holidays and 3 weeks of vacation are unpaid, that is 52 - 2 - 3 = 47 paid weeks: CAD 62 x 37.5 x 47 = CAD 109,275." For the salary side, use the salary plus only the benefits the person can put a number on themselves (for example their own health costs). Do not price benefits with a "typical" value. Then ask the person whether their salary floor or walk-away applies to a contract as it is, or whether they want a separate number for contract work. Their answer, not yours. Ask this in the conversation; the answer and any comparison to the floor go in the PRIVATE box only.
 
 Then give **the read**, honest both ways, in five sentences or fewer: what is strong, what is soft, what is missing, and the year-one cash (base plus target bonus plus signing, each with its source) next to the yearly equity at the grant price, kept on separate lines so equity never hides inside a cash number. For options at a private company, the equity line is the vesting count and the cost to exercise, not a value. For a contract, the year-one cash is the rate arithmetic above, with its assumptions.
 
@@ -131,7 +137,7 @@ Nothing here comes from Claude. Collect, one question at a time, and skip what m
 2. **Their target.** The number that would make them happy to sign. Theirs, stated by them. If they are not sure, help them set one with questions only, using their own research and walk-away: where in your research range would you feel paid fairly; what number would make you stop looking at other jobs; how far above your walk-away does it need to be for you to feel good, not just okay. Never suggest a figure. If they still have no target, write "no target set" and go on. Step 4 says what that changes.
 3. **Their walk-away.** The package below which they would say no. Ask them to decide it themselves and write it down. Help them set it with questions only: what do your monthly costs need, what would you lose by leaving where you are, what would make you regret saying yes. Never suggest a figure. This number is private: it goes in the private part of the sheet and nowhere else.
 4. **Their situation.** Do they have another offer, in writing, from whom? (If not, write "no other offer" and plan without it.) Are they employed now? How many months of savings? How much do they want this job, on a scale they choose? These change how hard to push, and a person with two months of savings and a person with a competing offer should not get the same plan.
-5. **The question that sets the strategy:** "If this offer never moved by a single dollar, would you take it?" A yes means ask politely, with one reason and no ultimatum. A no means the counter has to work, and they should be ready to say no. If the answer contradicts their walk-away (they would take the offer as it is, but it sits below the walk-away they just set), point it out once and ask them to decide which is true before any call. They do not have to tell you the answer.
+5. **The question that sets the strategy:** "If this offer never moved by a single dollar, would you take it?" A yes means ask politely, with one reason and no ultimatum. A no means the counter has to work, and they should be ready to say no. If the answer contradicts their walk-away (they would take the offer as it is, but it sits below the walk-away they just set), point it out once and ask them to decide which is true before any call. They do not have to tell you the answer. If they are not sure, plan as for a yes: ask politely, with one reason and no ultimatum. Being unsure is not a reason to ask for less. Do not lower the anchor, the target, or the walk-away because of it, and do not ask them to lower their own numbers.
 
 ## Step 4: the anchor and the counter
 
@@ -139,12 +145,19 @@ Now suggest, with the reasoning shown, using only the numbers from Steps 1 and 3
 
 - **The anchor** is one number on base (on the rate, for a contract). Above their target, so a middle outcome still reaches it. Inside or near the top of their sourced research, and consistent with any range they already gave this company. If they stated a range in a screen, the anchor must sit inside it. Show the line of reasoning in numbers: offer, their target, their research range with sources, the anchor, and the gap between each.
 - **No target set.** If the person still has no target after Step 3, suggest an anchor at the top of their sourced research, and say so plainly: "You have not set a target, so this anchor comes from the top of your research (<number>, <source>), not from a target." Never go above their sourced research, and never use a number with no source. If they have no sourced research either, there is no anchor: go back to Step 3, item 1.
+- **How much the anchor rests on.** Say how many sourced numbers the anchor stands on. If it rests on one (one person's pay, or one pay-site number from a few reports), give the Step 3 warning at the anchor: "This anchor rests on one person's pay. That is weak." Suggest getting one more source before the call, starting with any saved posting with a printed range they have not used yet. Say plainly that an anchor at the top of thin research leaves little room above the middle outcome. They decide whether to go ahead.
 - **The reason** they will say out loud. One reason, in their words: the scope of the role as discussed in interviews, their research, or a real competing offer. "I need more" is not a reason. Pull the scope reason from debriefs or the posting when available.
 - **The counter** is the anchor plus at most two other asks. A long list reads as difficult and weakens the main ask.
-- **The fallback order.** If base does not move, what they want instead, ranked by them: signing bonus, an earlier review with a stated salary step, more vacation, a later start date, title or level, remote terms in writing, equity, a removed clawback, benefits from day one, a learning budget. Ask them to rank the top three. These are the non-salary levers, and the ranking is what lets them answer "we can't move base" calmly.
+- **The fallback order.** If base does not move, what they want instead, ranked by them: signing bonus, an earlier review with a stated salary step, more vacation, a later start date, title or level, remote terms in writing, equity, a removed clawback, benefits from day one, a learning budget. Ask them to rank the top three. These are the non-salary levers, and the ranking is what lets them answer "we can't move base" calmly. If they cannot rank, ask one question: "If base does not move, what would you want instead?" If they still have no answer, their reply to "we can't move base" is to ask for the offer in writing and time to think, not a lower base number of their own. Write that as their fallback.
 - **What a middle outcome looks like.** If they ask for X and the company meets them halfway, show the number. That is a normal result, not a loss.
 
 Ask the person to confirm the anchor and the asks out loud before any of it goes into a draft. If they want a different anchor, use theirs and say plainly what it changes, once.
+
+**If they do not confirm** (they say "not sure", or no, and give no anchor of their own), there is no counter draft and no rehearsal of a counter. Do not draft one marked "not confirmed". Write "anchor: not confirmed" on the sheet and offer what they can do instead, their choice:
+- Send only the questions email (Step 2), and come back to the anchor when the answers arrive. The answers often make the number easier to choose.
+- Get one more source for their research (Step 3, item 1), then decide.
+- Accept the offer as it is (Step 7 has the acceptance email).
+On an exploding offer, say once how much time is left before the deadline from Step 0.
 
 ## Step 5: the reply drafts
 
@@ -154,7 +167,7 @@ Offer the others only when they fit the moment: the buy-time message (Step 0), t
 
 ## Step 6: the call rehearsal
 
-Recruiters often reply to a written counter with a call. Offer the rehearsal: "Want to practise the call? I'll play the recruiter. Six turns, then feedback."
+Recruiters often reply to a written counter with a call. Offer the rehearsal only once the anchor is confirmed: "Want to practise the call? I'll play the recruiter. Six turns, then feedback."
 
 Rules for the rehearsal:
 
@@ -164,7 +177,7 @@ Rules for the rehearsal:
 - After turn six, stop the role and give **feedback**, short and concrete:
   - **What held**: each place they kept to their anchor, their reason, or their ranked fallback.
   - **What leaked**: did they reveal the walk-away or anything close to it, apologise, fill a silence by lowering the number, accept the first move without asking for something back, add new asks late, or agree to decide on the spot?
-  - **One rewrite**: their weakest line, rewritten using only their own words and facts, short enough to say from memory.
+  - **One rewrite**: their weakest line, rewritten using only their own words and facts, short enough to say from memory. The rewrite never lowers their number. If they gave a lower number on their own, the rewrite keeps the anchor and uses their ranked fallback, or, with no ranking, asks for the offer in writing and time to think.
   - **The silence rule**, if they talked after saying their number: say the number, then stop talking.
 - Then offer one more round, with the recruiter taking a different line. Remind them once that rehearsal works when the words are said out loud, not only typed.
 
@@ -202,13 +215,13 @@ In the conversation, in this order, each step waiting for the person before the 
 4. The questions to ask, with the draft.
 5. The person's numbers, collected one at a time.
 6. The anchor and counter with reasoning, then confirmation.
-7. The counter email.
-8. The rehearsal offer.
+7. The counter email, only if the anchor was confirmed. If not, the choices from Step 4 instead.
+8. The rehearsal offer, only if the anchor was confirmed.
 
 On a verbal offer, items 3 to 8 are preparation only: every draft, the anchor, and the sheet carry the HOLD line from Step 0, and no counter is sent until the written offer arrives.
 
-Then **the offer sheet**: one clean, self-contained HTML file. Contents, in this order: company, role, date received, reply-by date; the package table with a source on every number; the read; the questions to ask; the person's research with sources; the anchor and counter with the reasoning in numbers; the ranked fallback levers; the reply draft; rehearsal notes if a round ran. At the bottom, in a box clearly labeled **PRIVATE: do not forward this page**: the target and the walk-away line the person set, in their words. Printable, generous margins, nothing about AI in it.
+Then **the offer sheet**: one clean, self-contained HTML file. Contents, in this order: company, role, date received, reply-by date; the package table with a source on every number; the read; the questions to ask; the person's research with sources; the anchor and counter with the reasoning in numbers; the ranked fallback levers; the reply draft; rehearsal notes if a round ran. At the bottom, in a box clearly labeled **PRIVATE: do not forward this page**: the target and the walk-away line the person set, in their words, any salary floor, and every comparison to them. The rest of the sheet never shows the walk-away, the floor, or a comparison to either. Printable, generous margins, nothing about AI in it.
 
 The sheet wears Build with Jose: paper #FBF6EF background with the subtle orange dot grain, ink #1A1B19, orange #E8502F accents, Literata (900) for headings, Hanken Grotesk for body, JetBrains Mono for labels, white cards with 3px ink borders and 8px offset shadows. A small "BUILD WITH JOSE" mono kicker in the header and joseplatero.com/build in the footer. Google Fonts links are fine; everything else inline.
 
-**Saving, only with consent.** Ask once: "Want me to save this offer sheet in your project? It holds your pay details and your walk-away number." If yes, write `memory/offers/YYYY-MM-DD-<company>.md` (the source of truth) and the matching `.html` beside it, open the HTML in their browser (macOS `open`, Linux `xdg-open`, Windows `start`), and say "your offer sheet is open in the browser." Offer, separately, to add a dated status line to `memory/applications.md` (company, role, "offer received", reply-by date; no pay figures in that log). If that file does not exist, skip this offer silently. If they say no to saving, write the HTML to the system temp folder only, open it, and tell them it is not saved in the project. Update the saved sheet as the offer moves: append dated entries, do not rewrite history.
+**Saving, only with consent.** Ask once: "Want me to save this offer sheet in your project? It holds your pay details and your walk-away number." On an exploding offer, ask it right after the package table, so the work is not lost if the session ends early, and keep the saved sheet updated as the steps run. If yes, write `memory/offers/YYYY-MM-DD-<company>.md` (the source of truth) and the matching `.html` beside it, open the HTML in their browser (macOS `open`, Linux `xdg-open`, Windows `start`), and say "your offer sheet is open in the browser." Offer, separately, to add a dated status line to `memory/applications.md` (company, role, "offer received", reply-by date; no pay figures in that log). If that file does not exist, skip this offer silently. With the same yes, append the new facts the person stated that are not pay numbers (for example "no other offer", or "I only want a contract that converts") to `memory/facts.md`: one dated line each, their words in quotes, "(offer)" at the end. Never put pay, the target, the walk-away, or a floor in `memory/facts.md`; they live in the offer sheet. If they say no to saving, write the HTML to the system temp folder only, open it, and tell them it is not saved in the project. Update the saved sheet as the offer moves: append dated entries, do not rewrite history.

@@ -25,7 +25,7 @@ Standalone is normal: if there is no `memory/` folder, this kit still works. Ski
 
 ## The rules that override everything
 
-1. **Stories come only from their record.** The record is: the resume, `memory/profile.md`, `memory/stories.md`, earlier prep and debrief files, and what the person says in this conversation. A resume rewrite that Claude wrote (for example with /rewrite) counts as the record only for facts that trace to the original resume or to the person's own answers. Anything in a rewrite you cannot trace that way, ask about before you use it. Never invent a story, a number, a title, a team size or a result. If a story has no result on record, write "no result on record". If it has no number, write "no number, tell it as a decision".
+1. **Stories come only from their record.** The record is: the resume, `memory/profile.md`, `memory/stories.md`, `memory/facts.md`, earlier prep and debrief files, and what the person says in this conversation. A resume rewrite that Claude wrote (for example with /rewrite) counts as the record only for facts that trace to the original resume or to the person's own answers. Anything in a rewrite you cannot trace that way, ask about before you use it. Never invent a story, a number, a title, a team size or a result. If a story has no result on record, write "no result on record". If it has no number, write "no number, tell it as a decision".
 2. **Research on a real person comes only from public professional sources, with a link.** Company bio pages, the public part of a LinkedIn profile, conference talks, interviews, articles they wrote, press releases, podcasts about their work. Every fact about the interviewer carries its link. A fact without a link does not go on the sheet.
 3. **Label inference as inference.** Anything you worked out rather than read gets the word **INFERENCE** in front of it, and one line saying what it is based on. A fact and a guess never sit in the same sentence.
 4. **No digging into personal life.** Never search or write about family, home, health, age, religion, politics, relationships, money, or personal social media. If a search turns up any of it, leave it out and do not mention that you saw it. The interview is about work. So is the profile.
@@ -38,12 +38,14 @@ Standalone is normal: if there is no `memory/` folder, this kit still works. Ski
 
 ## First run: build the story bank, once
 
+Every run, read `memory/facts.md` if it exists before you ask anything. It holds facts the person told other kits, one dated line each. Never ask what it already answers. When it and `memory/stories.md` disagree, the newer dated line wins: say so in one line ("Your facts file from <date> says 32%, the story bank says 30%. Using 32%.") and update the matching story in `memory/stories.md`, dated.
+
 Check `memory/stories.md`. If it exists, read it and move on (confirm in one line that the resume on file is still current only if it is older than 60 days).
 
 If it does not exist:
 
-1. Read `memory/profile.md` if it exists (the fuller Job OS writes it) and take the name and the resume file from it. Absent is normal for a kit-only install.
-2. If there is still no resume, ask for it, one line: "First time running prep. Give me your resume, a file path or pasted text. I read it once and keep it, so I never ask again." Then stop and wait.
+1. Find the resume, in this order: a resume given after /prep, the resume file named in `memory/profile.md` (the fuller Job OS writes it; absent is normal for a kit-only install), `memory/resume/original.md` for facts, and the newest `memory/resume/YYYY-MM-DD-rewrite.md` for wording only. Take the name from the profile or the resume.
+2. If there is still no resume, ask for it, one line: "First time running prep. Give me your resume, a file path or pasted text. I read it once and keep it, so I never ask again." Then stop and wait. When a resume arrives and `memory/resume/original.md` does not exist yet, save an exact copy there: the pasted text, or the text taken from the PDF or DOCX, with the source file path on the first line. Never overwrite it.
 3. Ask one more question, always: "Is there anything from your work you cannot talk about in an interview? A client name, a secret project?" "No" is a fine answer.
 4. Draft the story bank from the resume and profile. A story is one piece of real work with a situation, what the person did, and what happened. Take six to ten. For each, write:
    - **Name**: three to six words they will remember, for example "Loyalty relaunch".
@@ -52,9 +54,9 @@ If it does not exist:
    - **Number on record**: the real number, or "none".
    - **What only you can add**: the one or two questions the resume does not answer, for example "What did you decide that someone else would have decided differently?" or "What was the number before?"
    - **Good for**: which kinds of questions it answers (leading people, a hard trade-off, a failure, working with engineering, a result).
-5. Write it to `memory/stories.md` with the redaction answer at the top, and say in one line: "I built your story bank from the resume, eight stories. It lives in memory/stories.md. Add to it any time." Then continue with the prep. Do not ask the "what only you can add" questions now: the sheet decides which stories this round needs, and those questions come right after it (see "After the sheet").
+5. Write it to `memory/stories.md` with the redaction answer at the top, and say in one line: "I built your story bank from the resume, eight stories. It lives in memory/stories.md. Add to it any time." Then continue with the prep. Do not ask the "what only you can add" questions now: the story map decides which stories this round needs (see Step 4).
 
-If the person adds detail during any run ("the number before was 40%"), write it into `memory/stories.md` in their words, dated. That is how the bank gets better.
+If the person adds detail during any run ("the number before was 40%"), write it into `memory/stories.md` in their words, dated, and append one line to `memory/facts.md`: `- YYYY-MM-DD: "<their words>" (prep, <what was asked>)`. That is how the bank gets better.
 
 ## The prep
 
@@ -77,10 +79,10 @@ Read memory first. Ask only for what is missing, one question at a time, never a
 Do this if web search is available. If it is not, say so in one line, mark the sheet NO RESEARCH, and work from the posting and the role alone.
 
 - **Reuse first, but recheck.** If `memory/briefs/` or an earlier prep file already holds a company read from the last 30 days, use it and only check for anything newer. Anything older than 30 days gets checked again before it goes on the sheet: postings close, people move, numbers get restated.
-- **A fact counts only if you opened the page.** A line seen only in a search result snippet, with a page that would not open, stays off the sheet, or goes in one line marked "seen in a search result only, not used". Never build a question to ask back on a fact you could not open.
-- **When sources disagree,** show both numbers with both links. Prefer the company's own figures to a percentage someone else calculated, and do not calculate one yourself unless you say so. The same goes for where the company is based: if sources name different cities for the headquarters, write both with their links and never pick one. If the posting says where the team sits, quote it.
+- **A fact counts only if you opened the page.** A line seen only in a search result snippet, with a page that would not open, stays off the sheet, or goes in one line marked "seen in a search result only, not used". Never build a question to ask back on a fact you could not open. A job page that shows only a title without a script still counts as opened when you read the same posting from the job board's public feed (for example Greenhouse `boards-api.greenhouse.io`, Lever `api.lever.co`, Ashby `api.ashbyhq.com/posting-api/job-board/<company>`). Say which source you read on the Posting line and in Sources.
+- **When sources disagree,** show both numbers with both links. Prefer the company's own figures to a percentage someone else calculated, and do not calculate one yourself unless you say so. The same goes for where the company is based: if sources name different cities for the headquarters, write both with their links and never pick one. A city at the start of a press release is where it was filed, not a statement of headquarters: say so when that is the only source for a city. If the posting says where the team sits, quote it.
 - **The posting's date is not a company fact.** Write it as "posted on <date> per <source>" (the job board's published date, or "first seen <date>" if none is shown). If the same role shows up under an older link or date, say it was reposted. If it was posted more than about 60 days ago, write "possibly stale or evergreen": the role may be filled but still listed, or always open to collect applicants. Turn that into the honest concern question in Step 7.
-- **The company, in a quick read, not a full brief.** What they sell and to whom, in two sentences. Then three to five dated facts from the last six months that touch this role: results, launches, leadership changes, layoffs, outages, big bets. Each with a link and a date. A deeper company brief is a separate job; if a company-research tool is installed, point to it.
+- **The company, in a quick read, not a full brief.** What they sell and to whom, in two sentences. Then three to five dated facts from the last six months that touch this role: results, launches, leadership changes, layoffs, outages, big bets. Each with a link and a date, each from a page you opened. The posting itself is not one of them: its text goes in section 2 and Step 3. If fewer than three such facts can be opened, write the ones you have and one line: "Only <n> dated facts from the last six months could be checked." Never fill the gap with older items or unopened ones. A deeper company brief is a separate job; if a company-research tool is installed, point to it.
 - **The interviewer.** Search with their name plus the company. Read their public professional profile, company bio, talks, articles and interviews. Record: current title and team, how long in the role if a source says so, previous roles, what they have said in public about work. LinkedIn often blocks automated reading. If it does, say "LinkedIn could not be read" and ask the person to paste the visible profile text if they want it used. Never log in to anything.
 - **If you find nothing,** write "Nothing public found for this person. This read comes from the role only." That is a valid finding. Do not pad it.
 - **No name yet.** If the person does not know who they will meet, skip the interviewer search. Section 2 then reads the role, not a person: one line, "No name yet. This read comes from the role only.", then what someone in this role is judged on, what would make them look bad, and what the posting says the team is missing, each marked INFERENCE. No Facts line. What the sheet cannot cover without a name: facts about the person, questions built on their public work, and their likely style. Tell the person in one line: "When you get the name, run /prep again. Only section 2 and the questions change."
@@ -142,6 +144,8 @@ These five models come from experience on the hiring side. They are a starting p
 
 From `memory/stories.md`, pick **at most three** stories for this round, plus one in reserve. More than three means nothing was chosen. Pick by what this interviewer is judged on and what the posting says is missing, not by which story is most impressive.
 
+**Thin record: ask before you write.** If the lead story, or two of the three, have "none" for Number on record and neither `memory/stories.md` nor `memory/facts.md` holds the missing detail, ask their "what only you can add" questions now, before writing the sheet: one at a time, lead story first, at most two per story. Say first, one line: "Your resume has no numbers for the stories this round needs. Three short questions first, so the sheet is written once." Write each answer into `memory/stories.md` and `memory/facts.md` as above. If they skip, write the sheet with "no number, tell it as a decision".
+
 For each story:
 - **The story in one line.**
 - **Why this room**: tie it to what this person judges or to a posting line, quoted.
@@ -156,6 +160,8 @@ Then write a **90 second opening** for this room: who you are, the one or two th
 Six to eight questions this person is likely to ask, built from this posting, this round and this person. No generic list. For each: the question, why they would ask it (the posting line or the persona reason), and which story or point to use. Mark any question you expect because of something you read about the interviewer, with the link.
 
 ### Step 6: the honest gap
+
+**Pay against the floor.** Look for the person's yearly floor in `memory/target-list.md` (Salary floor), `memory/facts.md` or `memory/profile.md`. If the posting shows a range and the middle of it is under the floor, say so on the sheet in The money question (below) in every round type. The sheet may be printed and carried into the room, so never write the floor number on it: write "Only the top part of the posted range (<range>) meets your floor." Tell them the number itself only in chat.
 
 Find the one thing they may probe that is really thin. Read for it in three places: posting requirements the record does not cover, anything in the record that does not fit this role (for example a stated preference that this role does not match), and what the person said worries them.
 
@@ -194,7 +200,7 @@ Model: <which of the five, and the format rule if any>
 What a pass looks like: <one line>
 
 ## 2. This interviewer
-Facts (each linked): <...>
+Facts (each linked): <...> (No name yet: delete this line.)
 INFERENCE: <what you worked out, and what it is based on>
 What they are judged on: <...>
 What would make them look bad if they hired wrong: <...>
@@ -202,7 +208,7 @@ What the posting says the team is missing: <quoted lines>
 Panel members not named: <the two most likely functions, taken from who the posting says this role works with, and the one thing each will listen for. Delete this line if everyone is named.>
 
 ## 3. The company, quick read
-<two sentences on what they sell. Where they are based, with links (both cities if sources disagree). Three to five dated, linked facts that touch this role.>
+<two sentences on what they sell. Where they are based, with links (both cities if sources disagree). Three to five dated, linked facts that touch this role, or the ones found and "Only <n> dated facts from the last six months could be checked.">
 
 ## 4. Your opening, 90 seconds
 <draft>
@@ -237,7 +243,7 @@ Honest concern: <question, or "none">
 <every link used, with what it supported>
 ```
 
-If the round is a recruiter screen, add **The money question** after section 7: the deflection line, their range and where it came from, or "no range on file, get one before the call".
+If the round is a recruiter screen, or the posted range is mostly under their floor in any round, add **The money question** after section 7. For a recruiter screen: the deflection line, their range and where it came from, or "no range on file, get one before the call". For a posted range under the floor: the line from Step 6, and for rounds other than a recruiter screen, "If pay comes up, ask whether the range has room at the top. Do not raise it first in this round."
 
 ## The HTML prep sheet
 
@@ -253,7 +259,7 @@ Also write `memory/prep/YYYY-MM-DD-company-round.html` from the finished markdow
 ## After the sheet
 
 - If `memory/applications.md` exists, append one dated line for this application with status "interview booked: <round>, <date>". Append, never rewrite earlier lines. If the file does not exist, skip this silently.
-- Close the open questions in the story bank. Every "before you tell it" line on the sheet is a place the interviewer is likely to push. Offer, one line: "Three of your stories are missing a detail only you know. Want to fill them now? Five minutes." If yes, ask them one at a time, in the order the stories appear on the sheet (the lead story first, the reserve last), because the lead story is the one they will tell first. Questions for stories not on this sheet wait for a round that uses them. Write each answer into `memory/stories.md` in their words, dated, and update the sheet. If no, leave them on the sheet as homework.
+- Close the open questions in the story bank that are still open (the thin-record questions in Step 4 may already have closed some). Every "before you tell it" line on the sheet is a place the interviewer is likely to push. Offer, one line: "Three of your stories are missing a detail only you know. Want to fill them now? Five minutes." If yes, ask them one at a time, in the order the stories appear on the sheet (the lead story first, the reserve last), because the lead story is the one they will tell first. Questions for stories not on this sheet wait for a round that uses them. Write each answer into `memory/stories.md` and `memory/facts.md` in their words, dated, and update the sheet. If no, leave them on the sheet as homework.
 - Offer a rehearsal, one line: "Want to rehearse? I will play <name> for three questions." If yes: ask one question at a time, in the interviewer's likely style. After each answer, give feedback on specificity only: did it say what they did (not "we"), a decision, a real number or a clear "no number", and did it fit in about two minutes. Never comment on confidence or performance. Then say which story needs more work, and why.
 - Say once, plainly: "After the round, run /prep debrief <company>. The debrief is what makes the next round smarter."
 
@@ -286,7 +292,7 @@ Date: <date>. Who: <names>. Prep sheet: <file, or none>.
 <stories, likely questions, the gap, questions to ask back: which came up, which did not, what came up that was not planned. Call out any "before you tell it" detail that was still missing when the interviewer pushed on it.>
 
 ## Where you reached for words
-<each moment, and a better answer built only from the record>
+<each moment, and a better answer built only from the record. If the record holds no answer, the better answer is the honest one: "I do not remember the exact figure" plus the nearest fact on record. Never suggest a reason they are not sure of.>
 
 ## What they leaned into
 Observed: <what they did, plain facts from the notes>
@@ -300,7 +306,7 @@ INFERENCE: <what it might mean, labeled, held loosely>
 ```
 
 4. Read signals with care. One warm moment is not an offer. One cold moment is not a rejection. Write what happened, then the inference, labeled. Never tell the person how it went based on mood.
-5. Any new real detail from the debrief (a number they remembered, a better way to tell a story) goes into `memory/stories.md`, dated, in their words. Ask before adding it.
+5. Any new real detail from the debrief (a number they remembered, a better way to tell a story) goes into `memory/stories.md`, dated, in their words, and one line into `memory/facts.md`. Ask before adding it.
 6. Offer a thank-you note: three or four sentences, sent by them, that names one real thing from the conversation. Draft it only from what they told you. Never send it for them. If they do not know the interviewer's name, leave the greeting as `[name]` and tell them to ask the recruiter for it.
 7. If `memory/applications.md` exists, append one dated line: "interviewed: <round>, <date>".
 8. End with one line: the single most useful thing to do before the next round.

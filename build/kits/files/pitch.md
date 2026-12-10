@@ -14,21 +14,22 @@ Install, confirm, and give them the one thing to try.
 KIT CONTENT BELOW THIS LINE -->
 ---
 name: pitch
-description: Build a world-class, company-branded landing page pitching a candidate for a specific job posting. Inputs are a full live scan of the company's site, the job description, the candidate's record, and the company's logo. Output is one local page folder (index.html plus content.md for the words) that opens in the browser, noindexed and editable by the person. Publishing (a GitHub Pages repo, optionally a custom domain) and an automated QA suite are optional layers added only when asked. Use when someone is applying somewhere and wants a version "for them."
+description: Build a world-class, company-branded landing page pitching a candidate for a specific job posting. Inputs are a full live scan of the company's site, the job description, the candidate's record, and the company's logo. Output is one local page folder, `pitch/<company-slug>/` (index.html plus content.md for the words), that opens in the browser, noindexed and editable by the person. Publishing (a GitHub Pages repo, optionally a custom domain) and an automated QA suite are optional layers added only when asked. Use when someone is applying somewhere and wants a version "for them."
 ---
 
 # Target Employer
 
 One company, one role, one page that sells the candidate the way the company sells its own product. Not a template swap: a recruiter should open it and feel it was built specifically for their brand, using their own product's mechanics as the organizing metaphor.
 
-Three finished pages built with this skill are live: joseplatero.com/pointclickcare, joseplatero.com/affirm, and joseplatero.com/thomsonreuters. Open them before building a new one, if a browser is available. Look for: the concept carried into the nav and floating chrome, the section that walks every line of the posting, separate rooms for numbers, quotes, and evidence, headings named in the product's own language, the honest gap shown in the open, the slow always-running motion, and the candidate's mark in the nav echoing that company's logo. The exemplar anatomy below names the same five things in words, so the build still works if the pages cannot be opened.
+Three finished pages built with this skill are live: joseplatero.com/pointclickcare, joseplatero.com/affirm, and joseplatero.com/thomsonreuters. If a browser is available, open at least one before building a new one. Look for: the concept carried into the nav and floating chrome, the section that walks every line of the posting, separate rooms for numbers, quotes, and evidence, headings named in the product's own language, the honest gap shown in the open, the slow always-running motion, and the candidate's mark in the nav echoing that company's logo. The exemplar anatomy below names the same five things in words, so the build still works if the pages cannot be opened.
 
 ## First run: Claude interviews you. Nobody edits this file.
 
 The first time this skill runs, check `memory/pitch-profile.md`. If it does not
 exist, FIRST read `memory/profile.md` (the fuller Job OS writes it at /setup)
 and prefill anything it already holds, name and resume especially, so the
-interview shrinks. Then open with one line of expectation setting, something
+interview shrinks. Read `memory/facts.md` too, and never ask what it already
+answers. Then open with one line of expectation setting, something
 like: "First time running Pitch. A few quick questions, then a draft page in
 about fifteen minutes." Then
 collect whatever is still missing, one question at a time, and write the
@@ -38,6 +39,12 @@ testimonials, without a personal site, and without GitHub:
 
 - Your name as it should appear on the page.
 - Your resume: a file path or pasted text. This is the only source of claims.
+  Skip this question if `memory/resume/original.md` exists; use that file.
+  When the person gives a resume and that file does not exist yet, save an
+  exact copy there (pasted text, or the text of the PDF or DOCX with the
+  source file path noted at the top).
+- "Do you want your work status and earliest start date on the page?"
+  (optional; recruiters read it, newcomers especially).
 - "Has anyone written something good about your work? A recommendation, a quote from a manager?" (optional, worth having).
 - "Do you have a personal website or portfolio?" (optional).
 - "Do you have photos, videos, or work samples you want on the page? Photos of
@@ -47,6 +54,12 @@ testimonials, without a personal site, and without GitHub:
 - "Is there anything from your work we must not name in public? A secret
   project, a client name?" (optional, but always ask).
 - A GitHub username if they have one (optional; see the deployment ladder).
+
+Any new fact the person states during this skill (a story behind a resume
+line, a number, a gap they admit, a start date) is also appended to
+`memory/facts.md`: one dated line, their own words in quotes, "pitch" as the
+kit that asked. When `memory/facts.md` and an older file disagree, the newer
+dated fact wins; say so in one line.
 
 On every later run, read `memory/pitch-profile.md`, confirm the resume is still
 current in one line, and go. Wherever this file says `<CANDIDATE_NAME>`, `<RESUME_SOURCE>`,
@@ -70,7 +83,7 @@ opened locally in the browser. Label it a draft. It is real enough to see the
 idea and light enough for a classroom.
 
 **The full build: for when a real application is on the line. Plan on two
-to three hours, longer on a large site; say so when it starts.** The browser brand scan with signature moves, the custom mark, the
+to three hours, longer on a large site and shorter with no media to harvest; say so when it starts.** The browser brand scan with signature moves, the custom mark, the
 working interactive element, and the side-by-side design QA. One page, one
 folder, opens locally; publish via the deployment ladder when they want a
 link. Never start it without saying so.
@@ -92,6 +105,12 @@ budget with inventory citations in the CSS comments, still steals one
 signature move whole and working, and still passes the kill question. If
 time forces a cut, cut a section, never the fidelity of the sections that
 remain.
+
+**The page folder is `pitch/<company-slug>/`** in the person's job-search
+folder (for example `pitch/knix/`). Every file this skill writes for one page
+goes there: index.html, content.md, concept.md, design-notes.md,
+delight-inventory.md, and the evidence screenshots. "The page folder" means
+this path everywhere in this file.
 
 
 ## Inputs (ask, don't guess)
@@ -137,12 +156,15 @@ ships a broken element on a page you already sent.
    page itself.
 
 **The candidate record comes from the real resume, never from memory.** Look
-before asking: the project's `memory/profile.md` and any resume file it names,
-or a career/resume content source if the environment has one. If found, confirm
-it is current and use it as the only source of claims. If nothing is found, stop
-and ask for the resume before building anything; a pitch page written from
-recollection fabricates by accident. Every number, title, and claim on the page
-must be traceable to the resume or to an answer the candidate gave when asked.
+before asking, in this order: a resume given with the request,
+`memory/resume/original.md` for facts, and the newest
+`memory/resume/YYYY-MM-DD-rewrite.md` for wording only. Then
+`memory/profile.md` and any resume file it names, and `memory/facts.md` for
+what the person has said since. If found, confirm it is current and use it.
+If nothing is found, stop and ask for the resume before building anything; a
+pitch page written from recollection fabricates by accident. Every number,
+title, and claim on the page must be traceable to the original resume or to
+an answer the candidate gave, never to a Claude-written rewrite alone.
 
 ## Phase 0 — Full brand scan (browser, not curl)
 
@@ -364,7 +386,7 @@ correct the hexes were.
 **Respect `prefers-reduced-motion`** for every effect added this way, and give any
 autoplaying video a static poster so a blocked or slow load never leaves a hole.
 
-**Pane gotcha:** an embedded browser preview pane can throttle background tabs, so screenshots can lag or return blank, and requestAnimationFrame can pause. When a screenshot looks wrong, verify via DOM state (`getBoundingClientRect`, computed styles, class lists) before assuming the page itself is broken.
+**Pane gotcha:** a browser tab that is not in front gets throttled. Screenshots can lag or come back blank, requestAnimationFrame pauses, and CSS transitions and animations stall too (a reveal can sit half faded with its class already set). Before judging motion, bring the tab to the front, or read state from the page (`getBoundingClientRect`, computed styles, class lists, `getAnimations()`) instead of trusting the pixels. Build reveals to fail open: content stays readable if the transition never runs.
 
 ## The candidate's asset harvest (before any markup)
 
@@ -438,7 +460,12 @@ moment of its own: a micro-interaction, a reveal choreography, a working
 element, or a photographic beat. The delight budget is per-section now, not
 per-page: a page where seven sections carry nothing is a failed budget even
 if three sections are excellent. Stop expanding only when the depth number
-is met and no section is bare.
+is met, no section is bare, and the honest gap shows inside the working demo
+(Phase 2).
+
+**Each pass leaves one line in design-notes.md.** Pass one: what rendered
+(section count, signature move working or not). Pass two: the section count
+after, and what each bare section gained. No line, no pass.
 
 ## No assets is not a reason for a bare page
 
@@ -462,7 +489,8 @@ either filled with the real photo, clip, or quote, or removed (or hidden with
 the `hidden` attribute). A section left with no real content is removed
 whole. The page is never sent with a placeholder tile, quote card, or video
 frame on it. Tell the person at handoff that this check exists and that you
-run it before any publish step.
+run it before any publish step, and name the sections that will disappear
+if they collect nothing, so they know what the sendable page looks like.
 
 ## The depth check has a number
 
@@ -557,15 +585,16 @@ layout or motion, and never overwrite a human edit with your own phrasing.
 
 - Three buckets, scored against specific lines in the actual JD: **Direct fit** (answers a specific JD requirement from the candidate's real record), **Adjacent, not identical** (real but not the same thing, named plainly, never blurred into a false equivalence), **The gap** (at least one real, undefended gap). A page with zero acknowledged gaps reads as unaware or dishonest — build one in, every time.
 - The gap should also surface inside whatever live demo you built (Phase 1), with a line explaining *why* it's shown instead of hidden: trust is the actual product being sold here.
+- Gaps and their answers are readable without a click, in the demo and in the JD walk. A gap may wear the brand's component (an accordion, tabs, a flip card), but that component starts open.
 - Soften a gap only by reframing it honestly ("I understand the model and have used it, but my daily reps have been X, not Y" — a rep/frequency gap, not a competence denial). Never hedge it into non-existence, and never apologize for it at length.
 
 ## Phase 3 — Design system rules (each one learned by breaking it once)
 
-- Match the company's actual lightness/darkness end to end. A page that's dark at the top and light at the bottom (or vice versa) reads as two different websites stitched together.
+- Match the company's actual lightness/darkness end to end. A page that's dark at the top and light at the bottom (or vice versa) reads as two different websites stitched together. Holding the footer to the hero's standard (Phase 3.5) is about craft, not color: keep it on the page's own ground, unless the brand's own site uses a contrasting footer or panel band, and then use that band the way their site does.
 - One focal object per viewport, especially in the hero. Satellite cards, floating chips, and toasts fighting the headline for attention get deleted, not rearranged into a smaller version of the same clutter.
 - No sticky-stack scrolling for content-dense sections; the trick only works when each panel is genuinely sparse enough to fit one viewport. If your content needs real reading time, let it scroll normally.
 - Overlays (offer takeovers, promo banners) should never push page layout around. Anchor them to a fixed edge, and open them on a real click or a real scroll-trigger — never as an unsolicited auto-popup that fires before the user has context.
-- The type-size rule, stated once: the numbers in the "numbers you can check" section are the largest type on the page. Every other display line, the hero headline and the footer's closing statement included, is set smaller than them. A page with no numbers section gives the largest size to the hero headline. Watch CSS selector scoping here specifically. A selector meant for a caption can accidentally also match the big numeral inside it, silently shrinking the number you most wanted to be big. Verify computed font sizes of key numerals directly in the browser, don't trust the stylesheet by eye.
+- The type-size rule, stated once: the brand's measured display ceiling (Phase 0) is the cap, and nothing on the page goes above it. Within that cap, the numbers in the "numbers you can check" section are the largest type on the page. Every other display line, the hero headline and the footer's closing statement included, is set smaller than them. A page with no numbers section gives the largest size to the hero headline. Watch CSS selector scoping here specifically. A selector meant for a caption can accidentally also match the big numeral inside it, silently shrinking the number you most wanted to be big. Verify computed font sizes of key numerals directly in the browser, don't trust the stylesheet by eye.
 - Decorative brand motifs (an arc, a glow, a texture) belong in padding/whitespace zones, never laid behind live text.
 - If the concept calls for light-colored cards on an otherwise dark page (product tiles, a cart drawer), that's a deliberate, sparing pop of light, not an accident of inconsistent theming.
 
@@ -629,9 +658,16 @@ default. Record where the subject sits in the asset manifest.
 
 ## Phase 5 — Engineering skeleton
 
-Every build, at every speed, is one local folder that opens from disk. The
-repo, the QA script, and deployment below are the optional layer: they run
-only when the person climbs the deployment ladder or asks for the pro layer.
+Every build, at every speed, is one local folder, the page folder
+(`pitch/<company-slug>/`), with no build step. The repo, the QA script, and
+deployment below are the optional layer: they run only when the person climbs
+the deployment ladder or asks for the pro layer.
+
+**To view or test it, serve the folder locally.** Some browsers, the built-in
+browser pane included, do not run scripts or load web fonts from a `file://`
+page. From the page folder, run `python3 -m http.server 8000 --bind 127.0.0.1`
+and open `http://127.0.0.1:8000/`. Tell the person that is how to open it
+too. The server is for viewing only; the page needs nothing installed.
 
 - **When publishing (ladder rung two or three):** own standalone public repo, `<GITHUB_USERNAME>/<company-slug>` — **not** buried inside another project's repo. Public repo visibility is fine (repo visibility and search-engine indexability are two different axes — see the noindex point below); if there's ever doubt about whether to make a specific repo public or private, ask, don't assume the last answer still applies to a new company.
 - Add `<meta name="robots" content="noindex, nofollow, noarchive">` to the page. **Do not** also add a root `robots.txt` `Disallow` for this path — a `Disallow` blocks crawlers from ever fetching the page at all, which means they never get to read the `noindex` tag either, and that combination can paradoxically produce a bare, snippet-less search result if the link ever leaks elsewhere. `noindex` alone, with crawling allowed, is the correct combination. No Open Graph tags, so no rich link-preview card encourages wider sharing.
@@ -641,9 +677,9 @@ only when the person climbs the deployment ladder or asks for the pro layer.
 - **Deployment is a ladder, and the build never blocks on it.** Ask what they
   have before assuming anything:
   1. **Nothing (no GitHub, no domain) — the normal case for a first-time
-     student.** Build the page fully local and self-contained, open it in
-     their browser so they see it working, and say plainly: the page is done,
-     it lives in this folder, and publishing is a separate ten-minute step
+     student.** Build the page fully local and self-contained, serve it
+     locally (above) and open it in their browser so they see it working, and
+     say plainly: the page is done, it lives in `pitch/<company-slug>/`, and publishing is a separate ten-minute step
      whenever they want a link to send. Do not treat local-only as failure.
   2. **A GitHub account.** A free account is all it takes: create the repo,
      push, enable GitHub Pages, and they have a real URL. Offer to walk them
@@ -655,13 +691,13 @@ only when the person climbs the deployment ladder or asks for the pro layer.
      have the human set that one secret at a hidden terminal prompt;
      non-secret values like host/username can be set directly.
   The page itself must be built so every rung works: one folder, relative
-  paths, no build step, so the same files open from disk and serve from
+  paths, no build step, so the same files work served locally and from
   Pages identically.
 - When there is a repo: commit per logical phase, with commit messages that explain *why*, not just *what*. Run the placeholder pre-send check before every push, and with the pro layer push only once `qa.mjs` is fully green.
 
 ## Phase 6 — Verify like QA, not like hope
 
-1. Browser pass at a narrow width (~390px) and a desktop width (~1280px): zero horizontal overflow (check via JS, `document.documentElement.scrollWidth - innerWidth`), no console errors, every interactive flow exercised end to end (add-to-cart through to a checkout link; a demo triggered through to its finished state; any dialog opened and closed). Check the narrow width with device emulation (a viewport setting in your automation, or the browser's device mode) or a real browser window made narrow. Headless Chrome has a minimum window size, so a headless screenshot at 390px can come back silently cropped from a wider layout and look broken when the page is fine. When a cropped headless image disagrees with the in-browser check, trust the browser check.
+1. Browser pass, on the locally served page (Phase 5), with the tab in front, at a narrow width (~390px) and a desktop width (~1280px): zero horizontal overflow (check via JS, `document.documentElement.scrollWidth - innerWidth`), no console errors, every interactive flow exercised end to end (add-to-cart through to a checkout link; a demo triggered through to its finished state; any dialog opened and closed). Check the narrow width with device emulation (a viewport setting in your automation, or the browser's device mode) or a real browser window made narrow. Headless Chrome has a minimum window size, so a headless screenshot at 390px can come back silently cropped from a wider layout and look broken when the page is fine. When a cropped headless image disagrees with the in-browser check, trust the browser check.
 2. Screenshot proof of each major section. If a preview pane is throttling and screenshots look stale or blank, fall back to asserting DOM state directly instead of trusting the pixels.
 3. With the pro layer: full `qa.mjs` green locally before every push; `--live` green after every deploy. Without it, the checks in this phase and Phase 6.5 are run by hand and recorded in design-notes.md.
 4. Read the whole page top to bottom once, as the actual recruiter would. Anything that makes you want to re-read it gets rewritten before you call it done.
@@ -670,9 +706,10 @@ only when the person climbs the deployment ladder or asks for the pro layer.
 
 Before anything ships, screenshot the built page at desktop (1440) and mobile
 (390, emulated as Phase 6 says), full height, and put them next to the Phase 0 screenshots of the company's
-real site. Judge them as a pair:
+real site. If the tool only captures the viewport, compare section by section
+at matched scroll depths and say so in design-notes.md. Judge them as a pair:
 
-- Type scale and display ceiling within range of theirs.
+- Type scale within range of theirs, and nothing above their display ceiling (the type-size rule in Phase 3).
 - Spacing rhythm and section density match: their whitespace, not yours.
 - Color roles used the way they use them, not just the same hex values.
 - The signature move present and actually working.
@@ -703,7 +740,7 @@ because it is NOT a real application.
 
 ## Phase 7 — Log it
 
-Append one dated line per page built to `memory/applications.md` (create it if it does not exist): date, company, role, posting link, page folder or live URL, status. The other kits (tailor, prep, offer) read and write the same file, so use that name exactly. Chat history is not a durable record — the ledger is.
+Append one dated line per page built to `memory/applications.md` (create it if it does not exist): date, company, role, posting link, page folder (`pitch/<company-slug>/`) or live URL, status. The other kits (tailor, prep, offer) read and write the same file, so use that name exactly. Chat history is not a durable record — the ledger is.
 
 ## What this skill is not
 
