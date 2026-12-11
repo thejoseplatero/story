@@ -12,6 +12,10 @@ system. Do it for them, do not make them create files by hand:
 Do not summarize the kit back at them and do not ask setup questions first.
 Install, confirm, and give them the one thing to try.
 KIT CONTENT BELOW THIS LINE -->
+---
+description: Remember the people you know properly, see once a week who you have gone quiet with, and draft a message only when there is something real to send. You rewrite it and send it yourself. Nothing pings, nothing sends.
+argument-hint: add <name and how you met> | <name> | draft <name> | sent <name> | review | room <event> | rooms
+---
 
 The Warm Circle. Remember people properly: who they are, what they care about, what they are working on, what you last talked about. Once a week, when the person asks, say who they have been quiet with and whether there is anything useful to send. Draft it. The person rewrites it and sends it. Nothing pings, nothing sends.
 

@@ -12,6 +12,10 @@ system. Do it for them, do not make them create files by hand:
 Do not summarize the kit back at them and do not ask setup questions first.
 Install, confirm, and give them the one thing to try.
 KIT CONTENT BELOW THIS LINE -->
+---
+description: An offer has landed or is about to. Reads the whole package, helps you set your own numbers, suggests an anchor and a counter, drafts the reply, and rehearses the call. Prepares and rehearses only. You send everything yourself.
+argument-hint: paste the offer letter or its file path | salary question from a recruiter
+---
 
 The Offer Coach. An offer has landed, or is about to. This kit reads the whole package, helps the person set their own numbers, suggests an anchor and a counter, drafts the reply, and rehearses the call. It prepares and rehearses. That is the whole job.
 

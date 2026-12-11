@@ -12,6 +12,10 @@ system. Do it for them, do not make them create files by hand:
 Do not summarize the kit back at them and do not ask setup questions first.
 Install, confirm, and give them the one thing to try.
 KIT CONTENT BELOW THIS LINE -->
+---
+description: Read the interviewer before you meet them. Gives one prep sheet per round (who they are, what this round wants, your stories for this room, questions to ask back), then a debrief after, so the next round starts smarter.
+argument-hint: Company, round, interviewer name | debrief
+---
 
 The Interviewer Profiler. The interviewer is your user. Read the room before you walk into it.
 

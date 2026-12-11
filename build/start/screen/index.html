@@ -26,9 +26,14 @@
   .row { display:flex; gap:4vw; align-items:center; justify-content:center; margin-top:5vh; flex-wrap:wrap; }
   .qr { background:#fff; border:5px solid var(--ink); box-shadow:10px 10px 0 var(--ink); padding:1.2vh; }
   .qr img { display:block; width:clamp(160px,17vw,260px); }
-  .kits { text-align:center; display:inline-flex; gap:3.5vw; font-family:"JetBrains Mono",monospace; font-weight:700;
-          font-size:clamp(17px,1.9vw,30px); line-height:2; }
-  .kits span { color:var(--orange); margin-right:10px; }
+  .map { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:2.2vw; text-align:left;
+         max-width:1500px; margin:0 auto; }
+  .ph { background:#fff; border:4px solid var(--ink); box-shadow:8px 8px 0 var(--ink); padding:2.2vh 1.6vw; }
+  .ph b { display:block; font-family:"JetBrains Mono",monospace; font-weight:700; letter-spacing:.16em;
+          font-size:clamp(11px,1vw,17px); color:var(--orange); margin-bottom:1.2vh; }
+  .ph div { font-family:"JetBrains Mono",monospace; font-weight:700; font-size:clamp(15px,1.55vw,27px); line-height:1.75; }
+  .ph div span { color:var(--orange); margin-right:.5em; }
+  @media (max-width:800px) { .map { grid-template-columns:1fr 1fr; gap:14px; } }
   .say { margin-top:4.5vh; color:var(--dim); font-size:clamp(15px,1.6vw,24px); }
   .say b { color:var(--ink); font-family:"JetBrains Mono",monospace; }
 </style>
@@ -36,17 +41,17 @@
 <body>
 <div class="stage">
   <div class="kick">Free · take them home</div>
-  <h1>Four kits. Yours.</h1>
+  <h1>Eleven kits. Yours.</h1>
   <a class="url" href="https://joseplatero.com/build/start/">joseplatero.com<span>/build/start</span></a>
   <div class="row">
-    <div class="kits">
-      <div><span>1</span>Scout</div>
-      <div><span>2</span>Audit</div>
-      <div><span>3</span>Rewrite</div>
-      <div><span>4</span>Pitch</div>
+    <div class="map">
+      <div class="ph"><b>WEEK ONE</b><div><span>1</span>Aim</div><div><span>2</span>Scout</div><div><span>3</span>Audit</div><div><span>4</span>Rewrite</div></div>
+      <div class="ph"><b>A ROLE APPEARS</b><div><span>5</span>Tailor</div><div><span>6</span>Pitch</div><div><span>7</span>Resume formats</div></div>
+      <div class="ph"><b>EVERY WEEK</b><div><span>8</span>Voice and tone</div><div><span>9</span>Circle</div></div>
+      <div class="ph"><b>WHEN IT HAPPENS</b><div><span>10</span>Prep</div><div><span>11</span>Offer</div></div>
     </div>
   </div>
-  <p class="say">Drag a kit into Claude and say: <b>install this</b></p>
+  <p class="say">Start with the first four. Drag a kit into Claude and say: <b>install this</b></p>
 </div>
 </body>
 </html>
