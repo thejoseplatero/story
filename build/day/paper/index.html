@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>The day without a laptop · Build with Jose</title>
+<title>Setup not working yet? · Build with Jose</title>
 <style>
   :root { --paper:#FBF6EF; --ink:#171816; --orange:#E8502F; --dim:#6E6F69; --wash:#EFE8DC; }
   * { box-sizing:border-box; margin:0; padding:0; }
@@ -35,8 +35,8 @@
 </style></head><body><div class="wrap">
 
   <div class="kick">Build with Jose · the full day</div>
-  <h1>The day, <span>without a laptop.</span></h1>
-  <p class="sub">Laptop not working? You lose nothing. Open this page on your phone and do every block here, next to a partner who has Claude running. Your answers save on this phone as you type. At the end, one button copies all of them, ready to paste into Claude.</p>
+  <h1>Setup not working yet? <span>Keep up here.</span></h1>
+  <p class="sub">You need a laptop for this course. But if Claude Code is not working on yours yet, you lose nothing while we fix it. Open this page on your phone or laptop and do the block here, next to a partner who has Claude running. Your answers save on this phone as you type. At the end, one button copies all of them, ready to paste into Claude.</p>
   <button class="btn" id="copy" type="button">COPY ALL MY ANSWERS</button> <span id="copied" class="later"></span>
 
   <section>
@@ -119,7 +119,7 @@
   const all = [...document.querySelectorAll('textarea')];
   all.forEach(t => { t.value = localStorage.getItem(t.dataset.k) || ''; t.addEventListener('input', () => localStorage.setItem(t.dataset.k, t.value)); });
   document.getElementById('copy').addEventListener('click', () => {
-    let out = 'My notes from the Build with Jose day (done without a laptop):\n';
+    let out = 'My notes from the Build with Jose day (written before my setup worked):\n';
     document.querySelectorAll('section').forEach(sec => { const h = sec.querySelector('h2'); const parts = [];
       sec.querySelectorAll('textarea').forEach(t => { if (t.value.trim()) parts.push('- ' + (t.dataset.label ? t.dataset.label.trim() + ' ' : '') + t.value.trim()); });
       if (parts.length) out += '\n' + h.textContent.trim() + '\n' + parts.join('\n') + '\n'; });

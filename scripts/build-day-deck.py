@@ -133,7 +133,7 @@ slide('ink', f'''{blk('10:00', 'Doors and install')}
     </div>
   </div>
   <div class="stick" style="right:6vw; top:6vh; transform:rotate(2deg)">STUCK? HAND UP. WE COME TO YOU.</div>
-  <a href="https://joseplatero.com/build/day/paper/" target="_blank" rel="noopener" class="stick paperbg" style="right:6vw; bottom:5vh; transform:rotate(-1.5deg); text-decoration:none">NO LAPTOP TODAY? JOSEPLATERO.COM/BUILD/DAY/PAPER</a>''',
+  <a href="https://joseplatero.com/build/day/paper/" target="_blank" rel="noopener" class="stick paperbg" style="right:6vw; bottom:5vh; transform:rotate(-1.5deg); text-decoration:none">SETUP NOT WORKING YET? JOSEPLATERO.COM/BUILD/DAY/PAPER</a>''',
       'Leave this up while people arrive. Two signs at the door: <b>Claude Code working</b> left, <b>not sure / broken</b> right. Helper takes the right side through Step 1. <b>Everyone installs job-os.md by 10:15.</b> Still broken at 10:12: paper and pair table. At 10:13 stop helping and get ready for the welcome at 10:15.')
 
 # ------------------------------------------------------------------ WELCOME
