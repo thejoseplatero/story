@@ -196,6 +196,11 @@ section('kit downloads');
       if (/^\s*---\n/.test(body)) t(`${dir}/${f} frontmatter starts on line 1 after install`, body.startsWith('\n---\n'));
     }
   }
+  // job-os.md installs every kit at once. It must be rebuilt whenever a kit changes.
+  const { buildBundle } = await import('./build-bundle.mjs');
+  const want = buildBundle().text;
+  const have = fs.existsSync('build/kits/files/job-os.md') ? fs.readFileSync('build/kits/files/job-os.md', 'utf8') : '';
+  t('build/kits/files/job-os.md matches the single kits (run node scripts/build-bundle.mjs)', have === want);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

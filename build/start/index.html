@@ -63,6 +63,24 @@
   .offer h2 { margin-top:0; }
   .offer .cta { display:inline-block; font-family:"JetBrains Mono",monospace; font-weight:700; font-size:14px;
                 letter-spacing:.1em; background:var(--orange); color:#fff; text-decoration:none; padding:12px 20px; }
+  .tabs > input { position:absolute; opacity:0; }
+  .tabs > label { display:inline-block; font-family:"JetBrains Mono",monospace; font-weight:700; font-size:13px;
+                  letter-spacing:.08em; padding:10px 16px; border:3px solid var(--ink); background:#fff; cursor:pointer; margin:0 8px 12px 0; }
+  .tabs > input:checked + label { background:var(--ink); color:#fff; }
+  .tabs > input:focus-visible + label { outline:3px solid var(--orange); outline-offset:2px; }
+  .pane { display:none; background:#fff; border:3px solid var(--ink); box-shadow:8px 8px 0 var(--ink); padding:18px 24px 20px; }
+  #way-app:checked ~ #pane-app, #way-term:checked ~ #pane-term { display:block; }
+  ol.how { padding-left:22px; font-size:16px; }
+  ol.how li { padding:5px 0; }
+  ol.how li::marker { font-family:"JetBrains Mono",monospace; font-weight:700; color:var(--orange); }
+  ol.how code, .note code { white-space:nowrap; font-family:"JetBrains Mono",monospace; font-size:.9em; background:var(--wash); padding:1px 6px; }
+  ol.how a, .note a { color:var(--orange); }
+  .cmd { display:flex; align-items:center; gap:10px; margin:8px 0; background:var(--ink); color:#fff; padding:9px 10px 9px 12px; }
+  .cmd span { font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.1em; color:#F2A38E; flex:none; width:62px; }
+  .cmd code { font-family:"JetBrains Mono",monospace; font-size:13px; flex:1; min-width:0; overflow-x:auto; white-space:nowrap; }
+  ol.how .cmd code, .pane .cmd code { background:transparent; color:#fff; padding:0; }
+  .cmd .cp { flex:none; font-family:"JetBrains Mono",monospace; font-weight:700; font-size:11px; letter-spacing:.1em;
+             background:var(--orange); color:#fff; border:0; padding:6px 10px; cursor:pointer; }
   @media (max-width:620px) {
     .map { grid-template-columns:1fr 1fr; }
     .kit .top { flex-direction:column; gap:12px; }
@@ -75,22 +93,67 @@
 <div class="wrap">
   <div class="kick">Build with Jose · start here</div>
   <h1>Thirteen kits. <span>Yours.</span></h1>
-  <p class="sub">Plain text files. No code. Each one installs itself when you hand it to Claude, then runs as a conversation. You do not need all thirteen today. Start with the first five, and add the rest when the moment comes.</p>
+  <p class="sub">Plain text files. No code. One download installs all of them into your own folder, and each one runs as a conversation. You do not need all thirteen today. Start with the first five, and add the rest when the moment comes.</p>
 
   <h2>Before you start</h2>
   <div class="box"><ul>
-    <li><b>A laptop.</b> On your phone right now? Email yourself this link and do this tonight.</li>
-    <li><b>Claude Code</b>, from <b>claude.com/claude-code</b>. It needs a paid Claude plan (from about $20 USD a month). It opens in a terminal, which looks scary for ten seconds and then is just chat.</li>
-    <li><b>Your resume as a file</b> (PDF is fine), and 30 quiet minutes.</li>
+    <li><b>A laptop</b>, Mac or Windows. On your phone right now? Email yourself this link and do this at your laptop.</li>
+    <li><b>A paid Claude plan</b> (Pro or higher, from about $20 USD a month). The free plan does not include Claude Code. Pro has a five-hour limit and a weekly limit, shared with normal Claude chat. You can check your usage in the app.</li>
+    <li><b>Your resume as a file</b> (PDF, Word, or text), and 30 quiet minutes.</li>
   </ul></div>
 
-  <h2>Install, once per kit</h2>
-  <div class="steps">
-    <div><span>1</span>Make an empty folder, like <code>my-job-search</code>, and open Claude Code in it.</div>
-    <div><span>2</span>Download a kit below, drag the file into Claude, and say: <code>install this</code></div>
-    <div><span>3</span>Claude installs it and tells you the one thing to try. That is everything.</div>
+  <h2>Step 1 · Open Claude Code in your own folder</h2>
+  <p class="note" style="margin:0 0 14px;">Pick one way. If you are not sure, use the desktop app. Everything after this step is the same in both.</p>
+  <div class="tabs">
+    <input type="radio" name="way" id="way-app" checked><label for="way-app">Claude desktop app</label>
+    <input type="radio" name="way" id="way-term"><label for="way-term">Terminal</label>
+
+    <div class="pane" id="pane-app">
+      <ol class="how">
+        <li><b>Install the Claude desktop app</b> for Mac or Windows (<a href="https://code.claude.com/docs/en/desktop-quickstart" target="_blank" rel="noopener">official guide</a>) and sign in with your paid account.</li>
+        <li><b>Make your folder.</b> Mac: open Finder, go to Documents, choose File, New Folder. Windows: open File Explorer, go to Documents, right-click, New, Folder. Name it <code>my-job-search</code>.</li>
+        <li><b>Put your resume in that folder</b>, so Claude can find it later.</li>
+        <li><b>Open the Code tab</b>, at the top of the app's sidebar. If you only see icons, hold your mouse over them to see the names.</li>
+        <li><b>Choose your folder.</b> In the row under the message box, open the environment menu and pick the top entry under <b>Local</b>. Then click the folder control beside it, choose <b>Open folder…</b>, and pick <code>my-job-search</code>.</li>
+        <li><b>Check.</b> Type <code>what folder am I in?</code> The answer should end in <code>my-job-search</code>.</li>
+      </ol>
+      <p class="note" style="margin-top:8px;"><b>Every time you come back:</b> Code tab, then choose the same <code>my-job-search</code> folder. Always the same one.</p>
+    </div>
+
+    <div class="pane" id="pane-term">
+      <ol class="how">
+        <li><b>Open a terminal.</b> Mac: press Cmd and Space, type <code>Terminal</code>, press Enter. Windows: open the Start menu, type <code>PowerShell</code>, press Enter.</li>
+        <li><b>Install Claude Code.</b> Paste one line and press Enter.
+          <div class="cmd"><span>Mac</span><code>curl -fsSL https://claude.ai/install.sh | bash</code><button type="button" class="cp">COPY</button></div>
+          <div class="cmd"><span>Windows</span><code>irm https://claude.ai/install.ps1 | iex</code><button type="button" class="cp">COPY</button></div>
+          On Windows, also install <a href="https://git-scm.com/downloads/win" target="_blank" rel="noopener">Git for Windows</a>. Claude uses it to run commands. Then close the terminal and open a new one.</li>
+        <li><b>Make your folder and go into it.</b>
+          <div class="cmd"><span>Mac</span><code>mkdir -p ~/Documents/my-job-search &amp;&amp; cd ~/Documents/my-job-search</code><button type="button" class="cp">COPY</button></div>
+          <div class="cmd"><span>Windows</span><code>mkdir ~\Documents\my-job-search; cd ~\Documents\my-job-search</code><button type="button" class="cp">COPY</button></div></li>
+        <li><b>Put your resume in that folder</b> (Documents, then my-job-search), so Claude can find it later.</li>
+        <li><b>Start Claude.</b> Type <code>claude</code> and press Enter. The first time, it opens your browser to sign in with your paid account.</li>
+        <li><b>Check.</b> Type <code>what folder am I in?</code> The answer should end in <code>my-job-search</code>.</li>
+      </ol>
+      <p class="note" style="margin-top:8px;"><b>Every time you come back:</b> open a terminal and run the line below. Always the same folder.</p>
+      <div class="cmd"><span>Mac</span><code>cd ~/Documents/my-job-search &amp;&amp; claude</code><button type="button" class="cp">COPY</button></div>
+      <div class="cmd"><span>Windows</span><code>cd ~\Documents\my-job-search; claude</code><button type="button" class="cp">COPY</button></div>
+    </div>
   </div>
-  <p class="note" style="margin-top:14px;">Install every kit into the same folder. That is how they share what they learn.</p>
+
+  <h2>Step 2 · Install the whole system, once</h2>
+  <div class="kit">
+    <div class="top"><div><h3>Job OS · all thirteen kits</h3><p class="lead">One file. Every kit on this page, installed into your folder in one go.</p></div>
+    <a class="dl" href="../kits/files/job-os.md" download="job-os.md">DOWNLOAD</a></div>
+    <ol class="how" style="margin-top:14px;">
+      <li><b>Download</b> <code>job-os.md</code> with the button above.</li>
+      <li><b>Move it into your folder.</b> Drag it from Downloads into <code>my-job-search</code>.</li>
+      <li><b>In Claude, type</b> <code>install job-os.md</code> and press Enter.</li>
+      <li><b>Claude asks to run one command</b> that copies the kits into your folder. Read what it says, then allow it.</li>
+      <li><b>It says "Installed: all thirteen kits."</b> Type <code>/</code> to see them. If they do not show, type <code>/reload-skills</code>, or close Claude and open the same folder again.</li>
+      <li><b>Start with</b> <code>/setup</code> and the name of your resume file, for example <code>/setup resume.pdf</code></li>
+    </ol>
+  </div>
+  <p class="note" style="margin-top:14px;"><b>All of it lives in one folder.</b> The kits share what they learn through a <code>memory/</code> folder inside it. If you open a different folder, the kits are not there and they know nothing about you. <b>Only want one kit?</b> Same steps with that kit's file from the list below: move it into the folder and type <code>install aim.md</code> (or its name). Installing it again later updates it.</p>
 
   <h2>How the kits work together</h2>
   <div class="box"><ul>
@@ -314,6 +377,9 @@ For a contract question, pay a lawyer for an hour.</pre></details>
     <li>Paste the error into Claude and say: <b>fix it</b>. That is not a joke. That is how this whole way of working goes.</li>
     <li>Lost? Tell Claude: "I do not understand what folder I am in, help me." It will explain, and it will not judge you.</li>
     <li>Want something gone? Say "delete it". Every file is yours, in <b>memory/</b>.</li>
+    <li><b>A kit "knows nothing" about you?</b> You are in a different folder. Close it and open <code>my-job-search</code> again.</li>
+    <li><b>Typing <code>/</code> does not show the kits?</b> Type <code>/reload-skills</code>, or close Claude and open the same folder again. Still missing: type <code>install job-os.md</code> again.</li>
+    <li><b>"Usage limit reached"?</b> Your plan's limit resets after a few hours. Everything is saved in your folder; pick up where you stopped.</li>
   </ul></div>
 
   <p class="note">Claude can get facts wrong, confidently. Every kit tells you where to check its work. Do that part. It is the difference between a system and a mess. More detail on every kit: <a href="/build/kits/">joseplatero.com/build/kits</a>.</p>
@@ -324,5 +390,11 @@ For a contract question, pay a lawyer for an hour.</pre></details>
     <p style="margin-top:16px;"><a class="cta" href="https://joseplatero.com/build/?utm_source=start&utm_medium=site&utm_campaign=build-start">See the course</a></p>
   </div>
 </div>
+<script>
+document.querySelectorAll('.cmd .cp').forEach(b => b.addEventListener('click', () => {
+  const t = b.previousElementSibling.textContent;
+  navigator.clipboard.writeText(t).then(() => { b.textContent = 'COPIED'; setTimeout(() => b.textContent = 'COPY', 1500); });
+}));
+</script>
 </body>
 </html>
