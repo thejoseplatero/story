@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Full Day · Build with Jose</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,700;7..72,900&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:#FBF6EF; --ink:#171816; --orange:#E8502F; --dim:#6E6F69;
+    --card:#FFFFFF; --term:#101110; --termtx:#E9EAE5; --wash:#EFE8DC;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { height:100%; overflow:hidden; background:var(--paper); }
+  body { font-family:"Hanken Grotesk",system-ui,sans-serif; color:var(--ink); }
+  .mono { font-family:"JetBrains Mono",monospace; }
+
+  #bar { position:fixed; top:0; left:0; height:6px; background:var(--orange); width:0;
+         transition:width .3s ease; z-index:40; }
+  #count { position:fixed; bottom:3vh; right:3vw; z-index:40;
+           font-family:"JetBrains Mono",monospace; font-size:clamp(11px,.9vw,14px);
+           color:var(--dim); letter-spacing:.1em; mix-blend-mode:difference; color:#8a8b85; }
+
+  .slide { position:fixed; inset:0; display:none; overflow:hidden; }
+  .slide.on { display:block; animation:in .4s cubic-bezier(.2,.7,.2,1); }
+  @keyframes in { from { opacity:0; transform:translateY(2vh);} to { opacity:1; transform:none;} }
+
+  .slide.paper { background:
+      radial-gradient(rgba(232,80,47,.10) 1.2px, transparent 1.2px) 0 0/26px 26px,
+      var(--paper); }
+  .slide.ink { background:
+      radial-gradient(rgba(251,246,239,.05) 1.2px, transparent 1.2px) 0 0/26px 26px,
+      var(--ink); color:var(--paper); }
+  .slide.hot { background:
+      radial-gradient(rgba(23,24,22,.08) 1.2px, transparent 1.2px) 0 0/26px 26px,
+      var(--orange); color:var(--ink); }
+
+  /* ghost numeral / glyph */
+  .ghost { position:absolute; font-family:"Literata",serif; font-weight:900;
+           font-size:58vh; line-height:1; color:transparent;
+           -webkit-text-stroke:2px rgba(232,80,47,.35); z-index:0; user-select:none; }
+  .ink .ghost { -webkit-text-stroke:2px rgba(251,246,239,.16); }
+  .hot .ghost { -webkit-text-stroke:2px rgba(23,24,22,.22); }
+
+  /* sticker tags */
+  .stick { position:absolute; font-family:"JetBrains Mono",monospace; font-weight:700;
+           font-size:clamp(11px,1vw,15px); letter-spacing:.14em; padding:.8vh 1vw;
+           background:var(--orange); color:#fff; box-shadow:4px 4px 0 rgba(0,0,0,.85);
+           z-index:6; }
+  .stick.inkbg { background:var(--ink); color:var(--paper); }
+  .stick.paperbg { background:var(--paper); color:var(--ink); }
+
+  .kick { font-family:"JetBrains Mono",monospace; font-weight:700;
+          font-size:clamp(12px,1.05vw,16px); letter-spacing:.22em; text-transform:uppercase;
+          color:var(--orange); display:flex; align-items:center; gap:.7vw; }
+  .kick::before { content:""; width:.85vw; height:.85vw; min-width:10px; min-height:10px; background:var(--orange); }
+  .hot .kick { color:var(--ink); } .hot .kick::before { background:var(--ink); }
+
+  h1 { font-family:"Literata",serif; font-weight:900; letter-spacing:-.015em; line-height:.98; }
+  .h-mega { font-size:clamp(56px,9.6vw,175px); }
+  .h-big  { font-size:clamp(44px,6.6vw,120px); }
+  .h-mid  { font-size:clamp(34px,4.6vw,84px); }
+  h1 .o { color:var(--orange); }
+  .ink h1 .o { color:var(--orange); }
+  .hot h1 .o { color:var(--paper); }
+  .hl { box-shadow:inset 0 -0.28em 0 rgba(232,80,47,.45); }
+
+  .sub { font-size:clamp(15px,1.45vw,23px); line-height:1.55; }
+  .sub b { font-weight:700; }
+  .dimtx { color:var(--dim); } .ink .dimtx { color:#9C9D97; }
+  .meta { font-family:"JetBrains Mono",monospace; font-size:clamp(12px,1.05vw,16px); letter-spacing:.08em; }
+
+  .pad { position:absolute; inset:0; padding:9vh 6vw; z-index:2; }
+
+  .shotw { border:3px solid var(--ink); background:var(--card);
+           box-shadow:12px 12px 0 rgba(0,0,0,.85); position:relative; }
+  .shotw img { width:100%; height:100%; object-fit:cover; object-position:top left; display:block; }
+
+  .facts { display:flex; flex-direction:column; gap:2vh; max-width:44vw; }
+  .facts > div { display:grid; grid-template-columns:4vw 1fr; gap:1vw; align-items:baseline;
+                 font-size:clamp(14px,1.3vw,20px); line-height:1.5; }
+  .facts span { font-family:"JetBrains Mono",monospace; color:var(--orange); font-weight:700;
+                font-size:clamp(11px,.95vw,14px); }
+
+  .bigl { display:flex; flex-direction:column; gap:2.6vh; position:relative; z-index:2; }
+  .bigl > div { display:grid; grid-template-columns:6vw 1fr; align-items:baseline; gap:1.4vw; }
+  .bigl .num { font-family:"Literata",serif; font-weight:900; font-size:clamp(26px,3.4vw,58px);
+               color:transparent; -webkit-text-stroke:1.5px var(--orange); }
+  .bigl b { font-family:"Literata",serif; font-weight:700; font-size:clamp(20px,2.35vw,42px); line-height:1.15; display:block; }
+  .bigl small { font-size:clamp(13px,1.15vw,18px); color:var(--dim); line-height:1.4; display:block; margin-top:.5vh; }
+  .ink .bigl small { color:#9C9D97; }
+
+  .term-w { background:var(--term); border-radius:12px; border:3px solid #000;
+            box-shadow:14px 14px 0 rgba(0,0,0,.6); }
+  .term-bar { display:flex; gap:8px; padding:1.4vh 1.2vw; border-bottom:1px solid #2C2D28; }
+  .term-bar b { width:12px; height:12px; border-radius:50%; display:block; }
+  .term-body { padding:2vh 1.6vw 2.4vh; font-family:"JetBrains Mono",monospace;
+               font-size:clamp(14px,1.35vw,21px); line-height:1.75; color:var(--termtx);
+               height:46vh; overflow:hidden; white-space:pre-wrap; }
+  .term-body .p { color:#8A8B85; } .term-body .o { color:var(--orange); }
+  .term-body .g { color:#7CC08D; }
+  .cursor { display:inline-block; width:.55em; height:1.1em; background:var(--termtx);
+            vertical-align:-0.15em; animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+
+  .qr { text-align:center; }
+  .qr img { width:clamp(160px,17vw,260px); border:3px solid var(--paper);
+            box-shadow:10px 10px 0 rgba(0,0,0,.6); display:block; }
+  .qr p { margin-top:1.6vh; font-family:"JetBrains Mono",monospace; font-size:clamp(12px,1.05vw,16px); }
+  .qr p b { display:block; font-size:clamp(14px,1.25vw,19px); margin-bottom:.4vh; }
+  .qr p span { color:var(--orange); }
+
+  /* the ten second timer: press T */
+  #timer { position:fixed; inset:0; z-index:60; display:none; background:var(--ink);
+           align-items:center; justify-content:center; flex-direction:column; color:var(--paper); }
+  #timer.on { display:flex; }
+  #timer .n { font-family:"Literata",serif; font-weight:900; font-size:56vh; line-height:1; }
+  #timer .l { font-family:"JetBrains Mono",monospace; font-size:clamp(14px,1.4vw,22px);
+              letter-spacing:.2em; color:#9C9D97; margin-top:2vh; }
+  #timer .skip { display:none; font-family:"Literata",serif; font-weight:900;
+                 font-size:clamp(90px,17vw,300px); color:var(--orange);
+                 transform:rotate(-7deg); border:1vh solid var(--orange);
+                 padding:1vh 4vw; }
+  #timer.done .n, #timer.done .l { display:none; }
+  #timer.done .skip { display:block; animation:stamp .18s cubic-bezier(.2,2,.4,1); }
+  @keyframes stamp { from { transform:rotate(-7deg) scale(2.4); opacity:0; } to { transform:rotate(-7deg) scale(1); opacity:1; } }
+
+  /* pixel jose walks the close slide */
+  #pixeljose { position:absolute; bottom:2vh; left:-160px; width:110px; z-index:8;
+               image-rendering:pixelated; animation:stroll 26s linear infinite; }
+  #close-slide.on #pixeljose { animation:none; }
+  @keyframes stroll {
+    0%   { transform:translateX(0) scaleX(1); }
+    48%  { transform:translateX(calc(100vw + 180px)) scaleX(1); }
+    50%  { transform:translateX(calc(100vw + 180px)) scaleX(-1); }
+    98%  { transform:translateX(0) scaleX(-1); }
+    100% { transform:translateX(0) scaleX(1); }
+  }
+
+  .sysmap { position:absolute; bottom:4vh; left:6vw; display:flex; gap:.8vw; z-index:7;
+            font-family:"JetBrains Mono",monospace; font-weight:700;
+            font-size:clamp(10px,.85vw,13px); letter-spacing:.1em; }
+  .sysmap span { padding:.6vh .8vw; border:2px solid #4A4B45; color:#7A7B75; }
+  .sysmap span.here { border-color:var(--orange); background:var(--orange); color:#fff; }
+
+  /* dimensions radar: spotlight cycle */
+  #dimsvg .dim text.lbl { font-family:"JetBrains Mono",monospace; font-weight:700;
+    font-size:18px; fill:#171816; transition:fill .35s ease, font-size .35s ease, opacity .35s ease;
+    paint-order:stroke; stroke:var(--paper); stroke-width:7px; stroke-linejoin:round; }
+  #dimsvg .dim text.sub { font-family:"Hanken Grotesk",sans-serif; font-size:15px; font-weight:600;
+    fill:#3A3B37; opacity:.7; transition:opacity .35s ease, fill .35s ease;
+    paint-order:stroke; stroke:var(--paper); stroke-width:6px; stroke-linejoin:round; }
+  #dimsvg .dim circle.node { fill:var(--orange); transition:transform .35s ease;
+    transform-box:fill-box; transform-origin:center; }
+  #dimsvg .dim.dimmed text.lbl { opacity:.5; }
+  #dimsvg .dim.dimmed text.sub { opacity:.5; }
+  #dimsvg .dim.act text.lbl { fill:var(--orange); font-size:23px; opacity:1; }
+  #dimsvg .dim.act text.sub { opacity:1; fill:#171816; }
+  #dimsvg .dim.act circle.node { transform:scale(2); }
+  #dimsvg .dim circle.halo { fill:none; stroke:var(--orange); stroke-width:2; opacity:0;
+    transform-box:fill-box; transform-origin:center; }
+  #dimsvg .dim.act circle.halo { animation:dimhalo 1.4s ease-out infinite; }
+  @keyframes dimhalo { 0% { opacity:.7; transform:scale(1);} 100% { opacity:0; transform:scale(3);} }
+
+  /* slide 8: the five shifts. the transformation is the point, so it is staged. */
+  .shifts { display:flex; flex-direction:column; gap:1.6vh; }
+  .shead, .srow { display:grid; grid-template-columns:1fr 4.2vw 1.12fr; gap:1.2vw; align-items:center; }
+  .shead { font-family:"JetBrains Mono",monospace; font-weight:700;
+           font-size:clamp(10px,.85vw,13px); letter-spacing:.2em; color:var(--dim);
+           padding-bottom:.6vh; border-bottom:2px solid rgba(23,24,22,.12); margin-bottom:.4vh; }
+  .shead .r { color:var(--orange); }
+  .srow .from { display:flex; align-items:baseline; gap:.9vw; color:var(--dim);
+                font-size:clamp(15px,1.55vw,26px); line-height:1.3; }
+  .srow .from .txt { text-decoration:line-through; text-decoration-thickness:.085em;
+                     text-decoration-color:transparent; }
+  .snum { flex:none; font-family:"Literata",serif; font-weight:900;
+          font-size:clamp(20px,2.3vw,40px); line-height:1; color:transparent;
+          -webkit-text-stroke:1.5px rgba(110,111,105,.5); }
+  .srow .arrow { font-family:"JetBrains Mono",monospace; font-weight:700; color:var(--orange);
+                 font-size:clamp(22px,2.5vw,42px); line-height:1; text-align:center; }
+  .srow .to { font-weight:700; font-size:clamp(16px,1.7vw,29px); line-height:1.3;
+              border-left:4px solid var(--orange); padding-left:1vw; }
+
+  .slide.on .srow { animation:rowin .5s cubic-bezier(.2,.7,.2,1) both; }
+  .slide.on .srow .from .txt { animation:strike .4s ease both; }
+  .slide.on .srow .to { animation:toin .45s cubic-bezier(.2,.7,.2,1) both; }
+  .slide.on .srow:nth-of-type(1) { animation-delay:.10s }
+  .slide.on .srow:nth-of-type(2) { animation-delay:.24s }
+  .slide.on .srow:nth-of-type(3) { animation-delay:.38s }
+  .slide.on .srow:nth-of-type(4) { animation-delay:.52s }
+  .slide.on .srow:nth-of-type(5) { animation-delay:.66s }
+  .slide.on .srow:nth-of-type(1) .from .txt { animation-delay:.40s }
+  .slide.on .srow:nth-of-type(2) .from .txt { animation-delay:.54s }
+  .slide.on .srow:nth-of-type(3) .from .txt { animation-delay:.68s }
+  .slide.on .srow:nth-of-type(4) .from .txt { animation-delay:.82s }
+  .slide.on .srow:nth-of-type(5) .from .txt { animation-delay:.96s }
+  .slide.on .srow:nth-of-type(1) .to { animation-delay:.52s }
+  .slide.on .srow:nth-of-type(2) .to { animation-delay:.66s }
+  .slide.on .srow:nth-of-type(3) .to { animation-delay:.80s }
+  .slide.on .srow:nth-of-type(4) .to { animation-delay:.94s }
+  .slide.on .srow:nth-of-type(5) .to { animation-delay:1.08s }
+  @keyframes rowin { from { opacity:0; transform:translateY(1.4vh);} to { opacity:1; transform:none;} }
+  @keyframes strike { to { text-decoration-color:rgba(232,80,47,.85);} }
+  @keyframes toin { from { opacity:0; transform:translateX(-1.2vw);} to { opacity:1; transform:none;} }
+  @media (prefers-reduced-motion: reduce) {
+    .slide.on .srow, .slide.on .srow .to { animation:none; opacity:1; transform:none; }
+    .slide.on .srow .from .txt { animation:none; text-decoration-color:rgba(232,80,47,.85); } }
+
+  @keyframes throb {
+    0%,100% { transform:rotate(1deg) scale(1); box-shadow:10px 10px 0 var(--ink); }
+    50% { transform:rotate(1deg) scale(1.035); box-shadow:14px 14px 0 var(--ink), 0 0 0 14px rgba(232,80,47,.18); }
+  }
+  .throb { animation:throb 1.6s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .throb { animation:none; } }
+
+  a.dl { text-decoration:none; color:inherit; display:block; }
+  .card { background:var(--card); border:3px solid var(--ink); box-shadow:10px 10px 0 var(--ink);
+          padding:2.6vh 1.6vw; }
+  .card h3 { font-family:"Literata",serif; font-weight:900; font-size:clamp(20px,2vw,34px); margin:.6vh 0; }
+  .card p { font-size:clamp(13px,1.15vw,18px); line-height:1.5; color:#3A3B37; }
+  .card .n { font-family:"JetBrains Mono",monospace; color:var(--orange); font-weight:700;
+             font-size:clamp(11px,.9vw,14px); letter-spacing:.12em; }
+
+  /* slide 17: cerebro helmets point at the follow QRs and pulse them in */
+  .fqgrid .qr { position:relative; }
+  .fqgrid .qr .qimg, .course-qr { transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+  .qr-grow { transform: scale(1.07) !important; }
+  .fqgrid .qr .qimg { opacity:0; }
+  .slide.on .fqgrid .qr .qimg { animation: qrin .8s cubic-bezier(.34,1.56,.64,1) both; }
+  .slide.on .fqgrid .qr:nth-child(1) .qimg { animation-delay:.15s; }
+  .slide.on .fqgrid .qr:nth-child(2) .qimg { animation-delay:.35s; }
+  .slide.on .fqgrid .qr:nth-child(3) .qimg { animation-delay:.55s; }
+  .slide.on .fqgrid .qr:nth-child(4) .qimg { animation-delay:.75s; }
+  @keyframes qrin { 0% { opacity:0; transform:scale(.55); } 70% { opacity:1; transform:scale(1.06); } 100% { opacity:1; transform:scale(1); } }
+  @keyframes qrbreath { 0%,100% { transform:scale(1); } 50% { transform:scale(1.025); } }
+  @media (prefers-reduced-motion: reduce) {
+    .fqgrid .qr .qimg { opacity:1; animation:none !important; }
+    .cere { animation:none; } }
+
+  /* ------------------------------------------------------------------
+     MOBILE. The deck is designed landscape. On a phone it stops being
+     slides-that-fit and becomes slides-that-scroll, one column, with a
+     nav bar and swipe instead of a keyboard.
+     ------------------------------------------------------------------ */
+  #mnav { display:none; }
+
+  @media (max-width:860px) {
+    html, body { height:100dvh; overflow:hidden; }
+
+    .slide { height:100dvh; overflow-y:auto; overflow-x:hidden;
+             -webkit-overflow-scrolling:touch; overscroll-behavior-y:contain;
+             padding:26px 18px calc(74px + env(safe-area-inset-bottom)) !important; }
+    .pad { position:static !important; inset:auto !important; height:auto !important;
+           padding:0 !important; display:block !important; }
+
+    /* every multi-column grid written inline collapses to one column */
+    .slide [style*="grid-template-columns"]:not(.fqgrid) {
+      grid-template-columns:1fr !important; gap:18px !important; }
+    .facts > div, .bigl > div { grid-template-columns:1fr !important; gap:2px !important; }
+    .facts { max-width:none !important; gap:16px !important; }
+
+    /* headlines get phone-sized floors so long words stop overflowing */
+    h1 { overflow-wrap:break-word; }
+    .h-mega { font-size:clamp(33px,8.6vw,58px) !important; }
+    .h-big  { font-size:clamp(30px,7.8vw,52px) !important; }
+    .h-mid  { font-size:clamp(26px,6.8vw,44px) !important; }
+    .sub    { font-size:17px !important; line-height:1.5 !important; }
+    .kick   { font-size:11px !important; gap:8px !important; }
+    .kick::before { width:9px !important; height:9px !important; }
+    .meta   { font-size:12px !important; }
+
+    /* inline vw max-widths are landscape assumptions */
+    .slide [style*="max-width"] { max-width:100% !important; }
+
+    /* absolutely placed art and tags rejoin the flow, in reading order */
+    .slide .shotw { position:static !important; width:auto !important; height:auto !important;
+                    transform:none !important; margin:0 0 16px !important;
+                    box-shadow:6px 6px 0 rgba(0,0,0,.85) !important; }
+    .slide .shotw img { height:auto !important; object-fit:contain !important;
+                        object-position:top left !important; }
+    .slide .stick { position:static !important; display:inline-block; transform:none !important;
+                    margin:0 8px 10px 0 !important; font-size:11.5px !important;
+                    padding:7px 10px !important; box-shadow:3px 3px 0 rgba(0,0,0,.85) !important; }
+    .slide > p[style*="position:absolute"] { position:static !important; text-align:left !important;
+                    margin:4px 0 16px !important; }
+    .slide .pad div[style*="height:74vh"] { position:static !important; height:auto !important; }
+    .slide .pad div[style*="height:3px"] { display:none !important; }   /* recap connector line */
+    .ghost, #pixeljose, #count { display:none !important; }
+    .sysmap { position:static !important; flex-wrap:wrap; gap:6px !important;
+              margin-top:18px; font-size:11px !important; }
+    .sysmap span { padding:5px 8px !important; }
+
+    /* slide 8: the shift stacks, the arrow turns down */
+    .shead { display:none !important; }
+    .srow { grid-template-columns:1fr !important; gap:4px !important; align-items:start !important;
+            padding-left:14px; border-left:3px solid rgba(23,24,22,.12); margin-bottom:14px; }
+    .srow .from { font-size:16px !important; gap:10px !important; }
+    .snum { font-size:21px !important; }
+    .srow .arrow { text-align:left !important; font-size:19px !important;
+                   transform:rotate(90deg); transform-origin:left center; margin:8px 0 8px 6px; }
+    .srow .to { border-left:0 !important; padding-left:0 !important; font-size:17px !important; }
+    @keyframes toin { from { opacity:0; transform:translateY(8px);} to { opacity:1; transform:none;} }
+
+    /* terminal slides */
+    .term-w { width:100% !important; box-shadow:6px 6px 0 rgba(0,0,0,.6) !important; }
+    .term-bar { padding:10px 12px !important; }
+    .term-body { height:auto !important; min-height:34vh; padding:14px 12px 16px !important;
+                 font-size:12px !important; line-height:1.6 !important; overflow-x:auto; }
+
+    .card { padding:18px 16px !important; box-shadow:6px 6px 0 var(--ink) !important; }
+    .card p { font-size:14px !important; }
+    .card li { padding-left:18px !important; font-size:14px !important; }
+    .throb { animation:none !important; transform:none !important; }
+    .slide .card div[style*="border-radius:50%"] { position:static !important;
+        transform:rotate(-6deg) !important; margin:0 auto 12px !important; }
+
+    .qr img, .qimg, .course-qr { width:150px !important;
+        box-shadow:6px 6px 0 rgba(0,0,0,.6) !important; }
+    .qr p, .qr p b, .qr p span { font-size:12px !important; overflow-wrap:anywhere; }
+    .qr p b { font-size:14px !important; }
+    /* side-by-side rows become stacked so long mono strings stop running off */
+    .slide .pad div[style*="display:flex"][style*="align-items:center"]:not([style*="flex-direction:column"]) {
+        flex-direction:column; align-items:flex-start !important; gap:14px !important; }
+    .slide .mono { overflow-wrap:anywhere; }
+    .fqgrid { gap:20px 14px !important; }
+    #timer .n { font-size:34vh; }
+    #timer .skip { font-size:64px; border-width:6px; padding:10px 20px; }
+  }
+
+  /* the phone controls: two quiet chips in the corners, not a toolbar.
+     Cream on an ink border reads on all three slide grounds. */
+  @media (max-width:860px) {
+    #mnav { display:block; position:fixed; left:0; right:0; z-index:50;
+            bottom:calc(10px + env(safe-area-inset-bottom));
+            pointer-events:none; height:44px; }
+    #mnav button { pointer-events:auto; position:absolute; bottom:0;
+                   width:44px; height:44px; padding:0; cursor:pointer;
+                   appearance:none; border:2px solid var(--ink);
+                   background:rgba(251,246,239,.88); color:var(--ink);
+                   -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+                   font-family:"JetBrains Mono",monospace; font-weight:700;
+                   font-size:19px; line-height:1; opacity:.72;
+                   transition:opacity .18s ease, transform .12s ease; }
+    #mnav #mprev { left:14px; }
+    #mnav #mnext { right:14px; }
+    #mnav button:active { opacity:1; transform:scale(.94); }
+    #mnav button:disabled { opacity:.16; pointer-events:none; }
+    #mnav #mcount { position:absolute; bottom:14px; left:50%; transform:translateX(-50%);
+                    font-family:"JetBrains Mono",monospace; font-size:11px;
+                    letter-spacing:.14em; color:#8a8b85; mix-blend-mode:difference;
+                    pointer-events:none; white-space:nowrap; }
+  }
+
+  /* ---- full-day additions ---- */
+  .blk { position:absolute; top:3.2vh; left:6vw; z-index:7; font-family:"JetBrains Mono",monospace; font-weight:700;
+         font-size:clamp(11px,.95vw,14px); letter-spacing:.16em; color:var(--dim); }
+  .ink .blk { color:#8A8B85; } .hot .blk { color:var(--ink); }
+  .blk b { color:var(--orange); } .hot .blk b { color:var(--paper); }
+  .steps3 { display:flex; flex-direction:column; gap:2.2vh; max-width:62vw; }
+  .steps3 > div { display:grid; grid-template-columns:5vw 1fr; align-items:baseline; gap:1vw; }
+  .steps3 .n { font-family:"Literata",serif; font-weight:900; font-size:clamp(28px,3.2vw,56px); color:transparent; -webkit-text-stroke:1.5px var(--orange); }
+  .steps3 .t { font-size:clamp(18px,1.9vw,32px); line-height:1.35; font-weight:600; }
+  .steps3 .t small { display:block; font-weight:400; font-size:clamp(13px,1.15vw,19px); color:var(--dim); margin-top:.6vh; }
+  .ink .steps3 .t small { color:#9C9D97; }
+  .cmdl { font-family:"JetBrains Mono",monospace; font-weight:700; background:var(--ink); color:var(--paper); padding:.2vh .6vw; }
+  .ink .cmdl { background:var(--paper); color:var(--ink); }
+  .hot .cmdl { background:var(--ink); color:var(--paper); }
+  .cards3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1.8vw; }
+  .cards4 { display:grid; grid-template-columns:repeat(4,1fr); gap:1.4vw; }
+  .cards5 { display:grid; grid-template-columns:repeat(5,1fr); gap:1.1vw; }
+  .ink .card { color:var(--ink); }
+  .card .q { font-family:"Literata",serif; font-weight:700; font-size:clamp(15px,1.45vw,24px); line-height:1.3; margin-top:1vh; color:var(--ink); }
+  .clock { font-family:"Literata",serif; font-weight:900; font-size:clamp(70px,13vw,240px); line-height:.9; color:transparent; -webkit-text-stroke:2px var(--ink); }
+  .hot .clock { -webkit-text-stroke:2px var(--ink); }
+  .ink .clock { -webkit-text-stroke:2px var(--orange); }
+  .vs { display:grid; grid-template-columns:1fr 1fr; gap:2.4vw; max-width:84vw; }
+  .vs > div { padding:3vh 2vw; border:3px solid var(--ink); }
+  .vs .no { background:var(--paper); color:var(--dim); text-decoration:line-through; text-decoration-color:rgba(232,80,47,.8); }
+  .vs .yes { background:#fff; box-shadow:10px 10px 0 var(--orange); }
+  .vs .lbl { font-family:"JetBrains Mono",monospace; font-weight:700; font-size:clamp(11px,.95vw,14px); letter-spacing:.16em; color:var(--orange); text-decoration:none; display:block; margin-bottom:1.2vh; }
+  .vs p { font-family:"Literata",serif; font-weight:700; font-size:clamp(20px,2.3vw,40px); line-height:1.2; }
+  .folder { color:var(--ink); font-family:"JetBrains Mono",monospace; font-size:clamp(14px,1.45vw,23px); line-height:1.75; background:#fff; border:3px solid var(--ink);
+            box-shadow:10px 10px 0 var(--ink); padding:2.4vh 2vw; white-space:pre; }
+  .folder .c { color:var(--dim); } .folder .o { color:var(--orange); font-weight:700; }
+  .sprint { background:#fff; border:3px solid var(--ink); box-shadow:8px 8px 0 var(--ink); padding:2.4vh 1.4vw; }
+  .sprint .tm { font-family:"JetBrains Mono",monospace; font-weight:700; color:var(--orange); font-size:clamp(12px,1vw,15px); letter-spacing:.12em; }
+  .sprint h3 { font-family:"Literata",serif; font-weight:900; font-size:clamp(20px,2vw,34px); margin:1vh 0; }
+  .sprint p { font-size:clamp(13px,1.15vw,18px); line-height:1.5; color:#3A3B37; }
+  .board { font-family:"JetBrains Mono",monospace; font-size:clamp(14px,1.35vw,21px); line-height:1.7; background:var(--term); color:var(--termtx);
+           border:3px solid #000; border-radius:12px; box-shadow:12px 12px 0 rgba(0,0,0,.6); padding:2.6vh 2vw; max-width:72vw; }
+  .board .o { color:var(--orange); }
+  .slide.on .pop { animation:popin .5s cubic-bezier(.2,.7,.2,1) both; }
+  .slide.on .pop:nth-child(2) { animation-delay:.12s } .slide.on .pop:nth-child(3) { animation-delay:.24s }
+  .slide.on .pop:nth-child(4) { animation-delay:.36s } .slide.on .pop:nth-child(5) { animation-delay:.48s }
+  .slide.on .pop:nth-child(6) { animation-delay:.60s }
+  @keyframes popin { from { opacity:0; transform:translateY(2vh) rotate(0deg);} to { opacity:1; } }
+  @media (prefers-reduced-motion: reduce) { .slide.on .pop { animation:none; } }
+  #venn circle { transition:opacity .4s ease; }
+  .hot .sysmap span { border-color:rgba(23,24,22,.35); color:rgba(23,24,22,.62); }
+  .hot .sysmap span.here { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .paper .sysmap span { border-color:rgba(23,24,22,.25); color:rgba(23,24,22,.5); }
+  .paper .sysmap span.here { background:var(--orange); border-color:var(--orange); color:#fff; }
+  /* speaker notes: press N */
+  #notes { position:fixed; left:0; right:0; bottom:0; z-index:55; display:none; background:rgba(23,24,22,.96); color:#E9EAE5;
+           font-size:clamp(13px,1.1vw,17px); line-height:1.55; padding:2vh 3vw 3vh; border-top:4px solid var(--orange); max-height:42vh; overflow:auto; }
+  #notes.on { display:block; }
+  #notes b { color:var(--orange); }
+  #notes .h { font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.16em; color:#8A8B85; margin-bottom:.8vh; }
+  #help { position:fixed; bottom:3vh; left:3vw; z-index:40; font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.12em; color:#8a8b85; mix-blend-mode:difference; }
+  @media (max-width:860px) {
+    .blk { position:static !important; display:block; margin-bottom:12px; }
+    .steps3 > div { grid-template-columns:1fr !important; }
+    .cards3, .cards4, .cards5, .vs { grid-template-columns:1fr !important; gap:16px !important; }
+    .clock { font-size:72px !important; }
+    .folder, .board { white-space:pre-wrap; font-size:12.5px !important; max-width:100% !important; }
+    #help, #notes { display:none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="timer"><div class="n">10</div><div class="l">THIS IS HOW LONG YOUR RESUME GETS</div><div class="skip">SKIP.</div></div>
+<div id="count" class="mono"></div>
+<div id="help">&larr; &rarr; MOVE · N NOTES · T TIMER</div>
+<div id="notes"><div class="h" id="nh"></div><div id="ntext"></div></div>
+<nav id="mnav">
+  <button id="mprev" type="button" aria-label="Previous slide">&lsaquo;</button>
+  <span id="mcount" class="mono" aria-live="polite"></span>
+  <button id="mnext" type="button" aria-label="Next slide">&rsaquo;</button>
+</nav>
+
+<!-- 1 -->
+<section class="slide ink"  data-notes="Leave this up while people arrive. Two signs at the door: &lt;b&gt;Claude Code working&lt;/b&gt; left, &lt;b&gt;not sure / broken&lt;/b&gt; right. Helper takes the right side through Step 1. &lt;b&gt;Everyone installs job-os.md before 10:00.&lt;/b&gt; Still broken at 9:55: paper and pair table. At 9:58 stop helping and get ready.">
+  <div class="blk"><b>9:15</b> &nbsp;·&nbsp; Doors</div>
+  <div class="pad" style="display:grid; grid-template-columns:1.3fr 1fr; gap:4vw; align-items:center">
+    <div>
+      <div class="kick">Before 10:00 · get set up</div>
+      <h1 class="h-mid" style="margin:1.5vh 0 4vh">One folder. <span class="o">One download.</span></h1>
+      <div class="steps3">
+        <div class="pop"><span class="n">1</span><div class="t">Open Claude Code in a folder called <span class="cmdl">my-job-search</span><small>Desktop app: Code tab, then Open folder. Terminal: the steps are on the page.</small></div></div>
+        <div class="pop"><span class="n">2</span><div class="t">Download <span class="cmdl">job-os.md</span> and move it into that folder<small>Your resume goes in the same folder.</small></div></div>
+        <div class="pop"><span class="n">3</span><div class="t">Type <span class="cmdl">install job-os.md</span><small>Allow the one command. Then type / and you should see setup, aim, today.</small></div></div>
+      </div>
+    </div>
+    <div>
+      <a class="meta" href="https://joseplatero.com/build/start/" target="_blank" rel="noopener" style="display:block; color:var(--orange); font-weight:700; font-size:clamp(20px,2.4vw,40px); text-decoration:none; line-height:1.2">joseplatero.com<br>/build/start</a>
+      <div class="card" style="margin-top:4vh; transform:rotate(1.2deg)">
+        <div class="n">WIFI</div>
+        <h3 style="font-size:clamp(18px,1.7vw,28px)">Name and password on the board</h3>
+        <p>Claude Code needs the internet. So do Aim, Scout, Pitch and Prep.</p>
+      </div>
+    </div>
+  </div>
+  <div class="stick" style="right:6vw; top:6vh; transform:rotate(2deg)">STUCK? HAND UP. WE COME TO YOU.</div>
+</section>
+
+<!-- 2 -->
+<section class="slide paper"  data-notes="Start on time even if people are still sitting down. This is the thesis of the whole day. Say it, then pause.">
+  <div class="blk"><b>10:00</b> &nbsp;·&nbsp; Welcome</div>
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
+    <div class="kick">Build with Jose · the full day · Toronto</div>
+    <h1 class="h-mega" style="margin-top:2vh">Your experience is not<br>worth less here.<br><span class="o">It is just untranslated.</span></h1>
+    <p class="sub" style="margin-top:3.5vh; font-size:clamp(18px,1.9vw,30px)">Today we build the translation layer. You leave with it running.</p>
+  </div>
+  <div class="stick" style="right:8vw; bottom:12vh; transform:rotate(-2deg)">DEC 12 · 10:00 TO 4:00</div>
+</section>
+
+<!-- 3 -->
+<section class="slide ink"  data-notes="Name the pain plainly. Say it as what you see in the people you meet, not as everyone's story. Then: &lt;b&gt;nothing is wrong with you.&lt;/b&gt;">
+  <div class="blk"><b>10:00</b> &nbsp;·&nbsp; Welcome</div>
+  <div class="ghost" style="right:-4vw; top:-8vh">?</div>
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
+    <div class="kick">Show of hands</div>
+    <h1 class="h-big" style="margin-top:2vh; max-width:70vw">How many applications <span class="o">since January?</span></h1>
+    <div class="meta" style="margin-top:5vh; font-size:clamp(18px,2.4vw,40px); letter-spacing:.06em; font-weight:700">
+      TEN &nbsp;→&nbsp; FIFTY &nbsp;→&nbsp; A HUNDRED &nbsp;→&nbsp; <span style="color:var(--orange)">STOPPED COUNTING</span>
+    </div>
+    <p class="sub dimtx" style="margin-top:3vh">Keep your hand up if you heard back from fewer than one in ten.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide paper"  data-notes="Thirty seconds. The credibility is the hiring side, not the title.">
+  <div class="blk"><b>10:00</b> &nbsp;·&nbsp; Welcome</div>
+  <div class="pad" style="display:grid; grid-template-columns:1.1fr 1fr; gap:3vw; align-items:center">
+    <div>
+      <div class="kick">Who is talking</div>
+      <h1 class="h-mid" style="margin:1.5vh 0 3vh">I'm the person who <span class="o">never wrote back.</span></h1>
+      <div class="facts" style="max-width:none">
+        <div><span>SEAT</span><div style="font-size:clamp(18px,1.8vw,28px)"><b>The hiring side. I have hired hundreds.</b></div></div>
+        <div><span>TEACH</span><div style="font-size:clamp(18px,1.8vw,28px)"><b>AI, at BrainStation and on stages.</b></div></div>
+        <div><span>BUILD</span><div style="font-size:clamp(18px,1.8vw,28px)"><b>Every kit you use today, I use first.</b></div></div>
+      </div>
+    </div>
+    <div style="position:relative; height:74vh">
+      <div class="shotw" style="position:absolute; top:0; right:0; width:88%; height:46%; transform:rotate(1.5deg)"><img src="../workshop/assets/workshop-whiteboard.jpg" alt="Running a working session"></div>
+      <div class="shotw" style="position:absolute; bottom:0; left:0; width:82%; height:44%; transform:rotate(-2deg)"><img src="../workshop/assets/panel-mic.jpg" alt="Speaking on a panel"></div>
+      <div class="stick" style="top:42%; left:4%; transform:rotate(-3deg)">THE DAY JOB IS HIRING</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide paper"  data-notes="Name the five out loud, in order, one line each. Then the shape: &lt;b&gt;teach, build, share. Every single time.&lt;/b&gt; Lunch at 12:15.">
+  <div class="blk"><b>10:00</b> &nbsp;·&nbsp; Welcome</div>
+  <div class="pad">
+    <div class="kick">The shape of the day</div>
+    <h1 class="h-mid" style="margin:1.5vh 0 4vh">Five builds. <span class="o">Every time: teach, build, share.</span></h1>
+    <div class="cards5">
+      <div class="card pop" style="transform:rotate(-1deg)"><div class="n">10:00</div><h3>Aim</h3><p>Who to go after, and why you.</p></div>
+      <div class="card pop" style="transform:rotate(.8deg)"><div class="n">11:00</div><h3>Get Found</h3><p>A voice and a profile that sound like you.</p></div>
+      <div class="card pop" style="transform:rotate(-.6deg)"><div class="n">1:00</div><h3>Get Answered</h3><p>Your resume, translated. Never inflated.</p></div>
+      <div class="card pop" style="transform:rotate(1deg)"><div class="n">2:00</div><h3>Connect</h3><p>People who know you before you need them.</p></div>
+      <div class="card pop" style="transform:rotate(-.8deg)"><div class="n">2:50</div><h3>Interviews</h3><p>Read the room before the room.</p></div>
+    </div>
+    <p class="sub" style="margin-top:5vh; font-size:clamp(18px,1.9vw,30px)"><b>3:40 Launch.</b> It never moves. You leave with it running.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide ink"  data-notes="Read them, do not explain them. The honesty line early means nobody feels sold to.">
+  <div class="blk"><b>10:00</b> &nbsp;·&nbsp; Welcome</div>
+  <div class="pad">
+    <div class="kick">The rules of the room</div>
+    <h1 class="h-mid" style="margin:1.5vh 0 4vh">Four things, <span class="o">said once.</span></h1>
+    <div class="bigl">
+      <div class="pop"><span class="num">01</span><div><b>Stuck for five minutes? Hand up.</b><small>Being stuck quietly is the only way to waste today.</small></div></div>
+      <div class="pop"><span class="num">02</span><div><b>Done today means started.</b><small>Every kit picks up where you left off. Nobody is behind.</small></div></div>
+      <div class="pop"><span class="num">03</span><div><b>Today builds the system. The job comes from running it.</b><small>I will always be honest about that.</small></div></div>
+      <div class="pop"><span class="num">04</span><div><b>Visas and immigration are not my area.</b><small>Ask a licensed professional. I will not pretend.</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide paper"  data-notes="One minute. Then ask the room about photos and respect any no.">
+  <div class="blk"><b>10:00</b> &nbsp;·&nbsp; Welcome</div>
+  <div class="pad" style="display:grid; grid-template-columns:1fr 1fr; gap:4vw; align-items:center">
+    <div>
+      <div class="kick">Your data, your folder</div>
+      <h1 class="h-mid" style="margin:1.5vh 0 3vh">Everything stays <span class="o">yours.</span></h1>
+      <div class="facts" style="max-width:none">
+        <div><span>WHERE</span><div>Plain text files in <b>your</b> folder, on <b>your</b> laptop. Open them, read them, delete them.</div></div>
+        <div><span>CLAUDE</span><div>What you type goes to Claude to be worked on. That is how it answers.</div></div>
+        <div><span>PAY</span><div>Your salary floor and offer numbers stay out of the shared files.</div></div>
+        <div><span>SEND</span><div>Nothing is ever sent for you. The kits draft. You send.</div></div>
+      </div>
+    </div>
+    <div class="card" style="transform:rotate(1.5deg); text-align:center; padding:5vh 2vw">
+      <div class="n">ONE MORE</div>
+      <h3 style="font-size:clamp(26px,2.8vw,48px)">Photos?</h3>
+      <p class="q">Screens show your job search. I ask before any photo. Say no and nobody takes one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide ink"  data-notes="Nobody installs a second brain. This folder is it. The kits fill it.">
+  <div class="blk"><b>10:00</b> &nbsp;·&nbsp; Welcome</div>
+  <div class="pad" style="display:grid; grid-template-columns:1fr 1.1fr; gap:4vw; align-items:center">
+    <div>
+      <div class="kick">What you installed at the door</div>
+      <h1 class="h-mid" style="margin:1.5vh 0 3vh">One folder is your <span class="o">second brain.</span></h1>
+      <p class="sub" style="max-width:40ch">Thirteen kits live in it. Everything they learn about you goes in <span class="cmdl">memory/</span>, so you never answer the same question twice.</p>
+      <p class="sub dimtx" style="margin-top:2.4vh; max-width:40ch">Open a different folder and the kits know nothing about you. Always the same folder.</p>
+    </div>
+    <div class="folder">my-job-search/
+<span class="c">├─</span> <span class="o">.claude/</span>        <span class="c">the 13 kits</span>
+<span class="c">├─</span> resume.pdf
+<span class="c">└─</span> <span class="o">memory/</span>
+   <span class="c">├─</span> profile.md     <span class="c">who you are</span>
+   <span class="c">├─</span> target-list.md <span class="c">who to go after</span>
+   <span class="c">├─</span> resume/        <span class="c">every version</span>
+   <span class="c">├─</span> facts.md       <span class="c">things you told it</span>
+   <span class="c">├─</span> warm-circle.md <span class="c">people</span>
+   <span class="c">├─</span> voice/         <span class="c">how you write</span>
+   <span class="c">└─</span> prep/          <span class="c">interviews</span></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide hot"  data-notes="Eight minutes of teaching. One idea. Draw nothing, the next slide has the circles.">
+  <div class="blk"><b>10:00</b> &nbsp;·&nbsp; Aim</div>
+  <div class="ghost" style="right:-3vw; bottom:-12vh">10</div>
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
+    <div class="kick">10:00 · Aim</div>
+    <h1 class="h-mega" style="margin-top:2vh; max-width:82vw">Aim is about <span class="o">fit,</span><br>never eligibility.</h1>
+    <p class="sub" style="margin-top:4vh; font-size:clamp(18px,2vw,32px); max-width:60vw">Eligibility: are you allowed to take the job. Fit: are the job and you right for each other. Only fit is in this room.</p>
+  </div>
+  <div class="sysmap"><span class="here">AIM</span><span class="">GET FOUND</span><span class="">GET ANSWERED</span><span class="">CONNECT</span><span class="">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide paper"  data-notes="&lt;b&gt;Expertise:&lt;/b&gt; what you have actually done, not your title. &lt;b&gt;Interests:&lt;/b&gt; what you will still care about in month nine of a hard job. &lt;b&gt;Market:&lt;/b&gt; who is actually hiring for this, here, now.">
+  <div class="blk"><b>10:08</b> &nbsp;·&nbsp; Aim · teach</div>
+  <div class="pad" style="display:grid; grid-template-columns:1fr 1.05fr; gap:3vw; align-items:center">
+    <div>
+      <div class="kick">The target list</div>
+      <h1 class="h-mid" style="margin:1.5vh 0 3vh">Where three things <span class="o">cross.</span></h1>
+      <p class="sub" style="max-width:40ch">A list of "any PM role in Canada" is not a target list. It is a wish.</p>
+      <p class="sub" style="max-width:40ch; margin-top:2vh"><b>Most people aim at job titles. Aim at companies with a problem you have already solved.</b></p>
+    </div>
+    <svg id="venn" viewBox="0 0 520 470" style="width:100%; max-height:76vh" aria-label="Expertise, interests and market overlap">
+      <circle cx="190" cy="180" r="140" fill="rgba(232,80,47,.14)" stroke="#E8502F" stroke-width="3"/>
+      <circle cx="330" cy="180" r="140" fill="rgba(23,24,22,.08)" stroke="#171816" stroke-width="3"/>
+      <circle cx="260" cy="300" r="140" fill="rgba(232,80,47,.10)" stroke="#E8502F" stroke-width="3" stroke-dasharray="8 6"/>
+      <text x="120" y="120" font-family="JetBrains Mono" font-weight="700" font-size="18" text-anchor="middle">EXPERTISE</text>
+      <text x="120" y="142" font-family="Hanken Grotesk" font-size="14" text-anchor="middle" fill="#55564F">what you have done</text>
+      <text x="400" y="120" font-family="JetBrains Mono" font-weight="700" font-size="18" text-anchor="middle">INTERESTS</text>
+      <text x="400" y="142" font-family="Hanken Grotesk" font-size="14" text-anchor="middle" fill="#55564F">month nine, still care</text>
+      <text x="260" y="405" font-family="JetBrains Mono" font-weight="700" font-size="18" text-anchor="middle">MARKET</text>
+      <text x="260" y="427" font-family="Hanken Grotesk" font-size="14" text-anchor="middle" fill="#55564F">who is hiring, here, now</text>
+      <circle cx="260" cy="222" r="34" fill="#E8502F"/>
+      <text x="260" y="218" font-family="JetBrains Mono" font-weight="700" font-size="12" fill="#fff" text-anchor="middle">YOUR</text>
+      <text x="260" y="234" font-family="JetBrains Mono" font-weight="700" font-size="12" fill="#fff" text-anchor="middle">LIST</text>
+    </svg>
+  </div>
+  <div class="sysmap"><span class="here">AIM</span><span class="">GET FOUND</span><span class="">GET ANSWERED</span><span class="">CONNECT</span><span class="">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide ink"  data-notes="Two minutes. The point is not the pages. It is that the kit already exists. Click one if the wifi is good.">
+  <div class="blk"><b>10:14</b> &nbsp;·&nbsp; Aim · proof</div>
+  <div class="pad">
+    <div class="kick">Nobody starts from a blank screen</div>
+    <h1 class="h-mid" style="margin-top:1.5vh; max-width:58vw">Where a target list <span class="o">ends up.</span></h1>
+  </div>
+  <a href="https://joseplatero.com/affirm/" target="_blank" rel="noopener" class="shotw" style="position:absolute; left:5vw; bottom:10vh; width:31vw; height:44vh; transform:rotate(-2.5deg); z-index:2; display:block"><img src="../workshop/assets/pitch-affirm.png" alt="Affirm pitch page"></a>
+  <a href="https://joseplatero.com/thomsonreuters/" target="_blank" rel="noopener" class="shotw" style="position:absolute; left:35vw; bottom:14vh; width:31vw; height:44vh; transform:rotate(.8deg); z-index:3; display:block"><img src="../workshop/assets/pitch-thomsonreuters.png" alt="Thomson Reuters pitch page"></a>
+  <a href="https://joseplatero.com/pointclickcare/" target="_blank" rel="noopener" class="shotw" style="position:absolute; right:4vw; bottom:9vh; width:31vw; height:44vh; transform:rotate(2.4deg); z-index:4; display:block"><img src="../workshop/assets/pitch-pointclickcare.png" alt="PointClickCare pitch page"></a>
+  <p style="position:absolute; right:5vw; top:12vh; max-width:26vw; font-family:Literata,serif; font-weight:700; font-size:clamp(17px,1.8vw,30px); line-height:1.25; text-align:right">One company. One role.<br>One page. Afternoon overflow.</p>
+  <div class="sysmap"><span class="here">AIM</span><span class="">GET FOUND</span><span class="">GET ANSWERED</span><span class="">CONNECT</span><span class="">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide ink"  data-notes="&quot;The kit already knows the format. You bring the truth about yourself.&quot; Setup asks once, then Aim researches who is hiring with links. &lt;b&gt;10:23:&lt;/b&gt; &quot;Everyone in /setup or past it? Hands up if not.&quot; &lt;b&gt;10:29:&lt;/b&gt; &quot;Research done? Cut, do not add.&quot; Aim has never been timed in a room: if most are still answering at 10:31, skip the share and use the overflow.">
+  <div class="blk"><b>10:16</b> &nbsp;·&nbsp; Aim · build · 15 min</div>
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center; align-items:center">
+    <div class="term-w" style="width:76vw"><div class="term-bar"><b style="background:#FF5F57"></b><b style="background:#FEBC2E"></b><b style="background:#28C840"></b></div><div class="term-body" data-type="setup"></div></div>
+    <p class="sub" style="margin-top:3vh; font-size:clamp(18px,1.9vw,30px)"><span class="mono hl">/setup resume.pdf</span> &nbsp;then&nbsp; <span class="mono hl">/aim</span> &nbsp;then <b>cut the list</b></p>
+  </div>
+  <div class="stick" style="right:5vw; top:6vh; transform:rotate(2.5deg)">BUILD · YOUR TARGET LIST</div>
+  <div class="sysmap"><span class="here">AIM</span><span class="">GET FOUND</span><span class="">GET ANSWERED</span><span class="">CONNECT</span><span class="">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 13 -->
+<section class="slide paper"  data-notes="Table share first, then one volunteer. React to the one-line reason, not the company name. Overflow to 11:00: more cutting, a second share, the live /pitch run, a break.">
+  <div class="blk"><b>10:31</b> &nbsp;·&nbsp; Aim · share</div>
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
+    <div class="kick">Read one company and one line</div>
+    <h1 class="h-mid" style="margin:1.5vh 0 5vh">The line is <span class="o">the whole lesson.</span></h1>
+    <div class="vs">
+      <div class="no"><span class="lbl">NOT THIS</span><p>"They are a great company."</p></div>
+      <div class="yes"><span class="lbl">THIS</span><p>"They are rebuilding onboarding, and I have rebuilt onboarding twice."</p></div>
+    </div>
+    <p class="sub" style="margin-top:5vh"><b>Done:</b> 5 to 10 companies in <span class="cmdl">memory/target-list.md</span>, each with one line of why. &nbsp;<b>Tonight:</b> say <span class="cmdl">scout</span> tomorrow morning.</p>
+  </div>
+  <div class="sysmap"><span class="here">AIM</span><span class="">GET FOUND</span><span class="">GET ANSWERED</span><span class="">CONNECT</span><span class="">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 14 -->
+<section class="slide hot"  data-notes="Ten minutes of teaching. This block is 75 minutes and ends at lunch.">
+  <div class="blk"><b>11:00</b> &nbsp;·&nbsp; Get Found</div>
+  <div class="ghost" style="right:-3vw; bottom:-12vh">11</div>
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
+    <div class="kick">11:00 · Get Found</div>
+    <h1 class="h-mega" style="margin-top:2vh; max-width:82vw">Document your journey.<br><span class="o">Do not promote yourself.</span></h1>
+    <p class="sub" style="margin-top:4vh; font-size:clamp(18px,2vw,32px); max-width:60vw">A public research notebook. It is easier to write about what you are learning than to claim you are an expert. It also works better.</p>
+  </div>
+  <div class="sysmap"><span class="">AIM</span><span class="here">GET FOUND</span><span class="">GET ANSWERED</span><span class="">CONNECT</span><span class="">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 15 -->
+<section class="slide paper"  data-notes="Say the honest caveat once and refuse to quote a multiplier. Then: &lt;b&gt;save everything&lt;/b&gt;. The ledger is one file, memory/ledger.md, where every mention and screenshot goes.">
+  <div class="blk"><b>11:02</b> &nbsp;·&nbsp; Get Found · teach</div>
+  <div class="pad">
+    <div class="kick">Three choices</div>
+    <h1 class="h-mid" style="margin:1.5vh 0 4vh">One audience. One lane. <span class="o">Comments first.</span></h1>
+    <div class="cards3">
+      <div class="card pop" style="transform:rotate(-1deg)"><div class="n">01 · AUDIENCE</div><h3>Your target list</h3><p>"Product design leaders at Series B Canadian startups" is an audience. "People in tech" is not.</p></div>
+      <div class="card pop" style="transform:rotate(.8deg)"><div class="n">02 · LANE</div><h3>Their problems</h3><p>Post about the problems of the role you want. Not everything you find interesting.</p></div>
+      <div class="card pop" style="transform:rotate(-.6deg); background:var(--orange); color:#fff"><div class="n" style="color:#fff">03 · COMMENT FIRST</div><h3>Go where they read</h3><p style="color:#fff">Your post starts with nobody. A comment puts your name under a post the right people already read. Fifteen words or more, something real, early.</p></div>
+    </div>
+    <p class="sub dimtx" style="margin-top:4.5vh">Blog posts quote multipliers for comments. LinkedIn does not publish them. The behaviour works on the humans reading.</p>
+  </div>
+  <div class="sysmap"><span class="">AIM</span><span class="here">GET FOUND</span><span class="">GET ANSWERED</span><span class="">CONNECT</span><span class="">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 16 -->
+<section class="slide paper"  data-notes="Call the time at every change: &lt;b&gt;11:19&lt;/b&gt; and &lt;b&gt;11:29&lt;/b&gt;: &quot;Sprint over, move on even if it is not perfect.&quot; Say it firmly.">
+  <div class="blk"><b>11:10</b> &nbsp;·&nbsp; Get Found · build · 26 min</div>
+  <div class="pad">
+    <div class="kick">Three sprints · I call the time</div>
+    <h1 class="h-mid" style="margin:1.5vh 0 4vh">Perfect sprint two <span class="o">eats sprint three.</span></h1>
+    <div class="cards3">
+      <div class="sprint pop"><div class="tm">11:10 · 9 MIN</div><h3>Your voice</h3><p>Drop writing you did yourself into the folder: posts, emails, a cover letter. Type <span class="cmdl">/voice-and-tone</span>. It learns how you actually write.</p></div>
+      <div class="sprint pop" style="box-shadow:8px 8px 0 var(--orange)"><div class="tm">11:19 · 10 MIN</div><h3>Your headline</h3><p>Role + specialty + top win + a number you can defend. Prompt on the next slide. You edit by hand. If it does not sound like you, it is wrong.</p></div>
+      <div class="sprint pop"><div class="tm">11:29 · 7 MIN</div><h3>Your voices</h3><p>Name 5 to 10 real people whose posts you will read and comment on. Names only. The thinking is the point.</p></div>
+    </div>
+  </div>
+  <div class="sysmap"><span class="">AIM</span><span class="here">GET FOUND</span><span class="">GET ANSWERED</span><span class="">CONNECT</span><span class="">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 17 -->
+<section class="slide ink"  data-notes="Leave this up for the whole sprint. Then share: read the headline out loud, the table says &quot;clear&quot; or &quot;still fuzzy&quot;. Two room volunteers; edit one live. That 90 seconds is the best of the block.">
+  <div class="blk"><b>11:19</b> &nbsp;·&nbsp; Get Found · the headline prompt</div>
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
+    <div class="kick">There is no headline kit. Type this.</div>
+    <h1 class="h-mid" style="margin:1.5vh 0 4vh">Role, specialty, win, <span class="o">a number you can defend.</span></h1>
+    <div class="board">Read <span class="o">memory/target-list.md</span>, my resume, <span class="o">memory/facts.md</span>
+and my voice profile. Write three LinkedIn headlines using:
+target role + specialization + top win + a number I can defend.
+Use only facts from those files. No number I did not give you.</div>
+  </div>
+  <div class="sysmap"><span class="">AIM</span><span class="here">GET FOUND</span><span class="">GET ANSWERED</span><span class="">CONNECT</span><span class="">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 18 -->
+<section class="slide hot"  data-notes="Eat for 15 minutes. Helper runs the fix-it table. Walk two tables at 12:45 to hear what is landing.">
+  <div class="blk"><b>12:15</b> &nbsp;·&nbsp; Lunch</div>
+  <div class="pad" style="display:grid; grid-template-columns:1fr 1.2fr; gap:4vw; align-items:center">
+    <div class="clock">12:15</div>
+    <div>
+      <div class="kick">Lunch, together · 45 minutes</div>
+      <h1 class="h-mid" style="margin:1.5vh 0 3vh">One thing over lunch.</h1>
+      <p class="sub" style="font-size:clamp(18px,2vw,32px)">Look at the LinkedIn profile of <b>one person from your target list.</b></p>
+      <p class="sub" style="margin-top:3vh"><b>Back at 1:00 sharp.</b> We start on time, standing or sitting.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="slide hot"  data-notes="Ten minutes of teaching. Ask a table at lunch for a volunteer bullet, so nobody is put on the spot.">
+  <div class="blk"><b>1:00</b> &nbsp;·&nbsp; Get Answered</div>
+  <div class="ghost" style="right:-3vw; bottom:-12vh">1</div>
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
+    <div class="kick">1:00 · Get Answered</div>
+    <h1 class="h-mega" style="margin-top:2vh; max-width:82vw">Your resume is not weak.<br><span class="o">It is untranslated.</span></h1>
+    <p class="sub" style="margin-top:4vh; font-size:clamp(18px,2vw,32px); max-width:60vw">A translated resume gets you read. It does not get you hired. This block removes the reason you were being skipped.</p>
+  </div>
+  <div class="sysmap"><span class="">AIM</span><span class="">GET FOUND</span><span class="here">GET ANSWERED</span><span class="">CONNECT</span><span class="">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 20 -->
+<section class="slide paper"  data-notes="Then press &lt;b&gt;T&lt;/b&gt; for the ten-second timer: that is how long a resume gets. Then rewrite the volunteer's ONE bullet live. Just one.">
+  <div class="blk"><b>1:02</b> &nbsp;·&nbsp; Get Answered · teach</div>
+  <div class="pad">
+    <div class="kick">What hiring teams here read for</div>
+    <h1 class="h-mid" style="margin:1.5vh 0 4vh">Not duties. <span class="o">What changed because you were there.</span></h1>
+    <div class="cards3">
+      <div class="card pop"><div class="n">SITUATION</div><h3>What was the problem?</h3><p>Scale it: how many people, how much money, which market.</p></div>
+      <div class="card pop" style="box-shadow:10px 10px 0 var(--orange)"><div class="n">DECISION</div><h3>What did you decide?</h3><p>The thing someone else would have decided differently.</p></div>
+      <div class="card pop"><div class="n">CHANGE</div><h3>What moved?</h3><p>Numbers only where they are real. A vague true line beats a precise invented one.</p></div>
+    </div>
+    <p class="sub" style="margin-top:4.5vh"><b>Titles do not travel.</b> Describe the work, then name the closest local title.</p>
+  </div>
+  <div class="sysmap"><span class="">AIM</span><span class="">GET FOUND</span><span class="here">GET ANSWERED</span><span class="">CONNECT</span><span class="">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 21 -->
+<section class="slide ink"  data-notes="Press T. Let the ten seconds run in silence. SKIP stamps at the end. Escape closes it.">
+  <div class="blk"><b>1:06</b> &nbsp;·&nbsp; Get Answered · the ten seconds</div>
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
+    <div class="kick">Press T</div>
+    <h1 class="h-big" style="margin-top:2vh">Ten seconds.<br><span class="o">That is the first read.</span></h1>
+    <p class="sub dimtx" style="margin-top:4vh">Name, title, the first lines. Then a decision.</p>
+  </div>
+  <div class="sysmap"><span class="">AIM</span><span class="">GET FOUND</span><span class="here">GET ANSWERED</span><span class="">CONNECT</span><span class="">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 22 -->
+<section class="slide ink"  data-notes="&quot;We are fixing the lines that get read first, not the whole page.&quot; /audit saves your resume exactly once. /rewrite interviews you one question at a time; it will not finish in the core and that is expected. &lt;b&gt;1:22:&lt;/b&gt; &quot;Every line on screen should have an outcome. Duties mean you are not done.&quot;">
+  <div class="blk"><b>1:10</b> &nbsp;·&nbsp; Get Answered · build · 20 min</div>
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center; align-items:center">
+    <div class="term-w" style="width:76vw"><div class="term-bar"><b style="background:#FF5F57"></b><b style="background:#FEBC2E"></b><b style="background:#28C840"></b></div><div class="term-body" data-type="audit"></div></div>
+    <div style="display:flex; gap:1.4vw; align-items:center; margin-top:2.6vh">
+      <div style="background:var(--paper); color:var(--ink); border:3px solid var(--paper); padding:1.4vh 1.4vw; transform:rotate(-.8deg)">
+        <div class="mono" style="font-weight:700; font-size:clamp(14px,1.4vw,22px)">/audit</div>
+        <div style="font-size:clamp(12px,1.05vw,16px); color:#55564F">1:10 · about 5 minutes · the honest read</div>
+      </div>
+      <span class="mono" style="color:var(--orange); font-weight:700; font-size:clamp(22px,2.4vw,40px)">&rarr;</span>
+      <div style="background:var(--orange); color:#fff; border:3px solid var(--orange); padding:1.4vh 1.4vw; transform:rotate(.8deg)">
+        <div class="mono" style="font-weight:700; font-size:clamp(14px,1.4vw,22px)">/rewrite</div>
+        <div style="font-size:clamp(12px,1.05vw,16px); color:#FFE1D7">1:16 · 20 to 40 minutes · keeps going after the share</div>
+      </div>
+    </div>
+  </div>
+  <div class="stick" style="right:5vw; top:6vh; transform:rotate(-2deg)">FIX THE LINES THAT GET READ FIRST</div>
+  <div class="sysmap"><span class="">AIM</span><span class="">GET FOUND</span><span class="here">GET ANSWERED</span><span class="">CONNECT</span><span class="">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 23 -->
+<section class="slide hot"  data-notes="Never cut this instruction. Sending an inflated resume into an interview is worse than sending nothing. Share: read your best line, the table asks &quot;so what changed?&quot;">
+  <div class="blk"><b>1:20</b> &nbsp;·&nbsp; Get Answered · the rule</div>
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
+    <div class="kick">Said twice, because it matters</div>
+    <h1 class="h-mega" style="margin-top:2vh">Delete any line<br>you cannot defend<br><span class="o">in an interview.</span></h1>
+    <p class="sub" style="margin-top:4vh; font-size:clamp(18px,2vw,32px)">The kit is fast. Honesty is your job.</p>
+  </div>
+  <div class="sysmap"><span class="">AIM</span><span class="">GET FOUND</span><span class="here">GET ANSWERED</span><span class="">CONNECT</span><span class="">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 24 -->
+<section class="slide paper"  data-notes="This is the slowest hour of the day. Stand people up for 90 seconds before 2:00.">
+  <div class="blk"><b>1:36</b> &nbsp;·&nbsp; Get Answered · overflow</div>
+  <div class="pad">
+    <div class="kick">Done with the rewrite? Aim it at one real job.</div>
+    <h1 class="h-mid" style="margin:1.5vh 0 4vh">One posting. <span class="o">One version. One page.</span></h1>
+    <div class="cards3">
+      <div class="card pop"><div class="n">FIRST</div><h3>Finish /rewrite</h3><p>It makes the PDF itself at the end.</p></div>
+      <div class="card pop" style="box-shadow:10px 10px 0 var(--orange)"><div class="n">THEN</div><h3><span class="mono" style="font-size:.8em">/tailor</span> + a link</h3><p>The single job you most want from this morning's list. Shaped for it. No new facts.</p></div>
+      <div class="card pop"><div class="n">IF THERE IS TIME</div><h3><span class="mono" style="font-size:.8em">/pitch</span></h3><p>The page for that company. Draft about 15 minutes. You are starting it, not finishing it.</p></div>
+    </div>
+  </div>
+  <div class="sysmap"><span class="">AIM</span><span class="">GET FOUND</span><span class="here">GET ANSWERED</span><span class="">CONNECT</span><span class="">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 25 -->
+<section class="slide hot"  data-notes="Shortest slot of the day, and post-lunch. Seven minutes of teaching, no long demo.">
+  <div class="blk"><b>2:00</b> &nbsp;·&nbsp; Connect</div>
+  <div class="ghost" style="right:-3vw; bottom:-12vh">2</div>
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
+    <div class="kick">2:00 · Connect</div>
+    <h1 class="h-mega" style="margin-top:2vh; max-width:82vw">Most people only reach out<br>when they need something.<br><span class="o">That is why it does not work.</span></h1>
+    <p class="sub" style="margin-top:4vh; font-size:clamp(18px,2vw,32px); max-width:60vw">This is not networking and not a sales pipeline. It is remembering people properly.</p>
+  </div>
+  <div class="sysmap"><span class="">AIM</span><span class="">GET FOUND</span><span class="">GET ANSWERED</span><span class="here">CONNECT</span><span class="">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 26 -->
+<section class="slide ink"  data-notes="&lt;b&gt;2:07 to 2:15:&lt;/b&gt; /circle add, six people: what they care about, what they are working on, when you last spoke. &lt;b&gt;2:15:&lt;/b&gt; &quot;Move to the message even with three people.&quot; /circle draft plus a name. If there is nothing real to send, the kit says wait, and that is a correct answer. Nobody sends anything today.">
+  <div class="blk"><b>2:07</b> &nbsp;·&nbsp; Connect · build · 17 min</div>
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center; align-items:center">
+    <div class="term-w" style="width:76vw"><div class="term-bar"><b style="background:#FF5F57"></b><b style="background:#FEBC2E"></b><b style="background:#28C840"></b></div><div class="term-body" data-type="circle"></div></div>
+    <p class="sub" style="margin-top:3vh; font-size:clamp(18px,1.9vw,30px)"><b class="mono" style="color:var(--orange)">THE RULE · </b>no strangers. One true sentence about each person, or they wait.</p>
+  </div>
+  <div class="stick" style="right:5vw; top:6vh; transform:rotate(2deg)">6 REAL PEOPLE · THEN ONE MESSAGE</div>
+  <div class="sysmap"><span class="">AIM</span><span class="">GET FOUND</span><span class="">GET ANSWERED</span><span class="here">CONNECT</span><span class="">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 27 -->
+<section class="slide hot"  data-notes="Table share: read your draft, the table answers only &quot;would you reply to this?&quot; yes or no and one reason. Room share: one volunteer. Point out asking versus offering.">
+  <div class="blk"><b>2:24</b> &nbsp;·&nbsp; Connect · the test</div>
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
+    <div class="kick">Read your draft. Then ask:</div>
+    <h1 class="h-mega" style="margin-top:2vh">Would I be happy<br><span class="o">to receive this?</span></h1>
+    <p class="sub" style="margin-top:4vh; font-size:clamp(18px,2vw,32px)">If not, it is not sendable. Offer something. Do not ask for something.</p>
+  </div>
+  <div class="sysmap"><span class="">AIM</span><span class="">GET FOUND</span><span class="">GET ANSWERED</span><span class="here">CONNECT</span><span class="">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 28 -->
+<section class="slide paper"  data-notes="Six minutes, teach only. Then: get from 6 people to 10, a second message, set check-in months. Snack and a break before Interviews if the room needs it.">
+  <div class="blk"><b>2:30</b> &nbsp;·&nbsp; Connect · overflow · rooms</div>
+  <div class="pad">
+    <div class="kick">Where the next names come from</div>
+    <h1 class="h-mid" style="margin:1.5vh 0 4vh">Going to events is not networking. <span class="o">It is how you meet people.</span></h1>
+    <div class="cards4">
+      <div class="card pop"><div class="n">PRACTITIONER MEETUPS</div><p class="q">Peers doing your job. The honest answer to "what is it like there".</p></div>
+      <div class="card pop"><div class="n">INDUSTRY NIGHTS</div><p class="q">Hiring managers turn up. Higher value, lower warmth.</p></div>
+      <div class="card pop"><div class="n">WORKSHOPS</div><p class="q">You are seen working. Worth more than being seen networking.</p></div>
+      <div class="card pop"><div class="n">COMMUNITY GROUPS</div><p class="q">Warm, high trust, and the most overlooked.</p></div>
+    </div>
+    <p class="sub" style="margin-top:4vh">Follow 3 to 5 organisers, not 30 events. Watch who speaks. Log each room: <span class="cmdl">/circle room</span></p>
+  </div>
+  <div class="sysmap"><span class="">AIM</span><span class="">GET FOUND</span><span class="">GET ANSWERED</span><span class="here">CONNECT</span><span class="">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 29 -->
+<section class="slide hot"  data-notes="Eight minutes of teaching. Half of it is the money beat.">
+  <div class="blk"><b>2:50</b> &nbsp;·&nbsp; Interviews</div>
+  <div class="ghost" style="right:-3vw; bottom:-12vh">2</div>
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
+    <div class="kick">2:50 · Interviews</div>
+    <h1 class="h-mega" style="margin-top:2vh; max-width:82vw">The interviewer<br><span class="o">is your user.</span></h1>
+    <p class="sub" style="margin-top:4vh; font-size:clamp(18px,2vw,32px); max-width:60vw">A loop is four or five conversations with different people. Each round wants something different.</p>
+  </div>
+  <div class="sysmap"><span class="">AIM</span><span class="">GET FOUND</span><span class="">GET ANSWERED</span><span class="">CONNECT</span><span class="here">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 30 -->
+<section class="slide paper"  data-notes="Four minutes here, four on money.">
+  <div class="blk"><b>2:52</b> &nbsp;·&nbsp; Interviews · the loop</div>
+  <div class="pad">
+    <div class="kick">One line each · move fast</div>
+    <h1 class="h-mid" style="margin:1.5vh 0 4vh">Five rooms. <span class="o">Five different questions.</span></h1>
+    <div class="cards5">
+      <div class="card pop"><div class="n">HR SCREEN</div><p class="q">Are you real? Can we afford you?</p></div>
+      <div class="card pop" style="box-shadow:10px 10px 0 var(--orange)"><div class="n">HIRING MANAGER</div><p class="q">Can you solve my problem?</p></div>
+      <div class="card pop"><div class="n">TEAM ROUND</div><p class="q">Do we want to work with you?</p></div>
+      <div class="card pop"><div class="n">PANEL OR CASE</div><p class="q">How do you think under pressure?</p></div>
+      <div class="card pop"><div class="n">LEADERSHIP</div><p class="q">Do you see the bigger picture?</p></div>
+    </div>
+    <p class="sub" style="margin-top:4.5vh">Hiring manager: learn their pain first, then show you solved it. Case: structure out loud, decide, say why.</p>
+  </div>
+  <div class="sysmap"><span class="">AIM</span><span class="">GET FOUND</span><span class="">GET ANSWERED</span><span class="">CONNECT</span><span class="here">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 31 -->
+<section class="slide ink"  data-notes="To anchor means to say the first number. Both failures are real: too high and you are screened out, too low and you negotiated against yourself. Say where this comes from: you have set these ranges and watched people leave money on the table.">
+  <div class="blk"><b>2:54</b> &nbsp;·&nbsp; Interviews · the money</div>
+  <div class="pad" style="display:grid; grid-template-columns:1.1fr 1fr; gap:4vw; align-items:center">
+    <div>
+      <div class="kick">Where people quietly lose the most</div>
+      <h1 class="h-mid" style="margin:1.5vh 0 3vh">The HR screen is not where you anchor. <span class="o">It is where you get their range.</span></h1>
+      <div class="facts" style="max-width:none">
+        <div><span>01</span><div>Look for a posted range first. Arrive informed.</div></div>
+        <div><span>02</span><div>If pressed, a researched <b>range</b>, never one number.</div></div>
+        <div><span>03</span><div>Your real target near the bottom of the range you say.</div></div>
+        <div><span>04</span><div><b>Never say your true minimum.</b> It becomes your ceiling.</div></div>
+      </div>
+    </div>
+    <div class="card" style="transform:rotate(1.4deg)">
+      <div class="n">SAY THIS ONCE</div>
+      <p class="q" style="font-size:clamp(18px,1.9vw,32px)">"I want to give you a number that reflects the full scope of the role. Could you share the budgeted range first?"</p>
+    </div>
+  </div>
+  <div class="sysmap"><span class="">AIM</span><span class="">GET FOUND</span><span class="">GET ANSWERED</span><span class="">CONNECT</span><span class="here">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 32 -->
+<section class="slide ink"  data-notes="&lt;b&gt;2:58:&lt;/b&gt; /prep Company, round, interviewer name. No name: leave it out, the kit reads the role. The first run builds a story bank from the resume, so it is slower. &lt;b&gt;3:08:&lt;/b&gt; &quot;Stop building, start talking.&quot; Pairs, three minutes each. The first time you say a number out loud should not be on a real call.">
+  <div class="blk"><b>2:58</b> &nbsp;·&nbsp; Interviews · build · 16 min</div>
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center; align-items:center">
+    <div class="term-w" style="width:76vw"><div class="term-bar"><b style="background:#FF5F57"></b><b style="background:#FEBC2E"></b><b style="background:#28C840"></b></div><div class="term-body" data-type="prep"></div></div>
+    <p class="sub" style="margin-top:3vh; font-size:clamp(18px,1.9vw,30px)"><b class="mono" style="color:var(--orange)">3:08 · </b>stop building. Pair up. Say your range answer <b>out loud</b>.</p>
+  </div>
+  <div class="stick" style="right:5vw; top:6vh; transform:rotate(-2deg)">NO INTERVIEW YET? COMPANY AND ROUND IS ENOUGH</div>
+  <div class="sysmap"><span class="">AIM</span><span class="">GET FOUND</span><span class="">GET ANSWERED</span><span class="">CONNECT</span><span class="here">INTERVIEWS</span><span class="">LAUNCH</span></div>
+</section>
+
+<!-- 33 -->
+<section class="slide paper"  data-notes="Read one item, wait for the room to do it, then the next. Do not read them all at once. Launch starts at 3:40 no matter what.">
+  <div class="blk"><b>3:40</b> &nbsp;·&nbsp; Launch · never cut</div>
+  <div class="pad">
+    <div class="kick">Wire the week · one at a time, together</div>
+    <h1 class="h-mid" style="margin:1.5vh 0 4vh">Everyone leaves with it <span class="o">running.</span></h1>
+    <div class="bigl">
+      <div class="pop"><span class="num">01</span><div><b>One folder. Say its name out loud.</b><small>On the desktop with no name? Fix it now.</small></div></div>
+      <div class="pop"><span class="num">02</span><div><b>Type <span class="mono">/</span> and read the list.</b><small>Anything missing: type install job-os.md again.</small></div></div>
+      <div class="pop"><span class="num">03</span><div><b>Type <span class="mono">/today</span>. Then a reminder every morning.</b><small>30 minutes, called "/today".</small></div></div>
+      <div class="pop"><span class="num">04</span><div><b>The week: 3 comments a day, 2 posts, 5 check-ins, scout each morning.</b><small>Written into your folder.</small></div></div>
+      <div class="pop"><span class="num">05</span><div><b>One company you apply to first. Write it at the top.</b><small>One. Not five.</small></div></div>
+    </div>
+  </div>
+  <div class="sysmap"><span class="">AIM</span><span class="">GET FOUND</span><span class="">GET ANSWERED</span><span class="">CONNECT</span><span class="">INTERVIEWS</span><span class="here">LAUNCH</span></div>
+</section>
+
+<!-- 34 -->
+<section class="slide ink"  data-notes="Run /today on the projector first, then everyone runs it. It reads what they built today and names tomorrow's first move. It never changes a file. &quot;Nothing urgent today&quot; is a real answer.">
+  <div class="blk"><b>3:46</b> &nbsp;·&nbsp; Launch · tomorrow morning</div>
+  <div class="pad" style="display:flex; flex-direction:column; justify-content:center; align-items:center">
+    <div class="term-w" style="width:76vw"><div class="term-bar"><b style="background:#FF5F57"></b><b style="background:#FEBC2E"></b><b style="background:#28C840"></b></div><div class="term-body" data-type="today"></div></div>
+    <p class="sub" style="margin-top:3vh; font-size:clamp(18px,1.9vw,30px)"><b class="mono" style="color:var(--orange)">EVERY MORNING · </b>one command: <span class="mono hl">/today</span></p>
+  </div>
+  <div class="stick" style="right:5vw; top:6vh; transform:rotate(2deg)">THIRTEEN KITS. ONE HABIT.</div>
+  <div class="sysmap"><span class="">AIM</span><span class="">GET FOUND</span><span class="">GET ANSWERED</span><span class="">CONNECT</span><span class="">INTERVIEWS</span><span class="here">LAUNCH</span></div>
+</section>
+
+<!-- 35 -->
+<section class="slide paper"  data-notes="Say the limits plainly, no softening.">
+  <div class="blk"><b>3:50</b> &nbsp;·&nbsp; Launch · the bonus and the limits</div>
+  <div class="pad" style="display:grid; grid-template-columns:1fr 1fr; gap:4vw; align-items:center">
+    <div>
+      <div class="kick">Weeks from now</div>
+      <h1 class="h-mid" style="margin:1.5vh 0 3vh">When the offer lands: <span class="mono o" style="font-size:.85em">/offer</span></h1>
+      <p class="sub" style="max-width:40ch">It reads the whole package, helps you set your own numbers, suggests an anchor and a counter, drafts the reply, and rehearses the call with you.</p>
+      <p class="sub" style="margin-top:2vh"><b>The first number is rarely the last.</b></p>
+    </div>
+    <div class="card" style="transform:rotate(-1.2deg); background:var(--ink); color:var(--paper)">
+      <div class="n">THE HONEST LIMITS</div>
+      <p class="q" style="color:var(--paper)">Nobody here got a job today. You got a system and the skill to run it.</p>
+      <p class="q" style="color:var(--orange); margin-top:2vh">The job comes from running it.</p>
+      <p style="color:#B9BAB3; margin-top:2vh">The kits stay yours, including future versions.</p>
+    </div>
+  </div>
+  <div class="sysmap"><span class="">AIM</span><span class="">GET FOUND</span><span class="">GET ANSWERED</span><span class="">CONNECT</span><span class="">INTERVIEWS</span><span class="here">LAUNCH</span></div>
+</section>
+
+<!-- 36 -->
+<section class="slide ink" id="close-slide" data-notes="Tables, one sentence each. Your close is the thesis. End at 4:00. Stay for questions until the room closes.">
+  <div class="blk"><b>3:56</b> &nbsp;·&nbsp; Close</div>
+  <img id="pixeljose" src="../workshop/assets/pixel-jose.png" alt="">
+  <div class="pad" style="display:grid; grid-template-columns:1.25fr 1fr; gap:5vw; align-items:center; padding-bottom:12vh">
+    <div>
+      <div class="kick">At your table</div>
+      <h1 class="h-mid" style="margin-top:1.5vh">The one thing you will do <span class="o">before Monday.</span></h1>
+      <p class="sub" style="margin-top:4vh; font-size:clamp(18px,2vw,32px)">Your experience is not worth less here. It was untranslated.<br><b>Today you built the translation layer. Now go run it.</b></p>
+    </div>
+    <div class="fqgrid" style="display:grid; grid-template-columns:1fr 1fr; gap:3.2vh 1.6vw; align-items:start">
+      <div class="qr" style="text-align:left"><img class="qimg" src="../workshop/assets/qr-substack.png" alt="QR: Loops and Letters" style="width:clamp(150px,13vw,215px)"><p><b>The newsletter</b><span>loopsandletters<br>.substack.com</span></p></div>
+      <div class="qr" style="text-align:left"><img class="qimg" src="../workshop/assets/qr-linkedin.png" alt="QR: LinkedIn" style="width:clamp(150px,13vw,215px)"><p><b>Say you were here</b><span>linkedin.com/in/joseplatero</span></p></div>
+      <div class="qr" style="text-align:left"><img class="qimg" src="../workshop/assets/qr-rednote.png?v=2" alt="QR: RedNote" style="width:clamp(150px,13vw,215px)"><p><b>RedNote</b><span>buildwithjose</span></p></div>
+      <div class="qr" style="text-align:left"><img class="qimg" src="../workshop/assets/qr-instagram.png" alt="QR: Instagram" style="width:clamp(150px,13vw,215px)"><p><b>Instagram</b><span>jose.build</span></p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let i = 0;
+  const scripts = {
+    setup: [
+      ['p','> '],['','/setup resume.pdf\n\n'],
+      ['o','Setup: '],['','I read your resume. A few short questions, one at a time.\n'],
+      ['o','Setup: '],['','What job are you going for? Say it the way a posting would.\n'],
+      ['p','> '],['','Senior Product Designer\n\n'],
+      ['g','saved memory/profile.md and memory/resume/original.md\n\n'],
+      ['p','> '],['','/aim\n'],
+      ['o','Aim: '],['','Your profile answers most of my questions. Researching who is hiring now...\n'],
+      ['g','8 companies, each with why you fit and a live posting. Now cut it.\n']
+    ],
+    audit: [
+      ['p','> '],['','/audit\n\n'],
+      ['o','The ten second read. '],['','Name, a template sidebar, "passionate problem solver", then your real title. My call: skip. Here is why, and the fix.\n\n'],
+      ['o','Fix 1. '],['','Your headline says adjectives. Say what you are: role, years, scope.\n'],
+      ['o','Fix 2. '],['','"Helped with the redesign" hides you. What did you actually do?\n'],
+      ['o','Fix 3. '],['','Your strongest work is on the last line. Move it up.\n']
+    ],
+    circle: [
+      ['p','> '],['','/circle add Priya, met at the design meetup, she runs research at a fintech\n\n'],
+      ['g','added Priya Raman · last touch today · next: about 6 weeks\n\n'],
+      ['p','> '],['','/circle draft Priya\n\n'],
+      ['o','Circle: '],['','There is something real: she asked about your onboarding study. Draft below.\n'],
+      ['','You rewrite it. You send it. Nothing sends from here.\n']
+    ],
+    prep: [
+      ['p','> '],['','/prep Acme, hiring manager, Dana Lee\n\n'],
+      ['o','Prep: '],['','This round wants one thing: can you solve her problem.\n'],
+      ['o','Lead with: '],['','the checkout fix, then the research ops story.\n'],
+      ['o','The gap, in your words: '],['','no B2B yet. Say it before she does.\n'],
+      ['g','saved memory/prep/ · morning card on top\n']
+    ],
+    today: [
+      ['p','> '],['','/today\n\n'],
+      ['o','Today'],['','\n\nDo this first: /tailor <the Acme posting link>\n'],
+      ['p','Scout flagged it NEW yesterday. No application yet (memory/applications.md).\n\n'],
+      ['','Also today:\n- /circle draft Priya: you owe her the study\n- Comment on two posts from your list\n']
+    ]
+  };
+  function typeInto(el, script) {
+    el.innerHTML = '';
+    const cur = document.createElement('span'); cur.className = 'cursor';
+    el.appendChild(cur);
+    let si = 0, ci = 0;
+    function tick() {
+      if (si >= script.length || !el.isConnected) { return; }
+      const [cls, text] = script[si];
+      if (ci === 0 && cls) { el.insertBefore(Object.assign(document.createElement('span'),{className:cls}), cur); }
+      const target = cls ? cur.previousSibling : el;
+      if (ci < text.length) {
+        if (cls) { target.textContent += text[ci]; }
+        else { el.insertBefore(document.createTextNode(text[ci]), cur); }
+        ci++;
+        setTimeout(tick, text[ci-1] === '\n' ? 130 : 16);
+      } else { si++; ci = 0; setTimeout(tick, 55); }
+    }
+    tick();
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    document.getElementById('bar').style.width = ((i + 1) / slides.length * 100) + '%';
+    document.getElementById('count').textContent = (i + 1) + ' / ' + slides.length;
+    document.getElementById('mcount').textContent = (i + 1) + ' / ' + slides.length;
+    document.getElementById('mprev').disabled = (i === 0);
+    document.getElementById('mnext').disabled = (i === slides.length - 1);
+    slides[i].scrollTop = 0;
+    history.replaceState(null, '', '#' + (i + 1));
+    const t = slides[i].querySelector('.term-body');
+    if (t) typeInto(t, scripts[t.dataset.type]);
+    const nt = slides[i].dataset.notes || '';
+    document.getElementById('ntext').innerHTML = nt || 'No notes for this slide.';
+    document.getElementById('nh').textContent = 'NOTES · SLIDE ' + (i + 1) + ' OF ' + slides.length + ' · N TO HIDE';
+  }
+  let tTick = null;
+  function timer(open) {
+    const el = document.getElementById('timer');
+    clearInterval(tTick); el.classList.remove('done');
+    if (!open) { el.classList.remove('on'); return; }
+    el.classList.add('on');
+    let n = 10;
+    const num = el.querySelector('.n'); num.textContent = n;
+    tTick = setInterval(() => { n--; if (n <= 0) { clearInterval(tTick); el.classList.add('done'); } else num.textContent = n; }, 1000);
+  }
+  addEventListener('keydown', (e) => {
+    if (e.key === 't' || e.key === 'T') { timer(!document.getElementById('timer').classList.contains('on')); return; }
+    if (e.key === 'n' || e.key === 'N') { document.getElementById('notes').classList.toggle('on'); return; }
+    if (e.key === 'Escape') { timer(false); return; }
+    if (e.key === 'Home') { show(0); return; }
+    if (e.key === 'End') { show(slides.length - 1); return; }
+    if (['ArrowRight',' ','PageDown'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+  });
+  const phone = () => matchMedia('(max-width:860px)').matches;
+  addEventListener('click', (e) => {
+    const tm = document.getElementById('timer');
+    if (tm.classList.contains('on')) { timer(false); return; }
+    if (e.target.closest('a') || e.target.closest('#mnav') || e.target.closest('#notes')) return;
+    if (phone()) return;
+    show(e.clientX > innerWidth / 3 ? i + 1 : i - 1);
+  });
+  document.getElementById('mprev').addEventListener('click', () => show(i - 1));
+  document.getElementById('mnext').addEventListener('click', () => show(i + 1));
+  let sx = 0, sy = 0, st = 0;
+  addEventListener('touchstart', (e) => { if (e.touches.length !== 1) { st = 0; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); }, { passive: true });
+  addEventListener('touchend', (e) => {
+    if (!st) return;
+    const t = e.changedTouches[0]; const dx = t.clientX - sx, dy = t.clientY - sy, dt = Date.now() - st; st = 0;
+    if (dt > 800 || Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    show(dx < 0 ? i + 1 : i - 1);
+  }, { passive: true });
+  show(parseInt(location.hash.slice(1), 10) - 1 || 0);
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const slide = document.getElementById('close-slide');
+    const guy = document.getElementById('pixeljose');
+    if (!slide || !guy) return;
+    let stop = true, idx = 0;
+    async function walk () {
+      while (!stop) {
+        const qrs = [...slide.querySelectorAll('.fqgrid .qimg')];
+        const t = qrs[idx % qrs.length];
+        const r = t.getBoundingClientRect(), sr = slide.getBoundingClientRect();
+        const x = r.left - sr.left + r.width / 2 - guy.offsetWidth / 2;
+        const cur = parseFloat(guy.style.left || '-160');
+        const dur = Math.max(0.5, Math.abs(x - cur) / 420);
+        guy.style.transition = 'left ' + dur + 's linear';
+        guy.style.transform = x >= cur ? 'scaleX(1)' : 'scaleX(-1)';
+        guy.style.left = x + 'px';
+        await new Promise(res => setTimeout(res, dur * 1000 + 80));
+        if (stop) break;
+        t.classList.add('qr-grow'); await new Promise(res => setTimeout(res, 1500)); t.classList.remove('qr-grow');
+        await new Promise(res => setTimeout(res, 350)); idx++;
+      }
+    }
+    setInterval(() => {
+      const active = slide.classList.contains('on');
+      if (active && stop) { stop = false; walk(); }
+      if (!active && !stop) { stop = true; guy.style.left = ''; guy.style.transform = ''; guy.style.transition = ''; }
+    }, 400);
+  })();
+</script>
+</body>
+</html>
