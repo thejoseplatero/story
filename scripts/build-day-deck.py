@@ -112,10 +112,10 @@ def divider(time, name, line, sub, here, notes):
 
 
 # ------------------------------------------------------------------ DOORS
-slide('ink', f'''{blk('9:15', 'Doors')}
+slide('ink', f'''{blk('10:00', 'Doors and install')}
   <div class="pad" style="display:grid; grid-template-columns:1.3fr 1fr; gap:4vw; align-items:center">
     <div>
-      <div class="kick">Before 10:00 · get set up</div>
+      <div class="kick">10:00 to 10:15 · get set up</div>
       <h1 class="h-mid" style="margin:1.5vh 0 4vh">One folder. <span class="o">One download.</span></h1>
       <div class="steps3">
         <div class="pop"><span class="n">1</span><div class="t">Open Claude Code in a folder called <span class="cmdl">my-job-search</span><small>Desktop app: Code tab, then Open folder. Terminal: the steps are on the page.</small></div></div>
@@ -133,19 +133,19 @@ slide('ink', f'''{blk('9:15', 'Doors')}
     </div>
   </div>
   <div class="stick" style="right:6vw; top:6vh; transform:rotate(2deg)">STUCK? HAND UP. WE COME TO YOU.</div>''',
-      'Leave this up while people arrive. Two signs at the door: <b>Claude Code working</b> left, <b>not sure / broken</b> right. Helper takes the right side through Step 1. <b>Everyone installs job-os.md before 10:00.</b> Still broken at 9:55: paper and pair table. At 9:58 stop helping and get ready.')
+      'Leave this up while people arrive. Two signs at the door: <b>Claude Code working</b> left, <b>not sure / broken</b> right. Helper takes the right side through Step 1. <b>Everyone installs job-os.md by 10:15.</b> Still broken at 10:12: paper and pair table. At 10:13 stop helping and get ready for the welcome at 10:15.')
 
 # ------------------------------------------------------------------ WELCOME
-slide('paper', f'''{blk('10:00', 'Welcome')}
+slide('paper', f'''{blk('10:15', 'Welcome')}
   <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
     <div class="kick">Build with Jose · the full day · Toronto</div>
     <h1 class="h-mega" style="margin-top:2vh">Your experience is not<br>worth less here.<br><span class="o">It is just untranslated.</span></h1>
     <p class="sub" style="margin-top:3.5vh; font-size:clamp(18px,1.9vw,30px)">Today we build the translation layer. You leave with it running.</p>
   </div>
   <div class="stick" style="right:8vw; bottom:12vh; transform:rotate(-2deg)">DEC 12 · 10:00 TO 4:00</div>''',
-      'Start on time even if people are still sitting down. This is the thesis of the whole day. Say it, then pause.')
+      'Start at 10:15 even if a few are still installing. This is the thesis of the whole day. Say it, then pause.')
 
-slide('ink', f'''{blk('10:00', 'Welcome')}
+slide('ink', f'''{blk('10:15', 'Welcome')}
   <div class="ghost" style="right:-4vw; top:-8vh">?</div>
   <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
     <div class="kick">Show of hands</div>
@@ -157,7 +157,7 @@ slide('ink', f'''{blk('10:00', 'Welcome')}
   </div>''',
       'Name the pain plainly. Say it as what you see in the people you meet, not as everyone\'s story. Then: <b>nothing is wrong with you.</b>')
 
-slide('paper', f'''{blk('10:00', 'Welcome')}
+slide('paper', f'''{blk('10:15', 'Welcome')}
   <div class="pad" style="display:grid; grid-template-columns:1.1fr 1fr; gap:3vw; align-items:center">
     <div>
       <div class="kick">Who is talking</div>
@@ -175,12 +175,12 @@ slide('paper', f'''{blk('10:00', 'Welcome')}
     </div>
   </div>''', 'Thirty seconds. The credibility is the hiring side, not the title.')
 
-slide('paper', f'''{blk('10:00', 'Welcome')}
+slide('paper', f'''{blk('10:15', 'Welcome')}
   <div class="pad">
     <div class="kick">The shape of the day</div>
     <h1 class="h-mid" style="margin:1.5vh 0 4vh">Five builds. <span class="o">Every time: teach, build, share.</span></h1>
     <div class="cards5">
-      <div class="card pop" style="transform:rotate(-1deg)"><div class="n">10:00</div><h3>Aim</h3><p>Who to go after, and why you.</p></div>
+      <div class="card pop" style="transform:rotate(-1deg)"><div class="n">10:21</div><h3>Aim</h3><p>Who to go after, and why you.</p></div>
       <div class="card pop" style="transform:rotate(.8deg)"><div class="n">11:00</div><h3>Get Found</h3><p>A voice and a profile that sound like you.</p></div>
       <div class="card pop" style="transform:rotate(-.6deg)"><div class="n">1:00</div><h3>Get Answered</h3><p>Your resume, translated. Never inflated.</p></div>
       <div class="card pop" style="transform:rotate(1deg)"><div class="n">2:00</div><h3>Connect</h3><p>People who know you before you need them.</p></div>
@@ -190,7 +190,7 @@ slide('paper', f'''{blk('10:00', 'Welcome')}
   </div>''',
       'Name the five out loud, in order, one line each. Then the shape: <b>teach, build, share. Every single time.</b> Lunch at 12:15.')
 
-slide('ink', f'''{blk('10:00', 'Welcome')}
+slide('ink', f'''{blk('10:15', 'Welcome')}
   <div class="pad">
     <div class="kick">The rules of the room</div>
     <h1 class="h-mid" style="margin:1.5vh 0 4vh">Four things, <span class="o">said once.</span></h1>
@@ -202,7 +202,7 @@ slide('ink', f'''{blk('10:00', 'Welcome')}
     </div>
   </div>''', 'Read them, do not explain them. The honesty line early means nobody feels sold to.')
 
-slide('paper', f'''{blk('10:00', 'Welcome')}
+slide('paper', f'''{blk('10:15', 'Welcome')}
   <div class="pad" style="display:grid; grid-template-columns:1fr 1fr; gap:4vw; align-items:center">
     <div>
       <div class="kick">Your data, your folder</div>
@@ -221,7 +221,7 @@ slide('paper', f'''{blk('10:00', 'Welcome')}
     </div>
   </div>''', 'One minute. Then ask the room about photos and respect any no.')
 
-slide('ink', f'''{blk('10:00', 'Welcome')}
+slide('ink', f'''{blk('10:15', 'Welcome')}
   <div class="pad" style="display:grid; grid-template-columns:1fr 1.1fr; gap:4vw; align-items:center">
     <div>
       <div class="kick">What you installed at the door</div>
@@ -243,11 +243,11 @@ slide('ink', f'''{blk('10:00', 'Welcome')}
   </div>''', 'Nobody installs a second brain. This folder is it. The kits fill it.')
 
 # ------------------------------------------------------------------ AIM
-divider('10:00', 'Aim', 'Aim is about <span class="o">fit,</span><br>never eligibility.',
+divider('10:21', 'Aim', 'Aim is about <span class="o">fit,</span><br>never eligibility.',
         'Eligibility: are you allowed to take the job. Fit: are the job and you right for each other. Only fit is in this room.',
-        'AIM', 'Eight minutes of teaching. One idea. Draw nothing, the next slide has the circles.')
+        'AIM', 'Six minutes of teaching. One idea. Draw nothing, the next slide has the circles.')
 
-slide('paper', f'''{blk('10:08', 'Aim · teach')}
+slide('paper', f'''{blk('10:22', 'Aim · teach')}
   <div class="pad" style="display:grid; grid-template-columns:1fr 1.05fr; gap:3vw; align-items:center">
     <div>
       <div class="kick">The target list</div>
@@ -272,7 +272,7 @@ slide('paper', f'''{blk('10:08', 'Aim · teach')}
   </div>
   {sysmap('AIM')}''', '<b>Expertise:</b> what you have actually done, not your title. <b>Interests:</b> what you will still care about in month nine of a hard job. <b>Market:</b> who is actually hiring for this, here, now.')
 
-slide('ink', f'''{blk('10:14', 'Aim · proof')}
+slide('ink', f'''{blk('10:25', 'Aim · proof')}
   <div class="pad">
     <div class="kick">Nobody starts from a blank screen</div>
     <h1 class="h-mid" style="margin-top:1.5vh; max-width:58vw">Where a target list <span class="o">ends up.</span></h1>
@@ -281,18 +281,18 @@ slide('ink', f'''{blk('10:14', 'Aim · proof')}
   <a href="https://joseplatero.com/thomsonreuters/" target="_blank" rel="noopener" class="shotw" style="position:absolute; left:35vw; bottom:14vh; width:31vw; height:44vh; transform:rotate(.8deg); z-index:3; display:block"><img src="{A}pitch-thomsonreuters.png" alt="Thomson Reuters pitch page"></a>
   <a href="https://joseplatero.com/pointclickcare/" target="_blank" rel="noopener" class="shotw" style="position:absolute; right:4vw; bottom:9vh; width:31vw; height:44vh; transform:rotate(2.4deg); z-index:4; display:block"><img src="{A}pitch-pointclickcare.png" alt="PointClickCare pitch page"></a>
   <p style="position:absolute; right:5vw; top:12vh; max-width:26vw; font-family:Literata,serif; font-weight:700; font-size:clamp(17px,1.8vw,30px); line-height:1.25; text-align:right">One company. One role.<br>One page. Afternoon overflow.</p>
-  {sysmap('AIM')}''', 'Two minutes. The point is not the pages. It is that the kit already exists. Click one if the wifi is good.')
+  {sysmap('AIM')}''', 'One minute. The point is not the pages. It is that the kit already exists. Click one if the wifi is good.')
 
-slide('ink', f'''{blk('10:16', 'Aim · build · 15 min')}
+slide('ink', f'''{blk('10:27', 'Aim · build · 18 min')}
   <div class="pad" style="display:flex; flex-direction:column; justify-content:center; align-items:center">
     {term('setup')}
     <p class="sub" style="margin-top:3vh; font-size:clamp(18px,1.9vw,30px)"><span class="mono hl">/setup resume.pdf</span> &nbsp;then&nbsp; <span class="mono hl">/aim</span> &nbsp;then <b>cut the list</b></p>
   </div>
   <div class="stick" style="right:5vw; top:6vh; transform:rotate(2.5deg)">BUILD · YOUR TARGET LIST</div>
   {sysmap('AIM')}''',
-      '"The kit already knows the format. You bring the truth about yourself." Setup asks once, then Aim researches who is hiring with links. <b>10:23:</b> "Everyone in /setup or past it? Hands up if not." <b>10:29:</b> "Research done? Cut, do not add." Aim has never been timed in a room: if most are still answering at 10:31, skip the share and use the overflow.')
+      '"The kit already knows the format. You bring the truth about yourself." Setup asks once, then Aim researches who is hiring with links. <b>10:34:</b> "Everyone in /setup or past it? Hands up if not." <b>10:40:</b> "Research done? Cut, do not add." Aim has never been timed in a room: if most are still answering at 10:45, skip the share and use the overflow.')
 
-slide('paper', f'''{blk('10:31', 'Aim · share')}
+slide('paper', f'''{blk('10:45', 'Aim · share')}
   <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
     <div class="kick">Read one company and one line</div>
     <h1 class="h-mid" style="margin:1.5vh 0 5vh">The line is <span class="o">the whole lesson.</span></h1>
@@ -302,7 +302,7 @@ slide('paper', f'''{blk('10:31', 'Aim · share')}
     </div>
     <p class="sub" style="margin-top:5vh"><b>Done:</b> 5 to 10 companies in <span class="cmdl">memory/target-list.md</span>, each with one line of why. &nbsp;<b>Tonight:</b> say <span class="cmdl">scout</span> tomorrow morning.</p>
   </div>
-  {sysmap('AIM')}''', 'Table share first, then one volunteer. React to the one-line reason, not the company name. Overflow to 11:00: more cutting, a second share, the live /pitch run, a break.')
+  {sysmap('AIM')}''', 'Table share first, then one volunteer. React to the one-line reason, not the company name. Overflow 10:50 to 11:00: more cutting, a second share, a short break.')
 
 # ------------------------------------------------------------------ GET FOUND
 divider('11:00', 'Get Found', 'Document your journey.<br><span class="o">Do not promote yourself.</span>',
