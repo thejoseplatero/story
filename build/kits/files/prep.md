@@ -7,6 +7,8 @@ system. Do it for them, do not make them create files by hand:
    and work there.
 2. Write everything BELOW the marker line, exactly as it is, to: .claude/commands/prep.md
    (create directories as needed; overwrite an older copy of this same kit).
+   Do not copy this comment or the marker line: the installed file starts with the
+   first line after the marker.
 3. Confirm in one line that it is installed. Then tell them the one thing to try: /prep Company, round, interviewer name (for example: /prep Acme, hiring manager, Dana Lee)
 
 Do not summarize the kit back at them and do not ask setup questions first.

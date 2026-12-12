@@ -11,6 +11,8 @@ system. Do it for them, do not make them create files by hand:
    - Everything between FILE 1 markers -> .claude/skills/resume-formats/SKILL.md
    - Everything between FILE 2 markers -> .claude/skills/resume-formats/formats/CATALOG.md
    - Everything between FILE 3 markers -> .claude/skills/resume-formats/career.example.md
+   The <<<FILE>>> and <<<END FILE>>> marker lines themselves are not written.
+   Each file starts with the first line after its FILE marker.
 3. Confirm in one line that it is installed. Then tell them the one thing to
    try: "pick a resume format for <who will read it>", for example "for a
    fintech hiring manager" (it reads their resume and audits first, then
