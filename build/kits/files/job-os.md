@@ -2596,7 +2596,7 @@ Some weeks nothing is worth posting. Saying nothing is a valid week. The ledger 
 
 <<<JOBOS FILE: .claude/commands/brand.md>>>
 ---
-description: Make your content pipeline yours. Sets your colors, fonts, name, sign-off and link, plus how your pipeline runs (which formats, which days, which language). Shows a live preview of a post, a carousel slide and a video frame in your look. Change anything later with one sentence.
+description: Make your content pipeline yours. Six quick choices, each with a default: your colors, fonts, name, sign-off and link, plus how your pipeline runs (which formats, which days, which language). Shows a live preview of a post, a carousel slide and a video frame in your look. Change anything later with one sentence.
 argument-hint: (nothing) | defaults | a link to your site or a screenshot | change <what> | preview
 ---
 
@@ -2611,14 +2611,14 @@ $ARGUMENTS
 - **Every question has a default.** Saying "default", "skip" or "not sure" is always fine and never blocks anything. Nobody should spend more than five minutes here.
 - **One question at a time.** Short, plain English. No em dashes. No design jargon: say "the color of the big words", not "foreground".
 - **Show, do not describe.** After any change, rebuild the preview page and say "Open brand-preview.html to see it." Never ask them to imagine a color.
-- **Readable first.** Check contrast whenever colors change: text on background must be easy to read on a phone in sunlight (a contrast ratio of at least 4.5 to 1). If a choice fails, say so in one line, show the nearest readable version, and let them choose.
+- **Readable first.** Check contrast whenever any color changes, for three pairs on the background: the words (at least 4.5 to 1), the accent (at least 3 to 1, because it is only used on big words), and the muted color (at least 2.5 to 1, so dimmed lines still read). Recompute the muted color every time the background or words change: mix them 45 percent background, 55 percent words. If a pair fails, say so in one line and offer two fixes, the first one being the default: (1) the same color, darkened or lightened in steps of 5 percent until it passes; (2) if they wanted light words on a light background or dark on dark, switch the background instead. Use fix 1 if they say default.
 - **Their link only.** The link on visuals must be theirs: a LinkedIn profile, a site, a newsletter. If they have none, visuals end with their name and sign-off only.
 - **Nothing private.** Read Not in public in `memory/profile.md` and the Private line in `memory/story-ledger.md`. None of those names go in a label or sign-off.
 - **This kit changes only `memory/brand.md` and `brand-preview.html`.** Nothing is posted.
 
 ## Route by what they asked
 
-- **"defaults"**: write the default brand below with their name filled in from `memory/profile.md` or the resume, build the preview, and say: "Clean defaults are set. Open brand-preview.html. Say /brand change <anything> to make it yours."
+- **"defaults"**: write the Ink look and the default pipeline (both listed under The interview) with their name, sign-off and link filled in from `memory/profile.md`, the resume, or `memory/voice/setup.md`, build the preview, and say: "Clean defaults are set. Open brand-preview.html. Say /brand change <anything> to make it yours."
 - **A link or a screenshot**: read it. From a site, take the background, text and accent colors and the heading font from its styles; from a screenshot, read the three main colors. Show them as a starting point, then ask only the questions those did not answer.
 - **"change" plus anything** ("change the accent to teal", "bigger headline font", "post on Tuesdays and Thursdays", "add French"): change just that, check contrast, rebuild the preview, confirm in one line.
 - **"preview"**: rebuild the preview page only.
@@ -2626,13 +2626,13 @@ $ARGUMENTS
 
 ## The interview
 
-Open with one line: "Five quick choices for how your posts look and run. Every one has a default; say default any time."
+Open with one line: "Six quick choices for how your posts look and run. Every one has a default; say default any time."
 
 1. **A starting point.** "Do you already have a look you like? A personal site, a portfolio, your LinkedIn banner. Paste a link or a screenshot, or say no." Use what they give, as above.
 2. **Colors.** "Pick a look: Ink (dark background, warm white words, one orange accent), Paper (light background, near black words, one accent), or Bold (one strong background color, white words). Or give me your own three colors, in words or codes." Defaults: Ink `#171816` / `#FBF6EF` / accent `#E8502F`; Paper `#FBF6EF` / `#171816` / accent `#E8502F`; Bold `#1F3A5F` / `#FFFFFF` / accent `#F2B134`. Ask after: "Any color you never want?" only if they gave their own.
-3. **Fonts.** "Classic (a serif for the big words), Clean (a plain modern font), or Typewriter (a monospace)? Or name a font you like." Defaults that are already on every computer: Classic = Georgia; Clean = system-ui, Helvetica, Arial; Typewriter = Menlo, Consolas, monospace. The small labels are always the monospace. If they name a Google Font, note it, and note that it needs the internet when the visuals are made.
+3. **Fonts.** "Classic (a serif for the big words), Clean (a plain modern font), or Typewriter (a monospace)? Or name a font you like." Default: Classic. Fonts already on every computer: Classic = Georgia, serif; Clean = system-ui, Helvetica, Arial, sans-serif; Typewriter = Menlo, Consolas, monospace. The small labels are always the monospace. If they name a Google Font, note it, and note that it needs the internet when the visuals are made.
 4. **Name and sign-off.** "How should your name appear on your posts, and one short line under it? For example: Leila Haddad, Product Designer." Prefill from the profile and ask them to confirm.
-5. **Link.** "The one link your visuals point to?" Prefill from the profile or voice setup if one is on file.
+5. **Link.** "The one link your visuals point to?" Prefill from the profile, voice setup, or the resume (a LinkedIn or personal site URL on it) if one is on file, and ask them to confirm. Default: no link.
 6. **How your pipeline runs.** Ask as one question with a default: "How do you want to post? Default: one text post a week, comments every day, carousels and videos only when a story deserves it. Or tell me your own: which formats, which days, and which language." Record formats (text, carousel, video), posting days, and languages. If they post in two languages, record which one is first. If the search is quiet (profile, target list or voice setup says so), say: "Your search is quiet, so I will save this for later. Nothing will be suggested for posting until you say so." and record `Quiet search: yes`.
 
 ## Write `memory/brand.md`, exactly this shape
@@ -2646,7 +2646,7 @@ Updated YYYY-MM-DD by /brand.
 Background: <hex>
 Words: <hex>
 Accent: <hex>
-Muted: <hex, a mix of the background and words colors, for dimmed lines>
+Muted: <hex: 45 percent background, 55 percent words>
 Never: <colors they never want, or none>
 Big font: <font stack>
 Small font: <font stack>
@@ -2654,7 +2654,7 @@ Big font needs internet: <yes / no>
 Corner label: <their name, as they want it on visuals>
 Sign-off: <name and one short line>
 Link: <their link, or none>
-Contrast: <ratio of words on background, for example 15.2 to 1>
+Contrast: words <ratio>, accent <ratio>, muted <ratio>, each on the background
 
 ## Pipeline
 Formats: <text posts, carousels, teaser videos: the ones they want>
@@ -2670,7 +2670,7 @@ Quiet search: <yes / no>
 
 In the folder root. One page, their background color, showing four things side by side (stacked on a phone), each labeled in small text:
 
-1. **Swatches**: the three colors and the muted color, each with its code, and the contrast ratio.
+1. **Swatches**: the three colors and the muted color, each with its code and its contrast ratio on the background. Under them, the pipeline in one line (formats, posting days, comments, language) and the link, so every change shows on the page.
 2. **A post card**: a white card like a LinkedIn post, with their name, the sign-off, and three lines of sample text. Use a real unused entry title from `memory/story-ledger.md` if one exists and is not private; otherwise the words "Your first story goes here."
 3. **A carousel slide**: a 4:5 card at small size, in their look: the corner label top left, one big line in the big font with one word in the accent, the sign-off bottom left.
 4. **A video frame**: the same 4:5 shape, three short lines stacked, the earlier two in the muted color, the newest bright.
@@ -3085,7 +3085,8 @@ $ARGUMENTS
 - **Nothing invented.** Every line traces to the story it came from: a ledger entry in `memory/story-ledger.md`, a draft in `memory/voice/drafts/`, or text they paste. No new numbers, claims or lessons.
 - **Quiet search.** Read it from `memory/profile.md`, `memory/story-ledger.md`, the Profile block of `memory/target-list.md`, and `memory/voice/setup.md`. If any says the search is quiet, say so in one line and stop. A video is public. If none says, ask once before the script: "Is your job search public?"
 - **Private.** Read every rule on file about what must not appear in public: the Private line of the ledger, Not in public in the profile, off-limits in `memory/voice/setup.md`, and any "never name" rule in `memory/pitch-profile.md` or `memory/career.md`. Nothing on them appears in a frame. If no file has such a rule, ask once: "Any name that must never appear in public?"
-- **Plain spoken English**, short lines, no em dashes. Their words, from their voice profile (`memory/voice/voice-profile.md`) if it exists.
+- **Their language, their words.** Use the first language in the Pipeline section of `memory/brand.md`; if there is none, English. Short lines, no em dashes. Their words, from their voice profile (`memory/voice/voice-profile.md`) if it exists.
+- **Check first.** If the story's ledger entry says `private: check first`, ask the one question that clears it before writing a single line.
 - **Nothing is posted from here.** The person uploads the video themselves.
 - **Ask before installing anything** on their computer. Say what it is and why, in one line.
 
@@ -3106,9 +3107,9 @@ $ARGUMENTS
 A LinkedIn carousel is a PDF of square-ish slides that people swipe. It needs no ffmpeg, so it works on more computers than the video.
 
 1. **The slides.** If the story already has a carousel outline in `memory/voice/drafts/` (Story miner's shape step writes one), use it. Otherwise build one from the story: up to six slides, each only if the story has the material: hook, scene, turn, what they believed before, the lesson in their words, the close. Every line traces to the story. Show the slide text and get a yes before rendering.
-2. **The page.** One HTML file, `memory/videos/YYYY-MM-DD-<slug>/carousel.html`, with one `<section>` per slide, each exactly 1080 by 1350 pixels, in the Look from `memory/brand.md`: background, words, one accent phrase per slide at most, the corner label top left, the sign-off bottom left on the last slide, and the link on the last slide only. Add this CSS so each slide becomes one PDF page: `@page { size: 1080px 1350px; margin: 0 } section { width:1080px; height:1350px; page-break-after: always; overflow: hidden }`.
+2. **The page.** One HTML file, `memory/videos/YYYY-MM-DD-<slug>/carousel.html`, with one `<section>` per slide, each exactly 1080 by 1350 pixels, in the Look from `memory/brand.md`: background, words, one accent phrase per slide at most, the corner label top left, the sign-off bottom left on the last slide, and the link on the last slide only. Add this CSS so each slide becomes one PDF page: `@page { size: 1080px 1350px; margin: 0 } html, body { margin: 0; padding: 0 } section { width:1080px; height:1350px; page-break-after: always; overflow: hidden; box-sizing: border-box }`. Labels and the sign-off at least 34 pixels.
 3. **The PDF.** With Chrome, headless, as in Step 2 below: `"<chrome>" --headless=new --user-data-dir="<folder>/.chrome-tmp" --no-pdf-header-footer --virtual-time-budget=3000 --print-to-pdf="<folder>/<slug>-carousel.pdf" "file://<folder>/carousel.html"`. Delete `.chrome-tmp` after.
-4. **Check.** The PDF has one page per slide, nothing cut off, every word matches the approved text. Open it and look.
+4. **Check.** The PDF has one page per slide, each page 4:5, nothing cut off, every slide in the same position (compare page 1 with page 2), the font is the one in `memory/brand.md`, and every word matches the approved text. Open it and look.
 5. **Say:** "Done: <path to the PDF>, <N> slides. On LinkedIn, start a post, add a document, upload the PDF, and give it a short title. Put your link in the first comment." Mark the ledger entry `used: carousel posted YYYY-MM-DD` only when they say it is up.
 
 ## Step 1: the script

@@ -33,7 +33,8 @@ $ARGUMENTS
 - **Nothing invented.** Every line traces to the story it came from: a ledger entry in `memory/story-ledger.md`, a draft in `memory/voice/drafts/`, or text they paste. No new numbers, claims or lessons.
 - **Quiet search.** Read it from `memory/profile.md`, `memory/story-ledger.md`, the Profile block of `memory/target-list.md`, and `memory/voice/setup.md`. If any says the search is quiet, say so in one line and stop. A video is public. If none says, ask once before the script: "Is your job search public?"
 - **Private.** Read every rule on file about what must not appear in public: the Private line of the ledger, Not in public in the profile, off-limits in `memory/voice/setup.md`, and any "never name" rule in `memory/pitch-profile.md` or `memory/career.md`. Nothing on them appears in a frame. If no file has such a rule, ask once: "Any name that must never appear in public?"
-- **Plain spoken English**, short lines, no em dashes. Their words, from their voice profile (`memory/voice/voice-profile.md`) if it exists.
+- **Their language, their words.** Use the first language in the Pipeline section of `memory/brand.md`; if there is none, English. Short lines, no em dashes. Their words, from their voice profile (`memory/voice/voice-profile.md`) if it exists.
+- **Check first.** If the story's ledger entry says `private: check first`, ask the one question that clears it before writing a single line.
 - **Nothing is posted from here.** The person uploads the video themselves.
 - **Ask before installing anything** on their computer. Say what it is and why, in one line.
 
@@ -54,9 +55,9 @@ $ARGUMENTS
 A LinkedIn carousel is a PDF of square-ish slides that people swipe. It needs no ffmpeg, so it works on more computers than the video.
 
 1. **The slides.** If the story already has a carousel outline in `memory/voice/drafts/` (Story miner's shape step writes one), use it. Otherwise build one from the story: up to six slides, each only if the story has the material: hook, scene, turn, what they believed before, the lesson in their words, the close. Every line traces to the story. Show the slide text and get a yes before rendering.
-2. **The page.** One HTML file, `memory/videos/YYYY-MM-DD-<slug>/carousel.html`, with one `<section>` per slide, each exactly 1080 by 1350 pixels, in the Look from `memory/brand.md`: background, words, one accent phrase per slide at most, the corner label top left, the sign-off bottom left on the last slide, and the link on the last slide only. Add this CSS so each slide becomes one PDF page: `@page { size: 1080px 1350px; margin: 0 } section { width:1080px; height:1350px; page-break-after: always; overflow: hidden }`.
+2. **The page.** One HTML file, `memory/videos/YYYY-MM-DD-<slug>/carousel.html`, with one `<section>` per slide, each exactly 1080 by 1350 pixels, in the Look from `memory/brand.md`: background, words, one accent phrase per slide at most, the corner label top left, the sign-off bottom left on the last slide, and the link on the last slide only. Add this CSS so each slide becomes one PDF page: `@page { size: 1080px 1350px; margin: 0 } html, body { margin: 0; padding: 0 } section { width:1080px; height:1350px; page-break-after: always; overflow: hidden; box-sizing: border-box }`. Labels and the sign-off at least 34 pixels.
 3. **The PDF.** With Chrome, headless, as in Step 2 below: `"<chrome>" --headless=new --user-data-dir="<folder>/.chrome-tmp" --no-pdf-header-footer --virtual-time-budget=3000 --print-to-pdf="<folder>/<slug>-carousel.pdf" "file://<folder>/carousel.html"`. Delete `.chrome-tmp` after.
-4. **Check.** The PDF has one page per slide, nothing cut off, every word matches the approved text. Open it and look.
+4. **Check.** The PDF has one page per slide, each page 4:5, nothing cut off, every slide in the same position (compare page 1 with page 2), the font is the one in `memory/brand.md`, and every word matches the approved text. Open it and look.
 5. **Say:** "Done: <path to the PDF>, <N> slides. On LinkedIn, start a post, add a document, upload the PDF, and give it a short title. Put your link in the first comment." Mark the ledger entry `used: carousel posted YYYY-MM-DD` only when they say it is up.
 
 ## Step 1: the script
