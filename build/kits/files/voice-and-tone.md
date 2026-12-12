@@ -206,7 +206,7 @@ Look for material in this order: a story ledger if one exists (the story-miner k
 
 Files other kits wrote (the story bank, a rewritten resume) are sources of facts, not of voice. Much of their wording was written by Claude. Take the facts; never copy their phrasing into a draft. The one exception: lines a file marks as the person's own words. Read `memory/facts.md` too. A fact about their past jobs must trace to `memory/resume/original.md`, `memory/facts.md`, or their own words, never to a rewritten resume alone.
 
-Give up to 10 ideas, one line each, every one tied to its source. Check the samples and `memory/voice/drafts/` first: if a story has already been posted, say so next to the idea. Prefer material they have not used yet. Good shapes, all documentation rather than promotion:
+If there is no story ledger and the story-miner kit is installed (`.claude/commands/story-miner.md`), say once, in one line, before the ideas: "For a deeper well of ideas, run /story-miner: it mines your own record into a ledger I draft from." Give up to 10 ideas, one line each, every one tied to its source. Check the samples and `memory/voice/drafts/` first: if a story has already been posted, say so next to the idea. Prefer material they have not used yet. Good shapes, all documentation rather than promotion:
 
 | Shape | Example |
 |---|---|

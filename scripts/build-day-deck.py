@@ -226,11 +226,11 @@ slide('ink', f'''{blk('10:15', 'Welcome')}
     <div>
       <div class="kick">What you installed at the door</div>
       <h1 class="h-mid" style="margin:1.5vh 0 3vh">One folder is your <span class="o">second brain.</span></h1>
-      <p class="sub" style="max-width:40ch">Thirteen kits live in it. Everything they learn about you goes in <span class="cmdl">memory/</span>, so you never answer the same question twice.</p>
+      <p class="sub" style="max-width:40ch">Fifteen kits live in it. Everything they learn about you goes in <span class="cmdl">memory/</span>, so you never answer the same question twice.</p>
       <p class="sub dimtx" style="margin-top:2.4vh; max-width:40ch">Open a different folder and the kits know nothing about you. Always the same folder.</p>
     </div>
     <div class="folder">my-job-search/
-<span class="c">├─</span> <span class="o">.claude/</span>        <span class="c">the 13 kits</span>
+<span class="c">├─</span> <span class="o">.claude/</span>        <span class="c">the 15 kits</span>
 <span class="c">├─</span> resume.pdf
 <span class="c">└─</span> <span class="o">memory/</span>
    <span class="c">├─</span> profile.md     <span class="c">who you are</span>
@@ -309,6 +309,20 @@ divider('11:00', 'Get Found', 'Document your journey.<br><span class="o">Do not 
         'A public research notebook. It is easier to write about what you are learning than to claim you are an expert. It also works better.',
         'GET FOUND', 'Ten minutes of teaching. This block is 75 minutes and ends at lunch.')
 
+slide('ink', f'''{blk('11:02', 'Get Found · the pipeline')}
+  <div class="pad">
+    <div class="kick">You do not think up posts. You notice what already happened.</div>
+    <h1 class="h-mid" style="margin:1.5vh 0 4vh">The content pipeline. <span class="o">Four steps, every week.</span></h1>
+    <div class="cards4">
+      <div class="card pop" style="transform:rotate(-1deg); background:var(--orange); color:#fff"><div class="n" style="color:#fff">01 · CAPTURE</div><h3 class="mono" style="font-size:clamp(18px,1.7vw,28px)">/story-miner</h3><p style="color:#fff">Your record, mined into a ledger of true stories. Each one traced to where it came from.</p></div>
+      <div class="card pop" style="transform:rotate(.8deg)"><div class="n">02 · DRAFT</div><h3 class="mono" style="font-size:clamp(18px,1.7vw,28px)">/voice-and-tone</h3><p>One story, one post, in how you actually write. Then the honesty gate.</p></div>
+      <div class="card pop" style="transform:rotate(-.6deg)"><div class="n">03 · POST</div><h3>You</h3><p>From your own account, by your own hand. Nothing posts for you.</p></div>
+      <div class="card pop" style="transform:rotate(1deg)"><div class="n">04 · FOLLOW UP</div><h3 class="mono" style="font-size:clamp(18px,1.7vw,28px)">/circle add</h3><p>Whoever replied worth knowing goes in your circle. That is where the job comes from.</p></div>
+    </div>
+    <p class="sub" style="margin-top:4.5vh">I made 124 posts this way from my own record. <b>One a week is a strong pace.</b></p>
+  </div>
+  {sysmap('GET FOUND')}''', 'This is the spine of the block. Capture, draft, post, follow up. Say: the best content you will ever post already happened to you; you just never wrote it down.')
+
 slide('paper', f'''{blk('11:02', 'Get Found · teach')}
   <div class="pad">
     <div class="kick">Three choices</div>
@@ -325,16 +339,16 @@ slide('paper', f'''{blk('11:02', 'Get Found · teach')}
 slide('paper', f'''{blk('11:10', 'Get Found · build · 26 min')}
   <div class="pad">
     <div class="kick">Three sprints · I call the time</div>
-    <h1 class="h-mid" style="margin:1.5vh 0 4vh">Perfect sprint two <span class="o">eats sprint three.</span></h1>
+    <h1 class="h-mid" style="margin:1.5vh 0 4vh">Capture, then voice, <span class="o">then the headline.</span></h1>
     <div class="cards3">
-      <div class="sprint pop"><div class="tm">11:10 · 9 MIN</div><h3>Your voice</h3><p>Drop writing you did yourself into the folder: posts, emails, a cover letter. Type <span class="cmdl">/voice-and-tone</span>. It learns how you actually write.</p></div>
-      <div class="sprint pop" style="box-shadow:8px 8px 0 var(--orange)"><div class="tm">11:19 · 10 MIN</div><h3>Your headline</h3><p>Role + specialty + top win + a number you can defend. Prompt on the next slide. You edit by hand. If it does not sound like you, it is wrong.</p></div>
-      <div class="sprint pop"><div class="tm">11:29 · 7 MIN</div><h3>Your voices</h3><p>Name 5 to 10 real people whose posts you will read and comment on. Names only. The thinking is the point.</p></div>
+      <div class="sprint pop" style="box-shadow:8px 8px 0 var(--orange)"><div class="tm">11:10 · 10 MIN</div><h3>Your stories</h3><p>Type <span class="cmdl">/story-miner</span>. Then talk, in chat, for ten minutes about the hardest project you ever ran. Do not write. Talk. It builds your ledger.</p></div>
+      <div class="sprint pop"><div class="tm">11:20 · 8 MIN</div><h3>Your voice</h3><p>Drop writing you did yourself into the folder: posts, emails, a cover letter. Type <span class="cmdl">/voice-and-tone</span>. It learns how you actually write.</p></div>
+      <div class="sprint pop"><div class="tm">11:28 · 8 MIN</div><h3>Your headline</h3><p>Role + specialty + top win + a number you can defend. Prompt on the next slide. If it does not sound like you, it is wrong.</p></div>
     </div>
   </div>
-  {sysmap('GET FOUND')}''', 'Call the time at every change: <b>11:19</b> and <b>11:29</b>: "Sprint over, move on even if it is not perfect." Say it firmly.')
+  {sysmap('GET FOUND')}''', 'Call the time at every change: <b>11:20</b> and <b>11:28</b>: "Sprint over, move on even if it is not perfect." Story miner first, because voice-and-tone drafts from its ledger. Nobody has timed these in a room: if the ledger runs long, let it, and cut the headline to the overflow.')
 
-slide('ink', f'''{blk('11:19', 'Get Found · the headline prompt')}
+slide('ink', f'''{blk('11:28', 'Get Found · the headline prompt')}
   <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
     <div class="kick">There is no headline kit. Type this.</div>
     <h1 class="h-mid" style="margin:1.5vh 0 4vh">Role, specialty, win, <span class="o">a number you can defend.</span></h1>
@@ -344,6 +358,25 @@ target role + specialization + top win + a number I can defend.
 Use only facts from those files. No number I did not give you.</div>
   </div>
   {sysmap('GET FOUND')}''', 'Leave this up for the whole sprint. Then share: read the headline out loud, the table says "clear" or "still fuzzy". Two room volunteers; edit one live. That 90 seconds is the best of the block.')
+
+slide('ink', f'''{blk('11:45', 'Get Found · overflow')}
+  <div class="pad" style="display:grid; grid-template-columns:1.15fr 1fr; gap:4vw; align-items:center">
+    <div>
+      <div class="kick">Your first post, from your own ledger</div>
+      <h1 class="h-mid" style="margin:1.5vh 0 3.5vh">One story. <span class="o">One post. Then the gate.</span></h1>
+      <div class="steps3" style="max-width:none">
+        <div class="pop"><span class="n">1</span><div class="t"><span class="cmdl">/voice-and-tone post about</span> one ledger entry<small>Its strongest story, in your voice.</small></div></div>
+        <div class="pop"><span class="n">2</span><div class="t"><span class="cmdl">/story-miner gate</span> on the draft<small>Every fact traced. Every line defensible. Nobody named who did not say yes.</small></div></div>
+        <div class="pop"><span class="n">3</span><div class="t">Name 5 to 10 people whose posts you will comment on<small>Then comment first, every day.</small></div></div>
+      </div>
+    </div>
+    <div style="text-align:center">
+      <video src="assets/never-wrote-back-teaser.mp4" autoplay muted loop playsinline style="width:min(26vw,44vh*0.8); border:3px solid var(--paper); box-shadow:12px 12px 0 rgba(0,0,0,.6)"></video>
+      <p class="meta" style="margin-top:2vh; color:var(--orange); font-weight:700">ADVANCED · <span class="mono">/teaser-video</span></p>
+      <p class="meta dimtx" style="margin-top:.6vh">One story, 25 seconds, no sound needed.</p>
+    </div>
+  </div>
+  {sysmap('GET FOUND')}''', 'Whatever is unfinished at 12:15 becomes homework, said as such. The video is a demo, not a build: it needs Chrome and ffmpeg on their laptop and one or two a month is enough. Show it, say it came from one ledger entry, move on. Last two minutes before lunch: logistics, and look at one target-list person on LinkedIn.')
 
 slide('hot', f'''{blk('12:15', 'Lunch')}
   <div class="pad" style="display:grid; grid-template-columns:1fr 1.2fr; gap:4vw; align-items:center">
@@ -522,7 +555,7 @@ slide('ink', f'''{blk('3:46', 'Launch · tomorrow morning')}
     {term('today')}
     <p class="sub" style="margin-top:3vh; font-size:clamp(18px,1.9vw,30px)"><b class="mono" style="color:var(--orange)">EVERY MORNING · </b>one command: <span class="mono hl">/today</span></p>
   </div>
-  <div class="stick" style="right:5vw; top:6vh; transform:rotate(2deg)">THIRTEEN KITS. ONE HABIT.</div>
+  <div class="stick" style="right:5vw; top:6vh; transform:rotate(2deg)">FIFTEEN KITS. ONE HABIT.</div>
   {sysmap('LAUNCH')}''', 'Run /today on the projector first, then everyone runs it. It reads what they built today and names tomorrow\'s first move. It never changes a file. "Nothing urgent today" is a real answer.')
 
 slide('paper', f'''{blk('3:50', 'Launch · the bonus and the limits')}

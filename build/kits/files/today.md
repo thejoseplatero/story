@@ -52,8 +52,8 @@ Skip any file that does not exist. A missing file is information, not an error.
 - `memory/debriefs/`: which interviews have a debrief, and any next step with a date or a time frame ("a next chat in the next week or so").
 - `memory/resume/`: tailored versions, `YYYY-MM-DD-<company>.md`. Also `pitch/` folders, or page folders named in applications.md.
 - `memory/warm-circle.md`: each person's `Next:` line and `I owe:` line.
-- `memory/voice/comment-list.md` (does it name at least one person?) and `memory/voice/drafts/` (the newest draft whose status says posted, and the date on that status line; the file name date is the draft date, not the post date).
-- Which kits are installed: `.claude/commands/<kit>.md` for setup, aim, audit, rewrite, tailor, voice-and-tone, circle, prep, offer and today; `.claude/agents/scout.md` for scout; `.claude/skills/pitch/SKILL.md` for pitch.
+- `memory/story-ledger.md` (how many entries, how many not yet used), `memory/voice/comment-list.md` (does it name at least one person?) and `memory/voice/drafts/` (the newest draft whose status says posted, and the date on that status line; the file name date is the draft date, not the post date).
+- Which kits are installed: `.claude/commands/<kit>.md` for setup, aim, audit, rewrite, tailor, story-miner, voice-and-tone, teaser-video, circle, prep, offer and today; `.claude/agents/scout.md` for scout; `.claude/skills/pitch/SKILL.md` for pitch.
 
 ## Before the tiers: two stops
 
@@ -85,7 +85,7 @@ Collect every item that applies, then order them: Tier 1 first, then Tier 2, the
 
 **The public routine never counts as urgent.** Only if the search is not quiet and voice-and-tone is installed, and only in "Also today" or under "Nothing urgent today", never as the first move. Never suggest installing it from here:
 - `memory/voice/comment-list.md` names at least one person: "Comment on two posts from your list: paste a post and type `/voice-and-tone comment`."
-- No post marked posted in the last 4 days: "A post is due this week: `/voice-and-tone ideas`."
+- No post marked posted in the last 4 days: "A post is due this week: `/voice-and-tone ideas`." If story-miner is installed and `memory/story-ledger.md` is missing or has fewer than 5 entries, say instead: "Fill your story ledger first: `/story-miner`."
 - The comment list is missing or empty: "/voice-and-tone can build your comment list." Only if nothing else fills "Also today".
 
 A move that needs a kit the person has not installed: give the move, then "That needs the <Kit> kit: joseplatero.com/build/start." One line.

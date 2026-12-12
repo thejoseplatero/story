@@ -7,7 +7,7 @@ const DIR = 'build/kits/files';
 const MARK = 'KIT CONTENT BELOW THIS LINE -->';
 // Run order, the same as the start page.
 const KITS = ['setup', 'aim', 'scout', 'audit', 'rewrite', 'tailor', 'pitch', 'resume-formats',
-  'today', 'voice-and-tone', 'circle', 'prep', 'offer'];
+  'today', 'story-miner', 'voice-and-tone', 'teaser-video', 'circle', 'prep', 'offer'];
 
 function entries() {
   const out = [];
@@ -36,7 +36,7 @@ export function buildBundle() {
   const paths = list.map(([p]) => `   ${p}`).join('\n');
   const head = `<!-- INSTALL INSTRUCTIONS FOR CLAUDE
 The person giving you this file wants the whole job-search system installed:
-all thirteen Build with Jose kits at once. Do it for them, do not make them
+all fifteen Build with Jose kits at once. Do it for them, do not make them
 create files by hand.
 
 1. Use the folder you are open in. If it looks like a system folder or home
@@ -61,7 +61,7 @@ create files by hand.
 3. Check: these ${list.length} files exist and none is empty:
 ${paths}
    If any is missing or empty, fix it before you confirm.
-4. Confirm in one line: "Installed: all thirteen kits." Then tell them the one
+4. Confirm in one line: "Installed: all fifteen kits." Then tell them the one
    thing to try first: /setup and give it your resume file. If the new commands
    do not show when they type /, tell them to type /reload-skills, or close this
    session and start a new one in the same folder. They can delete job-os.md

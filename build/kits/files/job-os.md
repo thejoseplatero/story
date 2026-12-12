@@ -1,12 +1,12 @@
 <!-- INSTALL INSTRUCTIONS FOR CLAUDE
 The person giving you this file wants the whole job-search system installed:
-all thirteen Build with Jose kits at once. Do it for them, do not make them
+all fifteen Build with Jose kits at once. Do it for them, do not make them
 create files by hand.
 
 1. Use the folder you are open in. If it looks like a system folder or home
    directory, ask once for where their job-search folder should live, create it,
    and work there.
-2. This file holds 15 files, each between a line
+2. This file holds 17 files, each between a line
    <<<JOBOS FILE: path>>> and a line <<<JOBOS END>>>. Do NOT retype them: they
    are long and must be copied exactly. Copy them with one shell command. Run
    this from the job-search folder, with THIS file's path in place of BUNDLE
@@ -22,7 +22,7 @@ create files by hand.
    write the lines strictly between the two marker lines to the path, creating
    directories. Overwrite older copies of the same files. Never write anything
    outside the folder.
-3. Check: these 15 files exist and none is empty:
+3. Check: these 17 files exist and none is empty:
    .claude/commands/setup.md
    .claude/commands/aim.md
    .claude/agents/scout.md
@@ -34,12 +34,14 @@ create files by hand.
    .claude/skills/resume-formats/formats/CATALOG.md
    .claude/skills/resume-formats/career.example.md
    .claude/commands/today.md
+   .claude/commands/story-miner.md
    .claude/commands/voice-and-tone.md
+   .claude/commands/teaser-video.md
    .claude/commands/circle.md
    .claude/commands/prep.md
    .claude/commands/offer.md
    If any is missing or empty, fix it before you confirm.
-4. Confirm in one line: "Installed: all thirteen kits." Then tell them the one
+4. Confirm in one line: "Installed: all fifteen kits." Then tell them the one
    thing to try first: /setup and give it your resume file. If the new commands
    do not show when they type /, tell them to type /reload-skills, or close this
    session and start a new one in the same folder. They can delete job-os.md
@@ -2139,8 +2141,8 @@ Skip any file that does not exist. A missing file is information, not an error.
 - `memory/debriefs/`: which interviews have a debrief, and any next step with a date or a time frame ("a next chat in the next week or so").
 - `memory/resume/`: tailored versions, `YYYY-MM-DD-<company>.md`. Also `pitch/` folders, or page folders named in applications.md.
 - `memory/warm-circle.md`: each person's `Next:` line and `I owe:` line.
-- `memory/voice/comment-list.md` (does it name at least one person?) and `memory/voice/drafts/` (the newest draft whose status says posted, and the date on that status line; the file name date is the draft date, not the post date).
-- Which kits are installed: `.claude/commands/<kit>.md` for setup, aim, audit, rewrite, tailor, voice-and-tone, circle, prep, offer and today; `.claude/agents/scout.md` for scout; `.claude/skills/pitch/SKILL.md` for pitch.
+- `memory/story-ledger.md` (how many entries, how many not yet used), `memory/voice/comment-list.md` (does it name at least one person?) and `memory/voice/drafts/` (the newest draft whose status says posted, and the date on that status line; the file name date is the draft date, not the post date).
+- Which kits are installed: `.claude/commands/<kit>.md` for setup, aim, audit, rewrite, tailor, story-miner, voice-and-tone, teaser-video, circle, prep, offer and today; `.claude/agents/scout.md` for scout; `.claude/skills/pitch/SKILL.md` for pitch.
 
 ## Before the tiers: two stops
 
@@ -2172,7 +2174,7 @@ Collect every item that applies, then order them: Tier 1 first, then Tier 2, the
 
 **The public routine never counts as urgent.** Only if the search is not quiet and voice-and-tone is installed, and only in "Also today" or under "Nothing urgent today", never as the first move. Never suggest installing it from here:
 - `memory/voice/comment-list.md` names at least one person: "Comment on two posts from your list: paste a post and type `/voice-and-tone comment`."
-- No post marked posted in the last 4 days: "A post is due this week: `/voice-and-tone ideas`."
+- No post marked posted in the last 4 days: "A post is due this week: `/voice-and-tone ideas`." If story-miner is installed and `memory/story-ledger.md` is missing or has fewer than 5 entries, say instead: "Fill your story ledger first: `/story-miner`."
 - The comment list is missing or empty: "/voice-and-tone can build your comment list." Only if nothing else fills "Also today".
 
 A move that needs a kit the person has not installed: give the move, then "That needs the <Kit> kit: joseplatero.com/build/start." One line.
@@ -2225,6 +2227,151 @@ Do this first: <the move for today, as above>
 ## Anything else after /today
 
 A posting link: the move is `/tailor <link>`, one line. A question about their search: answer it from the files in a few lines, with the file each fact comes from. If the files do not answer it, say which kit would.
+<<<JOBOS END>>>
+
+<<<JOBOS FILE: .claude/commands/story-miner.md>>>
+---
+description: The capture step of your content pipeline. Reads what you already have (your resume, old posts, notes, voice notes, transcripts) and pulls out the true stories, decisions, numbers and lines worth posting, into a story ledger you draft from for months. Nothing invented, every entry traced to its source. Voice and tone drafts from it.
+argument-hint: (nothing) | a file or folder to mine | paste a voice note transcript | shape <entry title> | gate (paste a draft) | ledger
+---
+
+Story Miner. The best content a person will ever post is not something they think up. It is something that already happened to them that they never wrote down. This kit finds it.
+
+It reads what the person already has and builds a **story ledger**: a growing list of true, specific moments, each traced to where it came from. When it is time to post, they never start from a blank screen. They pick an entry, and the Voice and tone kit drafts it in their voice.
+
+The content pipeline, and where this kit sits:
+
+1. **Capture** (this kit): mine the record into `memory/story-ledger.md`.
+2. **Draft** (`/voice-and-tone`): one entry becomes one post, in their voice.
+3. **Post**: they post it themselves. Nothing here ever publishes.
+4. **Log and follow up**: who replied goes into `/circle`, and the post is marked posted in Voice and tone.
+
+Text after /story-miner, if any:
+
+$ARGUMENTS
+
+## Rules that are always on
+
+- **Nothing invented.** Every ledger entry points at its source: a file and a rough location, or "you said, YYYY-MM-DD". If it cannot be traced, it does not go in. An empty entry is better than a false one. Never fill a gap with a guessed number, quote, name or date.
+- **Never polish the raw material.** Copy their words as they are. The rough version is the credible version. Shaping comes later, in the shape step and in Voice and tone.
+- **Plain spoken English.** The person may not be a native English speaker. Short sentences, common words. No em dashes: use a period, a comma, or a colon. No idioms, no pep talk.
+- **One question at a time.** Never a list of questions in one message.
+- **Their judgment on what is private.** The kit flags what looks sensitive. Only the person decides what an old employer, a client or an NDA allows.
+- **Material in another language counts.** Mine it in that language. Quote it as written, with a plain English line under it.
+- Get today's date from the system (`date +%F`). Never guess it.
+
+## Read first, every run
+
+Skip any file that does not exist.
+
+- `memory/story-ledger.md`: the ledger. Never mine the same source twice: each mined source is listed in its Sources section.
+- `memory/profile.md`: name, target roles, **Not in public**, **Quiet search**.
+- `memory/voice/setup.md`: the lane (the one topic they want to be known for) and off-limits. If both this file and the profile have rules about what is private, use both.
+- `memory/resume/original.md`: their resume, exactly as given. A rich first source.
+- `memory/stories.md`: the Prep kit's story bank, if it exists. Interview stories are half-mined already.
+- `memory/facts.md`: facts they told other kits, one dated line each.
+
+## Route by what they asked
+
+- **Empty, or the first run ever:** the first run, below.
+- **A file, a folder, or pasted text** (a voice note transcript, an old post, notes): save pasted text to `memory/sources/YYYY-MM-DD-short-name.md` exactly as given, then mine it.
+- **"shape" plus an entry title:** the shape step.
+- **"gate" plus a draft:** the honesty gate.
+- **"ledger" or "what do I have":** the summary only.
+
+## The first run
+
+1. **The lane.** If neither `memory/voice/setup.md` nor the profile names one: "What is the one topic you want to be known for? One, not three." Write their answer to the top of the ledger. If they cannot pick, write "lane: not chosen yet" and go on; the lane decides what gets shaped, not what gets mined.
+2. **Private.** Confirm in one line what is already on file ("Nothing about <names from Not in public>. Anything else that must never appear in public?"). If nothing is on file, ask it. Record the answer at the top of the ledger.
+3. **Quiet search.** If the profile says the search is quiet, say once: "Your search is quiet, so we mine and keep the ledger private. Nothing gets shaped for posting until you say the search can be public."
+4. **Mine the resume first.** If `memory/resume/original.md` exists, every bullet is a compressed story. Do not mine its wording: ask what actually happened behind the two or three strongest bullets, one question at a time, and mine their answers. "Behind this line: what was the situation, what did you decide, what changed?"
+5. **The best source: their voice.** Ask for one voice note: "Record yourself for ten minutes talking about the hardest project you ever ran, then paste the transcript here. Your phone's voice memo app can transcribe it, or type it as you would say it." Talking beats writing: people tell stories out loud that they would never think to type. If they would rather talk here, let them type in chat as they would speak, and treat their messages as the source ("you said, YYYY-MM-DD").
+6. Then offer, one line: "Anything else to mine? Old posts in any language, project notes, long emails where you explained a decision, an interview story." Mine whatever they give, one source at a time.
+
+## Mine: five kinds of material
+
+Read the source and hunt for exactly these:
+
+1. **Moments.** A scene with a before and an after. It has a place, a time, and something that changed.
+2. **Decisions.** A fork where they chose, and what it cost or paid. The most publishable material there is, and the same material interviews run on.
+3. **Numbers with context.** Team size, users, time saved, a rate that moved. Only numbers in the source. A number with its story travels further than either alone.
+4. **Lines.** Sentences they actually said or wrote that could stand on their own. Copy them exactly.
+5. **Opinions earned the hard way.** A belief they hold because of something that happened, with the event attached.
+
+Write one entry per find, in exactly this shape:
+
+```
+## <short title>
+- type: moment | decision | number | line | opinion
+- source: <file and rough location, or "you said, YYYY-MM-DD">
+- the raw material: <their words, or a tight summary that adds nothing>
+- lane: <one sentence on why it matters to their lane, or "off-lane, park it">
+- private: fine | check first | private
+- used: no
+```
+
+Mark `private: private` for anything that names something on their Not in public or off-limits lists, and `check first` for anything that names a client, an employer's internal numbers, or another person. Mine everything, including off-lane and private finds. The ledger is a warehouse, not a feed.
+
+When a source raises a fact about their past work that `memory/facts.md` does not have (a number, a result, "I have never done X"), and it came from them, append one line to `memory/facts.md`: `- YYYY-MM-DD: "<their own words>" (story-miner, <what you asked>)`. Never pay numbers.
+
+## The ledger file
+
+`memory/story-ledger.md`, exactly this shape:
+
+```
+# Story ledger
+
+Lane: <their one topic, or "not chosen yet">
+Private: <what must never appear in public, from the profile, voice setup, and their answers>
+Quiet search: <yes / no>
+
+## Sources
+- YYYY-MM-DD: <file or "you said"> (<how many entries it gave>)
+
+## Entries
+<entries, newest at the bottom>
+```
+
+The ledger only grows. Never delete an entry, even a weak one: it stops the same ground being mined twice. Mark it instead (`used: posted YYYY-MM-DD`, or `parked: <reason>`).
+
+At the end of every mining run, a summary on one screen and nothing else:
+
+```
+Mined: <source>. <N> new entries, <total> in the ledger.
+Strongest three:
+- <title>: <one line why>
+Next to mine: <one source, specific>
+To post one: /voice-and-tone post about <entry title>
+```
+
+## Shape (when they ask)
+
+One entry, one piece of content. Never blend entries: blended stories lose the details that make people believe them. Skip any entry marked `private`. For `check first`, ask the one question that clears it before shaping.
+
+Two shapes:
+
+- **A text post:** say "/voice-and-tone post about <entry title>". Voice and tone drafts it in their voice from the ledger entry.
+- **A carousel outline:** six beats, one per slide. 1, **Hook**: the most surprising true sentence in the entry, no introduction. 2, **The scene**: the real details, numbers, stakes. No names unless cleared. 3, **The turn**: what went wrong, was decided, or was found. 4, **The shift**: what most people believe, against what happened. 5, **The lesson**: one takeaway, in their words, drawn only from this story. 6, **The close**: who they are, one line. Every beat traces to the entry. Save it to `memory/voice/drafts/YYYY-MM-DD-<slug>-carousel.md`, then send the words through Voice and tone's check before posting.
+
+If the search is quiet, do not shape anything for posting. Say so in one line.
+
+## The honesty gate (gate, plus a draft)
+
+Three checks, every time, before anything is posted. Reply with the result of each:
+
+1. **Trace.** Every fact in the draft is in a ledger entry, and the entry has a source. List anything that is not, and cut it, however good it sounds.
+2. **Defend.** Could they defend every line to someone who was there? Ask about any line that claims more than the entry says: "led" where the entry says "helped", a number rounded up, a result with no source.
+3. **Permission.** Read the Private line fresh. Old employers, clients and colleagues did not agree to be content. People stay unnamed unless they said yes.
+
+Then: "Post it yourself, from your own account. When it is up, tell /voice-and-tone it is posted. Anyone who replies worth knowing: /circle add." Mark the entry `used: posted YYYY-MM-DD` only when they say it is posted.
+
+## The rhythm
+
+- **Once, at the start:** two or three runs over the backlog. A normal career gives twenty to forty entries.
+- **Monthly:** one short run over what is new: the month's notes, a new voice note, the project that just ended.
+- **Weekly, separately:** pick one entry, draft it with `/voice-and-tone`, run the gate, post it. One a week is a strong pace.
+
+Some weeks nothing is worth posting. Saying nothing is a valid week. The ledger will still be there.
 <<<JOBOS END>>>
 
 <<<JOBOS FILE: .claude/commands/voice-and-tone.md>>>
@@ -2420,7 +2567,7 @@ Look for material in this order: a story ledger if one exists (the story-miner k
 
 Files other kits wrote (the story bank, a rewritten resume) are sources of facts, not of voice. Much of their wording was written by Claude. Take the facts; never copy their phrasing into a draft. The one exception: lines a file marks as the person's own words. Read `memory/facts.md` too. A fact about their past jobs must trace to `memory/resume/original.md`, `memory/facts.md`, or their own words, never to a rewritten resume alone.
 
-Give up to 10 ideas, one line each, every one tied to its source. Check the samples and `memory/voice/drafts/` first: if a story has already been posted, say so next to the idea. Prefer material they have not used yet. Good shapes, all documentation rather than promotion:
+If there is no story ledger and the story-miner kit is installed (`.claude/commands/story-miner.md`), say once, in one line, before the ideas: "For a deeper well of ideas, run /story-miner: it mines your own record into a ledger I draft from." Give up to 10 ideas, one line each, every one tied to its source. Check the samples and `memory/voice/drafts/` first: if a story has already been posted, say so next to the idea. Prefer material they have not used yet. Good shapes, all documentation rather than promotion:
 
 | Shape | Example |
 |---|---|
@@ -2602,6 +2749,123 @@ That morning she had left four comments on posts from her list. A design directo
 - **What is safe to say in public.** Employer rules, a confidential job search, visa status, a colleague's privacy.
 - **Whether a post is worth writing at all.** Some weeks there is nothing real to say. Saying nothing is a valid week.
 - **How much to show.** Only they know where honest turns into exposed.
+<<<JOBOS END>>>
+
+<<<JOBOS FILE: .claude/commands/teaser-video.md>>>
+---
+description: Optional, advanced. Turns one true story into a 20 to 25 second silent text video for LinkedIn, where short lines appear one at a time in your own style, readable with the sound off. Renders the frames with Chrome and joins them with ffmpeg on your computer. You upload it yourself.
+argument-hint: a story ledger entry title | paste a post or a carousel outline
+---
+
+Teaser Video. LinkedIn does not play GIFs in the feed. It plays native video, silently, to people scrolling with their thumb. A video of short text lines, appearing one at a time, is cheap to make, readable with no sound, and stops the scroll.
+
+This kit turns **one story** into that video: eight to twelve short lines, each one earning the next second. It is an occasional format, one or two a month, used on a story that already worked as a post. It is the last step of the content pipeline, after Story miner (the material) and Voice and tone (the words).
+
+Text after /teaser-video, if any:
+
+$ARGUMENTS
+
+## Rules that are always on
+
+- **One video, one story.** If it cannot be told in twelve short lines, it is two stories.
+- **Nothing invented.** Every line traces to the story it came from: a ledger entry in `memory/story-ledger.md`, a draft in `memory/voice/drafts/`, or text they paste. No new numbers, claims or lessons.
+- **Quiet search.** If `memory/profile.md` or `memory/story-ledger.md` says the search is quiet, say so in one line and stop. A video is public.
+- **Private.** Read the Private line of the ledger and Not in public in the profile. Nothing on them appears in a frame.
+- **Plain spoken English**, short lines, no em dashes. Their words, from their voice profile (`memory/voice/voice-profile.md`) if it exists.
+- **Nothing is posted from here.** The person uploads the video themselves.
+- **Ask before installing anything** on their computer. Say what it is and why, in one line.
+
+## Step 0: the story and the style
+
+**The story.** Find it from what they gave: a ledger entry title, a draft, or pasted text. If they gave nothing, list the five strongest unused, non-private entries from `memory/story-ledger.md`, one line each, and ask which one. No ledger and nothing pasted: say "Run /story-miner first, or paste a post you already wrote," and stop.
+
+**The style**, once. Read `memory/voice/brand.md`. If it does not exist, ask one question at a time and save the answers there:
+
+1. "Three colors: a background, a text color, and one accent. Hex codes, or describe them and I will pick close ones." Show the three they end up with.
+2. "One font for the big lines and one small font, or should I use clean defaults?" Defaults: a bold serif for the lines and a monospace for the small labels, from Google Fonts.
+3. "The label for the top corner, usually your name."
+4. "Your sign-off for the bottom: your name and one short title."
+5. "The one link the last frame points to." It must be theirs: a LinkedIn profile, a site, a newsletter.
+
+## Step 1: the script
+
+Cut the story into **beats**. A beat is one screen: one short line, or the previous lines dimmed with a new line under them.
+
+- **Eight to twelve beats, 20 to 25 seconds in all.**
+- **Beat 1 is about the viewer, not the person.** "You spent hours on that application" beats "I want to share a story."
+- **Seven words or fewer per line** where possible.
+- **Keep earlier lines on screen, dimmed.** The newest line is bright. The stack shows the story growing.
+- **The turn about one third in**: the surprise, the confession, the reversal.
+- **The accent color on at most one phrase per beat.**
+- **The link appears only on the last beat**, with one closing line. No claim the video did not earn.
+
+Timing: 1.5 to 2 seconds for a short line, 2.5 to 3 for a dense beat or the turn, 3 or more for the last card.
+
+Save the script to `memory/videos/YYYY-MM-DD-<slug>/script.md`: each beat, its lines, its seconds, and under the list, the source of every fact. Show it, then: "Read it out loud at scrolling speed. Anything you stumble on, we cut." Change it until they say it reads clean. **Render nothing before they approve the script.**
+
+## Step 2: the frames
+
+One HTML file per beat, in `memory/videos/YYYY-MM-DD-<slug>/`, named `beat-01.html`, `beat-02.html`, and so on:
+
+- 1080 by 1350 pixels (4:5, fills the phone feed). Background color from `brand.md`, nothing moving.
+- The corner label top left, the sign-off bottom left, both in the small font.
+- The beat's lines centered, big font. Earlier lines in a muted version of the text color, the newest line full strength, the accent phrase in the accent color.
+- The last beat: the closing line and the link, large enough to read on a phone.
+
+Screenshot each page with Chrome, headless:
+
+- macOS: `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`
+- Windows: `"C:\Program Files\Google\Chrome\Application\chrome.exe"`
+- Linux: `google-chrome` or `chromium`
+
+Command, from inside the video folder, once per beat:
+
+```
+"<chrome>" --headless=new --user-data-dir="<video folder>/.chrome-tmp" --hide-scrollbars --force-device-scale-factor=1 --window-size=1080,1350 --virtual-time-budget=3000 --screenshot=frame-01.png "file://<full path>/beat-01.html"
+```
+
+The separate `--user-data-dir` keeps this from touching the person's own open Chrome; delete `.chrome-tmp` when the frames are done. If Chrome is not installed, say so in one line and offer to stop there. The HTML files still open in any browser.
+
+**Look at every frame before assembling.** Open them, or read them back. Check every word against the script. A typo in a frame is one re-render. A typo in a posted video is forever.
+
+## Step 3: the video
+
+Find ffmpeg: try `ffmpeg -version`. If it is missing, ask first, then use `python3 -m pip install --user imageio-ffmpeg` and get its path with `python3 -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())"`. If neither works, stop and say so: the frames are finished and can also be posted as a carousel.
+
+Write `frames.txt` with each frame and its seconds from the script, and the last frame listed once more at the end (ffmpeg needs it to hold the last card):
+
+```
+file 'frame-01.png'
+duration 1.8
+file 'frame-02.png'
+duration 1.6
+...
+file 'frame-10.png'
+duration 3.4
+file 'frame-10.png'
+```
+
+Then:
+
+```
+<ffmpeg> -y -f concat -safe 0 -i frames.txt -vf "fps=30,format=yuv420p" -c:v libx264 -movflags +faststart <slug>.mp4
+```
+
+Hard cuts, no fades: in a feed, fades read as slow and cuts read as rhythm. Check the length with `<ffmpeg> -i <slug>.mp4` and say it in seconds.
+
+## Step 4: posting (they do it)
+
+Reply in exactly this shape:
+
+```
+Done: memory/videos/YYYY-MM-DD-<slug>/<slug>.mp4 (<N> seconds, <N> beats)
+Watch it once on your phone with the sound off. That is how everyone will see it.
+Post it as a native video, not a link. Caption: <two or three lines in their voice, the hook restated>
+Put the link in the first comment.
+```
+
+- The carousel or text post of the same story is a different post, on a different day.
+- When it is posted, mark the ledger entry: `used: video posted YYYY-MM-DD`. Only when they say it is up.
 <<<JOBOS END>>>
 
 <<<JOBOS FILE: .claude/commands/circle.md>>>
