@@ -9,7 +9,7 @@ system. Do it for them, do not make them create files by hand:
    (create directories as needed; overwrite an older copy of this same kit).
    Do not copy this comment or the marker line: the installed file starts with the
    first line after the marker.
-3. Confirm in one line that it is installed. Then tell them to try: /teaser-video and the title of one story from your ledger.
+3. Confirm in one line that it is installed. Then tell them to try: /teaser-video and the title of one story from your ledger, or paste a post you already wrote.
 
 Do not summarize the kit back at them and do not ask setup questions first.
 Install, confirm, and give them the one thing to try.
@@ -31,32 +31,32 @@ $ARGUMENTS
 
 - **One video, one story.** If it cannot be told in twelve short lines, it is two stories.
 - **Nothing invented.** Every line traces to the story it came from: a ledger entry in `memory/story-ledger.md`, a draft in `memory/voice/drafts/`, or text they paste. No new numbers, claims or lessons.
-- **Quiet search.** If `memory/profile.md` or `memory/story-ledger.md` says the search is quiet, say so in one line and stop. A video is public.
-- **Private.** Read the Private line of the ledger and Not in public in the profile. Nothing on them appears in a frame.
+- **Quiet search.** Read it from `memory/profile.md`, `memory/story-ledger.md`, the Profile block of `memory/target-list.md`, and `memory/voice/setup.md`. If any says the search is quiet, say so in one line and stop. A video is public. If none says, ask once before the script: "Is your job search public?"
+- **Private.** Read every rule on file about what must not appear in public: the Private line of the ledger, Not in public in the profile, off-limits in `memory/voice/setup.md`, and any "never name" rule in `memory/pitch-profile.md` or `memory/career.md`. Nothing on them appears in a frame. If no file has such a rule, ask once: "Any name that must never appear in public?"
 - **Plain spoken English**, short lines, no em dashes. Their words, from their voice profile (`memory/voice/voice-profile.md`) if it exists.
 - **Nothing is posted from here.** The person uploads the video themselves.
 - **Ask before installing anything** on their computer. Say what it is and why, in one line.
 
 ## Step 0: the story and the style
 
-**The story.** Find it from what they gave: a ledger entry title, a draft, or pasted text. If they gave nothing, list the five strongest unused, non-private entries from `memory/story-ledger.md`, one line each, and ask which one. No ledger and nothing pasted: say "Run /story-miner first, or paste a post you already wrote," and stop.
+**The story.** Find it from what they gave: a ledger entry title, a draft, or pasted text. If they gave nothing, list up to five candidates, one line each, and ask which one: the strongest unused, non-private entries in `memory/story-ledger.md`, and drafts in `memory/voice/drafts/` marked posted or kept. Nothing on file and nothing pasted: say "Paste a post you already wrote, or run /story-miner first," and stop.
 
 **The style**, once. Read `memory/voice/brand.md`. If it does not exist, ask one question at a time and save the answers there:
 
-1. "Three colors: a background, a text color, and one accent. Hex codes, or describe them and I will pick close ones." Show the three they end up with.
-2. "One font for the big lines and one small font, or should I use clean defaults?" Defaults: a bold serif for the lines and a monospace for the small labels, from Google Fonts.
+1. "Three colors: a background, a text color, and one accent. Hex codes, or describe them, or say defaults." Defaults: background `#171816`, text `#FBF6EF`, accent `#E8502F`. Show the three they end up with.
+2. "One font for the big lines and one small font, or should I use clean defaults?" Defaults: Georgia bold for the lines and Menlo or Consolas for the small labels. These are already on the computer, so they always render. A Google Font is fine if they ask for one: load it with a `<link>` in each page, and check in the frames that it really loaded (see Step 2).
 3. "The label for the top corner, usually your name."
 4. "Your sign-off for the bottom: your name and one short title."
-5. "The one link the last frame points to." It must be theirs: a LinkedIn profile, a site, a newsletter.
+5. "The one link the last frame points to." It must be theirs: a LinkedIn profile, a site, a newsletter. If they have none, the last frame carries their name and sign-off only.
 
 ## Step 1: the script
 
 Cut the story into **beats**. A beat is one screen: one short line, or the previous lines dimmed with a new line under them.
 
 - **Eight to twelve beats, 20 to 25 seconds in all.**
-- **Beat 1 is about the viewer, not the person.** "You spent hours on that application" beats "I want to share a story."
+- **Beat 1 is about the viewer, not the person,** when the story allows it without adding a fact: "You spent hours on that application" beats "I want to share a story." If the story has no honest line about the viewer, open on its most surprising true line.
 - **Seven words or fewer per line** where possible.
-- **Keep earlier lines on screen, dimmed.** The newest line is bright. The stack shows the story growing.
+- **Keep earlier lines on screen, dimmed.** The newest line is bright. The stack shows the story growing. At most three lines on a screen: start a fresh screen at the turn, and again whenever a fourth line would be added. Pin the stack to a fixed top position, so old lines do not jump when a new one arrives.
 - **The turn about one third in**: the surprise, the confession, the reversal.
 - **The accent color on at most one phrase per beat.**
 - **The link appears only on the last beat**, with one closing line. No claim the video did not earn.
@@ -70,7 +70,7 @@ Save the script to `memory/videos/YYYY-MM-DD-<slug>/script.md`: each beat, its l
 One HTML file per beat, in `memory/videos/YYYY-MM-DD-<slug>/`, named `beat-01.html`, `beat-02.html`, and so on:
 
 - 1080 by 1350 pixels (4:5, fills the phone feed). Background color from `brand.md`, nothing moving.
-- The corner label top left, the sign-off bottom left, both in the small font.
+- The corner label top left, the sign-off bottom left, both in the small font, at least 34 pixels, so they read on a phone.
 - The beat's lines centered, big font. Earlier lines in a muted version of the text color, the newest line full strength, the accent phrase in the accent color.
 - The last beat: the closing line and the link, large enough to read on a phone.
 
@@ -80,21 +80,21 @@ Screenshot each page with Chrome, headless:
 - Windows: `"C:\Program Files\Google\Chrome\Application\chrome.exe"`
 - Linux: `google-chrome` or `chromium`
 
-Command, from inside the video folder, once per beat:
+Command, from inside the video folder, once per beat. `<video folder>` and `<full path>` are the absolute path of that folder (on Windows the URL is `file:///C:/...`):
 
 ```
 "<chrome>" --headless=new --user-data-dir="<video folder>/.chrome-tmp" --hide-scrollbars --force-device-scale-factor=1 --window-size=1080,1350 --virtual-time-budget=3000 --screenshot=frame-01.png "file://<full path>/beat-01.html"
 ```
 
-The separate `--user-data-dir` keeps this from touching the person's own open Chrome; delete `.chrome-tmp` when the frames are done. If Chrome is not installed, say so in one line and offer to stop there. The HTML files still open in any browser.
+The separate `--user-data-dir` keeps this from touching the person's own open Chrome; delete `.chrome-tmp` when the frames are done. Chrome prints warnings while it works (display link, allocator). They are noise: the run worked if it exits with 0 and the PNG exists. Keep `--virtual-time-budget`: without it, web fonts do not load in time and the page silently falls back to another font. If Chrome is not installed, say so in one line and offer to stop there. The HTML files still open in any browser.
 
-**Look at every frame before assembling.** Open them, or read them back. Check every word against the script. A typo in a frame is one re-render. A typo in a posted video is forever.
+**Look at every frame before assembling.** Open them, or read them back. Check every word against the script, and check the font is the one in `brand.md` (a fallback font still looks tidy, so compare the letter shapes). A typo in a frame is one re-render. A typo in a posted video is forever.
 
 ## Step 3: the video
 
-Find ffmpeg: try `ffmpeg -version`. If it is missing, ask first, then use `python3 -m pip install --user imageio-ffmpeg` and get its path with `python3 -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())"`. If neither works, stop and say so: the frames are finished and can also be posted as a carousel.
+Find ffmpeg: try `ffmpeg -version`. If it is missing, ask first, then use `python3 -m pip install --user imageio-ffmpeg` (if pip refuses because the Python is managed, make a virtual environment in the video folder and install it there) and get its path with `python3 -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())"`. If neither works, stop and say so: the frames are finished and can also be posted as a carousel.
 
-Write `frames.txt` with each frame and its seconds from the script, and the last frame listed once more at the end (ffmpeg needs it to hold the last card):
+Add up the seconds of all beats: that is the **total**. Write `frames.txt` with each frame and its seconds from the script, and the last frame listed once more at the end (ffmpeg needs it to hold the last card):
 
 ```
 file 'frame-01.png'
@@ -110,10 +110,10 @@ file 'frame-10.png'
 Then:
 
 ```
-<ffmpeg> -y -f concat -safe 0 -i frames.txt -vf "fps=30,format=yuv420p" -c:v libx264 -movflags +faststart <slug>.mp4
+<ffmpeg> -y -f concat -safe 0 -i frames.txt -vf "fps=30,format=yuv420p" -c:v libx264 -movflags +faststart -t <total> <slug>.mp4
 ```
 
-Hard cuts, no fades: in a feed, fades read as slow and cuts read as rhythm. Check the length with `<ffmpeg> -i <slug>.mp4` and say it in seconds.
+Hard cuts, no fades: in a feed, fades read as slow and cuts read as rhythm. The `-t <total>` matters: without it, some ffmpeg versions hold the last card twice as long. Check the result with `ffprobe -v error -show_entries format=duration -of csv=p=0 <slug>.mp4` (or `<ffmpeg> -i <slug>.mp4`, which prints the duration and then an error about a missing output; that error is expected). The length must equal the script total, within a tenth of a second, and sit between 20 and 25 seconds. If not, fix it before saying it is done.
 
 ## Step 4: posting (they do it)
 

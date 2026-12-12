@@ -52,8 +52,9 @@ Skip any file that does not exist. A missing file is information, not an error.
 - `memory/debriefs/`: which interviews have a debrief, and any next step with a date or a time frame ("a next chat in the next week or so").
 - `memory/resume/`: tailored versions, `YYYY-MM-DD-<company>.md`. Also `pitch/` folders, or page folders named in applications.md.
 - `memory/warm-circle.md`: each person's `Next:` line and `I owe:` line.
+- `memory/week-one.md`, if /launch wrote one: the first company, and today's line in the plan.
 - `memory/story-ledger.md` (how many entries, how many not yet used), `memory/voice/comment-list.md` (does it name at least one person?) and `memory/voice/drafts/` (the newest draft whose status says posted, and the date on that status line; the file name date is the draft date, not the post date).
-- Which kits are installed: `.claude/commands/<kit>.md` for setup, aim, audit, rewrite, tailor, story-miner, voice-and-tone, teaser-video, circle, prep, offer and today; `.claude/agents/scout.md` for scout; `.claude/skills/pitch/SKILL.md` for pitch.
+- Which kits are installed: `.claude/commands/<kit>.md` for setup, aim, audit, rewrite, tailor, story-miner, voice-and-tone, teaser-video, circle, prep, offer, launch and today; `.claude/agents/scout.md` for scout; `.claude/skills/pitch/SKILL.md` for pitch.
 
 ## Before the tiers: two stops
 
@@ -82,6 +83,8 @@ Collect every item that applies, then order them: Tier 1 first, then Tier 2, the
 - **Someone in the circle is due.** A `Next:` date today or earlier. Move: `/circle draft <name>`, the most overdue one, with the reason from `Next:`. If more than one is due and this item is shown, add after the shape: "Others are due too: /circle review." If the item is cut by the three-move limit, leave that line out too.
 - **Sent, then silence.** Newest line says applied or sent, more than 14 days ago, nothing since. This is a "Waiting on" line, not a move, unless the circle has someone at that company: then `/circle draft <name>` is a Tier 3 move.
 - **A debrief's next step.** A next step with a date or time frame that has passed and nothing since: a "Waiting on" line.
+
+**The week-one plan.** If `memory/week-one.md` has a section for today's date, its one real task (not the /today, scout or comment lines) is a Tier 2 item, worded as the plan words it, with "(your week-one plan)" after it. If a tier item already covers the same thing, show it once.
 
 **The public routine never counts as urgent.** Only if the search is not quiet and voice-and-tone is installed, and only in "Also today" or under "Nothing urgent today", never as the first move. Never suggest installing it from here:
 - `memory/voice/comment-list.md` names at least one person: "Comment on two posts from your list: paste a post and type `/voice-and-tone comment`."

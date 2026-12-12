@@ -226,11 +226,11 @@ slide('ink', f'''{blk('10:15', 'Welcome')}
     <div>
       <div class="kick">What you installed at the door</div>
       <h1 class="h-mid" style="margin:1.5vh 0 3vh">One folder is your <span class="o">second brain.</span></h1>
-      <p class="sub" style="max-width:40ch">Fifteen kits live in it. Everything they learn about you goes in <span class="cmdl">memory/</span>, so you never answer the same question twice.</p>
+      <p class="sub" style="max-width:40ch">Sixteen kits live in it. Everything they learn about you goes in <span class="cmdl">memory/</span>, so you never answer the same question twice.</p>
       <p class="sub dimtx" style="margin-top:2.4vh; max-width:40ch">Open a different folder and the kits know nothing about you. Always the same folder.</p>
     </div>
     <div class="folder">my-job-search/
-<span class="c">├─</span> <span class="o">.claude/</span>        <span class="c">the 15 kits</span>
+<span class="c">├─</span> <span class="o">.claude/</span>        <span class="c">the 16 kits</span>
 <span class="c">├─</span> resume.pdf
 <span class="c">└─</span> <span class="o">memory/</span>
    <span class="c">├─</span> profile.md     <span class="c">who you are</span>
@@ -355,7 +355,8 @@ slide('ink', f'''{blk('11:28', 'Get Found · the headline prompt')}
     <div class="board">Read <span class="o">memory/target-list.md</span>, my resume, <span class="o">memory/facts.md</span>
 and my voice profile. Write three LinkedIn headlines using:
 target role + specialization + top win + a number I can defend.
-Use only facts from those files. No number I did not give you.</div>
+Use only facts from those files. No number I did not give you.
+Save the one I pick to <span class="o">memory/voice/headline.md</span>.</div>
   </div>
   {sysmap('GET FOUND')}''', 'Leave this up for the whole sprint. Then share: read the headline out loud, the table says "clear" or "still fuzzy". Two room volunteers; edit one live. That 90 seconds is the best of the block.')
 
@@ -543,19 +544,19 @@ slide('paper', f'''{blk('3:40', 'Launch · never cut')}
     <div class="bigl">
       <div class="pop"><span class="num">01</span><div><b>One folder. Say its name out loud.</b><small>On the desktop with no name? Fix it now.</small></div></div>
       <div class="pop"><span class="num">02</span><div><b>Type <span class="mono">/</span> and read the list.</b><small>Anything missing: type install job-os.md again.</small></div></div>
-      <div class="pop"><span class="num">03</span><div><b>Type <span class="mono">/today</span>. Then a reminder every morning.</b><small>30 minutes, called "/today".</small></div></div>
-      <div class="pop"><span class="num">04</span><div><b>The week: 3 comments a day, 2 posts, 5 check-ins, scout each morning.</b><small>Written into your folder.</small></div></div>
-      <div class="pop"><span class="num">05</span><div><b>One company you apply to first. Write it at the top.</b><small>One. Not five.</small></div></div>
+      <div class="pop"><span class="num">03</span><div><b>Type <span class="mono">/launch</span>.</b><small>It asks two things: the one company you go after first, and your morning time.</small></div></div>
+      <div class="pop"><span class="num">04</span><div><b>Your page opens: <span class="mono">my-job-os.html</span></b><small>Everything you built today, and a week on real dates. Take a photo of it if you like.</small></div></div>
+      <div class="pop"><span class="num">05</span><div><b>Set a reminder for that time, every morning: <span class="mono">/today</span></b><small>One company. Not five.</small></div></div>
     </div>
   </div>
-  {sysmap('LAUNCH')}''', 'Read one item, wait for the room to do it, then the next. Do not read them all at once. Launch starts at 3:40 no matter what.')
+  {sysmap('LAUNCH')}''', 'Read one item, wait for the room to do it, then the next. /launch reads what each person built and makes their own page: only what really exists is on it, and anything not started shows the command to start it. Walk the room while the pages open. Launch starts at 3:40 no matter what.')
 
 slide('ink', f'''{blk('3:46', 'Launch · tomorrow morning')}
   <div class="pad" style="display:flex; flex-direction:column; justify-content:center; align-items:center">
     {term('today')}
     <p class="sub" style="margin-top:3vh; font-size:clamp(18px,1.9vw,30px)"><b class="mono" style="color:var(--orange)">EVERY MORNING · </b>one command: <span class="mono hl">/today</span></p>
   </div>
-  <div class="stick" style="right:5vw; top:6vh; transform:rotate(2deg)">FIFTEEN KITS. ONE HABIT.</div>
+  <div class="stick" style="right:5vw; top:6vh; transform:rotate(2deg)">SIXTEEN KITS. ONE HABIT.</div>
   {sysmap('LAUNCH')}''', 'Run /today on the projector first, then everyone runs it. It reads what they built today and names tomorrow\'s first move. It never changes a file. "Nothing urgent today" is a real answer.')
 
 slide('paper', f'''{blk('3:50', 'Launch · the bonus and the limits')}
