@@ -74,8 +74,8 @@
 <body>
 <div class="wrap">
   <div class="kick">Build with Jose · start here</div>
-  <h1>Eleven kits. <span>Yours.</span></h1>
-  <p class="sub">Plain text files. No code. Each one installs itself when you hand it to Claude, then runs as a conversation. You do not need all eleven today. Start with the first four, and add the rest when the moment comes.</p>
+  <h1>Thirteen kits. <span>Yours.</span></h1>
+  <p class="sub">Plain text files. No code. Each one installs itself when you hand it to Claude, then runs as a conversation. You do not need all thirteen today. Start with the first five, and add the rest when the moment comes.</p>
 
   <h2>Before you start</h2>
   <div class="box"><ul>
@@ -96,6 +96,8 @@
   <div class="box"><ul>
     <li>Everything lives in a <b>memory/</b> folder inside your job-search folder, in plain text you can open, read and edit.</li>
     <li>The first kit you give your resume to keeps an exact copy at <code>memory/resume/original.md</code>. Every other kit reads it from there, so you hand it over once.</li>
+    <li><b>Setup</b> writes <code>memory/profile.md</code>: the job you want, where, by when, and what is off the table. Every kit reads it first and skips what it already answers.</li>
+    <li><b>Today</b> reads all of it each morning and tells you the one thing to do next.</li>
     <li>When you tell a kit something new, like a number, a gap, or "I have never done that", it writes one dated line to <code>memory/facts.md</code>. Every kit reads that file before it asks you anything. You never answer the same question twice.</li>
     <li>Nothing is invented. Every claim on every page traces to your resume or to your own words. Pay numbers and your walk-away stay out of the shared files.</li>
     <li>Nothing is sent for you. The kits draft. You read, change, and send.</li>
@@ -103,21 +105,32 @@
 
   <h2>The map</h2>
   <div class="map">
-    <div><b>WEEK ONE</b><a href="#aim">Aim</a>, <a href="#scout">Scout</a>, <a href="#audit">Audit</a>, <a href="#rewrite">Rewrite</a></div>
+    <div><b>WEEK ONE</b><a href="#setup">Setup</a>, <a href="#aim">Aim</a>, <a href="#scout">Scout</a>, <a href="#audit">Audit</a>, <a href="#rewrite">Rewrite</a></div>
     <div><b>A ROLE APPEARS</b><a href="#tailor">Tailor</a>, <a href="#pitch">Pitch</a>, <a href="#resume-formats">Resume formats</a></div>
-    <div><b>EVERY WEEK</b><a href="#voice">Voice and tone</a>, <a href="#circle">Circle</a></div>
+    <div><b>EVERY DAY</b><a href="#today">Today</a>, <a href="#voice">Voice and tone</a>, <a href="#circle">Circle</a></div>
     <div><b>WHEN IT HAPPENS</b><a href="#prep">Prep</a>, <a href="#offer">Offer</a></div>
   </div>
 
   <!-- ============ WEEK ONE ============ -->
   <div class="phase">
-    <h2>Week one: aim, then fix your resume</h2>
-    <p>Pick where you are going before you polish anything. Then make the resume honest and strong for that target.</p>
+    <h2>Week one: set up, aim, then fix your resume</h2>
+    <p>Tell the system who you are once. Pick where you are going before you polish anything. Then make the resume honest and strong for that target.</p>
   </div>
   <div class="kits">
 
+    <div class="kit" id="setup">
+      <div class="top"><div><h3>1 · Setup</h3><p class="lead">The first kit. One short interview, once, so no other kit asks the same questions again.</p></div>
+      <a class="dl" href="../kits/files/setup.md" download="setup.md">DOWNLOAD</a></div>
+      <div class="spec">
+        <b>SAY</b><div>/setup and give it your resume file</div>
+        <b>IT ASKS</b><div>It reads your resume first. Then a few short questions, one at a time: the job you are going for, where and how you want to work, by when, what you are good at, what you care about, what is off the table, and your salary floor if you want to give it.</div>
+        <b>YOU GET</b><div>Your resume saved once, exactly as you gave it, and <code>memory/profile.md</code>: who you are and what you are aiming for, in your words. Every other kit reads it first. Your pay floor stays private.</div>
+        <b>WHEN</b><div>First, ten to fifteen minutes. Run it again when something changes; it asks only what changed.</div>
+      </div>
+    </div>
+
     <div class="kit" id="aim">
-      <div class="top"><div><h3>1 · Aim</h3><p class="lead">Your short list of companies and role titles worth your time, each with a written reason.</p></div>
+      <div class="top"><div><h3>2 · Aim</h3><p class="lead">Your short list of companies and role titles worth your time, each with a written reason.</p></div>
       <a class="dl" href="../kits/files/aim.md" download="aim.md">DOWNLOAD</a></div>
       <div class="spec">
         <b>SAY</b><div>/aim</div>
@@ -128,7 +141,7 @@
     </div>
 
     <div class="kit" id="scout">
-      <div class="top"><div><h3>2 · Scout</h3><p class="lead">The morning watch on your list: real news and new matching roles, and a quiet day reported as quiet.</p></div>
+      <div class="top"><div><h3>3 · Scout</h3><p class="lead">The morning watch on your list: real news and new matching roles, and a quiet day reported as quiet.</p></div>
       <a class="dl" href="../kits/files/scout.md" download="scout.md">DOWNLOAD</a></div>
       <div class="spec">
         <b>SAY</b><div>"scout" any morning. Or "tell me about [company]" for a five minute should-I-work-there read.</div>
@@ -142,7 +155,7 @@ KOHO: quiet week. Nothing worth your time. That is a valid finding.</pre></detai
     </div>
 
     <div class="kit" id="audit">
-      <div class="top"><div><h3>3 · Audit</h3><p class="lead">Reads your resume the way a hiring manager reads it. Ten seconds, then deep.</p></div>
+      <div class="top"><div><h3>4 · Audit</h3><p class="lead">Reads your resume the way a hiring manager reads it. Ten seconds, then deep.</p></div>
       <a class="dl" href="../kits/files/audit.md" download="audit.md">DOWNLOAD</a></div>
       <div class="spec">
         <b>SAY</b><div>/audit your-resume.pdf &nbsp;(drag the file in, or paste the text)</div>
@@ -159,7 +172,7 @@ Fix 3. Your strongest work is on the last line of the page. Move it up.</pre></d
     </div>
 
     <div class="kit" id="rewrite">
-      <div class="top"><div><h3>4 · Rewrite</h3><p class="lead">The deep one. Spend the most time here: the audit finds what is wrong, this is where it gets fixed.</p></div>
+      <div class="top"><div><h3>5 · Rewrite</h3><p class="lead">The deep one. Spend the most time here: the audit finds what is wrong, this is where it gets fixed.</p></div>
       <a class="dl" href="../kits/files/rewrite.md" download="rewrite.md">DOWNLOAD</a></div>
       <div class="spec">
         <b>SAY</b><div>/rewrite &nbsp;(after your audit; it picks up the fixes and your answers)</div>
@@ -186,7 +199,7 @@ Kit:  Then the line is: "Led the redesign rollout across three
   <div class="kits">
 
     <div class="kit" id="tailor">
-      <div class="top"><div><h3>5 · Tailor</h3><p class="lead">One resume shaped for one posting, with the honest gap report.</p></div>
+      <div class="top"><div><h3>6 · Tailor</h3><p class="lead">One resume shaped for one posting, with the honest gap report.</p></div>
       <a class="dl" href="../kits/files/tailor.md" download="tailor.md">DOWNLOAD</a></div>
       <div class="spec">
         <b>SAY</b><div>/tailor plus the posting link</div>
@@ -197,7 +210,7 @@ Kit:  Then the line is: "Led the redesign rollout across three
     </div>
 
     <div class="kit" id="pitch">
-      <div class="top"><div><h3>6 · Pitch</h3><p class="lead">A page that pitches you for that role, in that company's own brand.</p></div>
+      <div class="top"><div><h3>7 · Pitch</h3><p class="lead">A page that pitches you for that role, in that company's own brand.</p></div>
       <a class="dl" href="../kits/files/pitch.md" download="pitch.md">DOWNLOAD</a></div>
       <div class="spec">
         <b>SAY</b><div>"build my pitch page" plus the job posting link</div>
@@ -211,7 +224,7 @@ joseplatero.com/thomsonreuters</pre></details>
     </div>
 
     <div class="kit" id="resume-formats">
-      <div class="top"><div><h3>7 · Resume formats</h3><p class="lead">Optional. Your career written once, rendered in the shape your reader already knows.</p></div>
+      <div class="top"><div><h3>8 · Resume formats</h3><p class="lead">Optional. Your career written once, rendered in the shape your reader already knows.</p></div>
       <a class="dl" href="../kits/files/resume-formats.md" download="resume-formats.md">DOWNLOAD</a></div>
       <div class="spec">
         <b>SAY</b><div>"pick a resume format for" plus who will read it, like "a design hiring manager"</div>
@@ -224,13 +237,24 @@ joseplatero.com/thomsonreuters</pre></details>
 
   <!-- ============ EVERY WEEK ============ -->
   <div class="phase">
-    <h2>Every week</h2>
-    <p>The slow habits that make the right people find you, and remember you.</p>
+    <h2>Every day, every week</h2>
+    <p>One question each morning, and the slow habits that make the right people find you, and remember you.</p>
   </div>
   <div class="kits">
 
+    <div class="kit" id="today">
+      <div class="top"><div><h3>9 · Today</h3><p class="lead">Every morning: the one thing to do today, and the exact thing to type.</p></div>
+      <a class="dl" href="../kits/files/today.md" download="today.md">DOWNLOAD</a></div>
+      <div class="spec">
+        <b>SAY</b><div>/today (or /today week)</div>
+        <b>IT ASKS</b><div>Nothing. It reads what the other kits saved: your list, the morning brief, your applications, interviews, people, and posts.</div>
+        <b>YOU GET</b><div>One move first, with the reason from your own files: an interview with no prep, a new role nobody acted on, someone you owe a message. At most two more. If nothing is due, it says so. It never changes a file.</div>
+        <b>WHEN</b><div>Every morning, before anything else. This is the habit that turns the kits into one system.</div>
+      </div>
+    </div>
+
     <div class="kit" id="voice">
-      <div class="top"><div><h3>8 · Voice and tone</h3><p class="lead">Posts and comments that sound like you, not like a robot.</p></div>
+      <div class="top"><div><h3>10 · Voice and tone</h3><p class="lead">Posts and comments that sound like you, not like a robot.</p></div>
       <a class="dl" href="../kits/files/voice-and-tone.md" download="voice-and-tone.md">DOWNLOAD</a></div>
       <div class="spec">
         <b>SAY</b><div>/voice-and-tone plus a folder or file of things you have written</div>
@@ -241,7 +265,7 @@ joseplatero.com/thomsonreuters</pre></details>
     </div>
 
     <div class="kit" id="circle">
-      <div class="top"><div><h3>9 · Circle</h3><p class="lead">Remember people properly. A useful note when it is time, never a sales pipeline.</p></div>
+      <div class="top"><div><h3>11 · Circle</h3><p class="lead">Remember people properly. A useful note when it is time, never a sales pipeline.</p></div>
       <a class="dl" href="../kits/files/circle.md" download="circle.md">DOWNLOAD</a></div>
       <div class="spec">
         <b>SAY</b><div>/circle add someone you met this week. Once a week: /circle review</div>
@@ -260,7 +284,7 @@ joseplatero.com/thomsonreuters</pre></details>
   <div class="kits">
 
     <div class="kit" id="prep">
-      <div class="top"><div><h3>10 · Prep</h3><p class="lead">An interview is coming. Know the room before you walk in, and debrief after.</p></div>
+      <div class="top"><div><h3>12 · Prep</h3><p class="lead">An interview is coming. Know the room before you walk in, and debrief after.</p></div>
       <a class="dl" href="../kits/files/prep.md" download="prep.md">DOWNLOAD</a></div>
       <div class="spec">
         <b>SAY</b><div>/prep Company, round, interviewer name &nbsp;(no name or date yet is fine)</div>
@@ -271,7 +295,7 @@ joseplatero.com/thomsonreuters</pre></details>
     </div>
 
     <div class="kit" id="offer">
-      <div class="top"><div><h3>11 · Offer</h3><p class="lead">The number landed. Read the package, plan the counter, practise the call.</p></div>
+      <div class="top"><div><h3>13 · Offer</h3><p class="lead">The number landed. Read the package, plan the counter, practise the call.</p></div>
       <a class="dl" href="../kits/files/offer.md" download="offer.md">DOWNLOAD</a></div>
       <div class="spec">
         <b>SAY</b><div>/offer and paste the offer letter, or the file path to it</div>
