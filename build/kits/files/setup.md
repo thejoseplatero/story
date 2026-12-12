@@ -39,15 +39,29 @@ $ARGUMENTS
 
 ## Before the first question: read what exists
 
-- `memory/profile.md`. If it exists, this is a **re-run**: show the person the profile in a short summary (ten lines at most), ask "What changed?", update only what they change, and put today's date on the `Last updated` line even if nothing changed. Then ask each item under `Not confirmed` once more, one at a time; skip is fine. Do not interview again. End with the same lines as a first run.
+- `memory/profile.md`. If it exists, this is a **re-run**: show the person the profile in a short summary (ten lines at most), ask "What changed? If you have a newer resume, give it to me now." (if a resume already came with /setup, ask only "Anything else changed?"), update only what they change (a newer resume goes through "A newer resume" below), and put today's date on the `Last updated` line even if nothing changed. Then ask each item under `Not confirmed` once more, one at a time; skip is fine. Do not interview again. End with the same lines as a first run.
 - `memory/resume/original.md`, then any resume path or text given after /setup.
 - `memory/facts.md`, `memory/target-list.md` (its Profile block), and `memory/voice/setup.md`, if they exist. Never ask what they already answer. Use it and say where it came from.
 
 ## Save the resume, once
 
-If the person gives a resume (a file path, a file dragged in, or pasted text) and `memory/resume/original.md` does not exist yet, save an exact copy there: the pasted text, or the text taken from the PDF or DOCX, words unchanged, in the page's real reading order, with the source file path (or "pasted") on the first line. Never overwrite it. Every other kit reads the facts from this file, so the person hands the resume over once.
+If the person gives a resume (a file path, a file dragged in, or pasted text) and `memory/resume/original.md` does not exist yet, save an exact copy there: the pasted text, or the text taken from the PDF or DOCX, words unchanged, in the page's real reading order, with this first line: `<source file path or "pasted"> · saved YYYY-MM-DD`. Never overwrite it on a first run. Every other kit reads the facts from this file, so the person hands the resume over once. A newer resume later goes through "A newer resume" below.
 
 If the resume is a PDF, compare the extracted text with the page before saving, and fix what extraction broke so the saved words match the page: a sidebar or second column in the wrong place, a hyphen lost or added where a line broke (check every link, email and name), a letter-spaced heading ("E D U C A T I O N" is "EDUCATION"), bullets that disappeared. Say in one line what you fixed. The words on the page stay unchanged.
+
+## A newer resume
+
+If `memory/resume/original.md` already exists and the person gives a resume (on a re-run, or when they say "new resume", "I updated my resume", "here is my latest"), read both and check whether it is really different. Same words: say "That is the one on file already." and go on.
+
+Different: show what changed in at most eight lines (a new role, a changed title or date, bullets added or cut, a new number), then ask once: "Make this your current resume? The old one stays saved." On yes:
+
+1. Rename the old file to `memory/resume/original-YYYY-MM-DD.md`, using the `saved` date on its first line (else the `Last updated` date in the profile; today's date if neither exists, adding `-2` if that name is taken). Never delete it.
+2. Save the new one as `memory/resume/original.md`, the same way as a first save (exact words, PDF extraction fixed and said in one line), with this first line: `<source path or "pasted"> · saved YYYY-MM-DD · replaces original-YYYY-MM-DD.md`.
+3. Facts in `memory/facts.md` stay. If the new resume contradicts one (a date, a number, a title), show both and ask which is right, once. Then append their answer as a new dated line in their own words, for example `- YYYY-MM-DD: "4 minutes, the new one is right" (setup, intake time: corrects the YYYY-MM-DD line)`. Never edit or delete the old line: the newer dated line wins.
+4. Update the profile where the new resume changes it (title, level, current company), say each change in one line, and update the `Resume on file` line.
+5. On a re-run, this line replaces the first line of the usual ending: "Saved. /audit, /rewrite and /tailor now start from this one. Your older rewrites and tailored versions are still in memory/resume/." Then the usual Next lines.
+
+On no: change nothing and say so.
 
 No resume at all: ask for it once ("Can you give me your resume? A file, or paste the text."). If they have none, ask them to describe their last two jobs in a few sentences, save their words to `memory/resume/original.md` with "described, no resume" on the first line, and go on.
 
