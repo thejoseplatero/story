@@ -59,13 +59,14 @@ EXTRA_CSS = '''
   .hot .sysmap span.here { background:var(--ink); border-color:var(--ink); color:#fff; }
   .paper .sysmap span { border-color:rgba(23,24,22,.25); color:rgba(23,24,22,.5); }
   .paper .sysmap span.here { background:var(--orange); border-color:var(--orange); color:#fff; }
+  .tight b { font-size:clamp(16px,1.85vw,31px) !important; } .tight .num { font-size:clamp(22px,2.7vw,46px) !important; } .tight small { margin-top:.2vh !important; }
   /* speaker notes: press N */
   #notes { position:fixed; left:0; right:0; bottom:0; z-index:55; display:none; background:rgba(23,24,22,.96); color:#E9EAE5;
            font-size:clamp(13px,1.1vw,17px); line-height:1.55; padding:2vh 3vw 3vh; border-top:4px solid var(--orange); max-height:42vh; overflow:auto; }
   #notes.on { display:block; }
   #notes b { color:var(--orange); }
   #notes .h { font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.16em; color:#8A8B85; margin-bottom:.8vh; }
-  #help { position:fixed; bottom:3vh; left:3vw; z-index:40; font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.12em; color:#8a8b85; mix-blend-mode:difference; }
+  #help { transition:opacity .4s ease; position:fixed; bottom:3vh; left:3vw; z-index:40; font-family:"JetBrains Mono",monospace; font-size:11px; letter-spacing:.12em; color:#8a8b85; mix-blend-mode:difference; }
   @media (max-width:860px) {
     .blk { position:static !important; display:block; margin-bottom:12px; }
     .steps3 > div { grid-template-columns:1fr !important; }
@@ -101,12 +102,12 @@ def term(key, w='76vw'):
 
 
 def divider(time, name, line, sub, here, notes):
-    slide('hot', f'''{blk(time, name)}
+    slide('hot', f'''
   <div class="ghost" style="right:-3vw; bottom:-12vh">{time.split(':')[0]}</div>
   <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
     <div class="kick">{time} · {name}</div>
-    <h1 class="h-mega" style="margin-top:2vh; max-width:82vw">{line}</h1>
-    <p class="sub" style="margin-top:4vh; font-size:clamp(18px,2vw,32px); max-width:60vw">{sub}</p>
+    <h1 class="h-big" style="margin-top:2vh; max-width:82vw">{line}</h1>
+    <p class="sub" style="margin-top:3.5vh; margin-bottom:9vh; font-size:clamp(17px,1.8vw,29px); max-width:60vw">{sub}</p>
   </div>
   {sysmap(here)}''', notes)
 
@@ -137,13 +138,13 @@ slide('ink', f'''{blk('10:00', 'Doors and install')}
       'Leave this up while people arrive. Two signs at the door: <b>Claude Code working</b> left, <b>not sure / broken</b> right. Helper takes the right side through Step 1. <b>Everyone installs job-os.md by 10:15.</b> Still broken at 10:12: paper and pair table. At 10:13 stop helping and get ready for the welcome at 10:15.')
 
 # ------------------------------------------------------------------ WELCOME
-slide('paper', f'''{blk('10:15', 'Welcome')}
+slide('paper', f'''
   <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
     <div class="kick">Build with Jose · the full day · Toronto</div>
-    <h1 class="h-mega" style="margin-top:2vh">Your experience is not<br>worth less here.<br><span class="o">It is just untranslated.</span></h1>
+    <h1 class="h-big" style="margin-top:2.4vh">Your experience is not<br>worth less here.<br><span class="o">It is just untranslated.</span></h1>
     <p class="sub" style="margin-top:3.5vh; font-size:clamp(18px,1.9vw,30px)">Today we build the translation layer. You leave with it running.</p>
   </div>
-  <div class="stick" style="right:8vw; bottom:12vh; transform:rotate(-2deg)">DEC 12 · 10:00 TO 4:00</div>''',
+  <div class="stick" style="right:7vw; top:9vh; transform:rotate(2deg)">DEC 12 · 10:00 TO 4:00</div>''',
       'Start at 10:15 even if a few are still installing. This is the thesis of the whole day. Say it, then pause.')
 
 slide('ink', f'''{blk('10:15', 'Welcome')}
@@ -251,16 +252,16 @@ slide('paper', f'''{blk('10:24', 'Aim · teach')}
       <p class="sub" style="max-width:40ch">A list of "any PM role in Canada" is not a target list. It is a wish.</p>
       <p class="sub" style="max-width:40ch; margin-top:2vh"><b>Most people aim at job titles. Aim at companies with a problem you have already solved.</b></p>
     </div>
-    <svg id="venn" viewBox="0 0 520 470" style="width:100%; max-height:76vh" aria-label="Expertise, interests and market overlap">
+    <svg id="venn" viewBox="-60 -20 640 520" style="width:100%; max-height:76vh" aria-label="Expertise, interests and market overlap">
       <circle cx="190" cy="180" r="140" fill="rgba(232,80,47,.14)" stroke="#E8502F" stroke-width="3"/>
       <circle cx="330" cy="180" r="140" fill="rgba(23,24,22,.08)" stroke="#171816" stroke-width="3"/>
       <circle cx="260" cy="300" r="140" fill="rgba(232,80,47,.10)" stroke="#E8502F" stroke-width="3" stroke-dasharray="8 6"/>
-      <text x="120" y="120" font-family="JetBrains Mono" font-weight="700" font-size="18" text-anchor="middle">EXPERTISE</text>
-      <text x="120" y="142" font-family="Hanken Grotesk" font-size="14" text-anchor="middle" fill="#55564F">what you have done</text>
-      <text x="400" y="120" font-family="JetBrains Mono" font-weight="700" font-size="18" text-anchor="middle">INTERESTS</text>
-      <text x="400" y="142" font-family="Hanken Grotesk" font-size="14" text-anchor="middle" fill="#55564F">month nine, still care</text>
-      <text x="260" y="405" font-family="JetBrains Mono" font-weight="700" font-size="18" text-anchor="middle">MARKET</text>
-      <text x="260" y="427" font-family="Hanken Grotesk" font-size="14" text-anchor="middle" fill="#55564F">who is hiring, here, now</text>
+      <text x="90" y="8" font-family="JetBrains Mono" font-weight="700" font-size="19" text-anchor="middle">EXPERTISE</text>
+      <text x="90" y="30" font-family="Hanken Grotesk" font-size="15" text-anchor="middle" fill="#55564F">what you have done</text>
+      <text x="430" y="8" font-family="JetBrains Mono" font-weight="700" font-size="19" text-anchor="middle">INTERESTS</text>
+      <text x="430" y="30" font-family="Hanken Grotesk" font-size="15" text-anchor="middle" fill="#55564F">month nine, still care</text>
+      <text x="260" y="462" font-family="JetBrains Mono" font-weight="700" font-size="19" text-anchor="middle">MARKET</text>
+      <text x="260" y="482" font-family="Hanken Grotesk" font-size="15" text-anchor="middle" fill="#55564F">who is hiring, here, now</text>
       <circle cx="260" cy="222" r="34" fill="#E8502F"/>
       <text x="260" y="218" font-family="JetBrains Mono" font-weight="700" font-size="12" fill="#fff" text-anchor="middle">YOUR</text>
       <text x="260" y="234" font-family="JetBrains Mono" font-weight="700" font-size="12" fill="#fff" text-anchor="middle">LIST</text>
@@ -301,8 +302,8 @@ slide('paper', f'''{blk('11:00', 'Aim · share · 3 min')}
   {sysmap('AIM')}''', 'Three minutes at 11:00, at tables: one company, one line. One volunteer to the room. React to the one-line reason, not the company name. Never cut a share to make room for a kit: the room is why they came.')
 
 # ------------------------------------------------------------------ GET FOUND
-divider('11:03', 'Get Found', 'Document your journey.<br><span class="o">Do not promote yourself.</span>',
-        'A public research notebook. It is easier to write about what you are learning than to claim you are an expert. It also works better.',
+divider('11:03', 'Get Found', 'Write about the work.<br><span class="o">Not about yourself.</span>',
+        'A practitioner\'s notebook: what you tried, what you decided, what you learned. It is easier than claiming to be an expert, and it works better.',
         'GET FOUND', 'Seven minutes of teaching. Say it as a practitioner writing about the work, not a beginner on a journey: many in the room have ten years behind them.')
 
 slide('ink', f'''{blk('11:04', 'Get Found · the pipeline')}
@@ -433,7 +434,7 @@ slide('ink', f'''{blk('1:10', 'Get Answered · build · 20 min')}
 slide('hot', f'''{blk('1:20', 'Get Answered · the rule')}
   <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
     <div class="kick">Said twice, because it matters</div>
-    <h1 class="h-mega" style="margin-top:2vh">Delete any line<br>you cannot defend<br><span class="o">in an interview.</span></h1>
+    <h1 class="h-big" style="margin-top:2vh">Delete any line<br>you cannot defend<br><span class="o">in an interview.</span></h1>
     <p class="sub" style="margin-top:4vh; font-size:clamp(18px,2vw,32px)">The kit is fast. Honesty is your job.</p>
   </div>
   {sysmap('GET ANSWERED')}''', 'Never cut this instruction. Sending an inflated resume into an interview is worse than sending nothing. Share: read your best line, the table asks "so what changed?"')
@@ -451,7 +452,7 @@ slide('paper', f'''{blk('1:36', 'Get Answered · overflow')}
   {sysmap('GET ANSWERED')}''', 'This is the slowest hour of the day: stand people up for 90 seconds at 1:30, before the share. A pitch page suits a direct note to a person at a tech company; at a bank or in the public sector, the tailored resume alone is the safer move.')
 
 # ------------------------------------------------------------------ CONNECT
-divider('2:00', 'Connect', 'Most people only reach out<br>when they need something.<br><span class="o">That is why it does not work.</span>',
+divider('2:00', 'Connect', 'Most people reach out only when they need something. <span class="o">That is why it fails.</span>',
         'This is not networking and not a sales pipeline. It is remembering people properly.',
         'CONNECT', 'Shortest slot of the day, and post-lunch. Seven minutes of teaching, no long demo.')
 
@@ -536,10 +537,10 @@ slide('ink', f'''{blk('2:58', 'Interviews · build · 16 min')}
 slide('paper', f'''{blk('3:40', 'Launch · never cut')}
   <div class="pad">
     <div class="kick">Wire the week · one at a time, together</div>
-    <h1 class="h-mid" style="margin:1.5vh 0 3vh">Everyone leaves with it <span class="o">running.</span></h1>
-    <div class="shotw" style="position:absolute; right:5vw; top:22vh; width:34vw; height:54vh; transform:rotate(1.6deg); z-index:3"><img src="assets/sample-my-job-os.png" alt="A sample My Job OS page for a fictional student"></div>
-    <div class="stick" style="right:7vw; top:19vh; transform:rotate(-2deg); z-index:5">A SAMPLE. YOURS OPENS IN A MINUTE.</div>
-    <div class="bigl" style="max-width:52vw">
+    <h1 class="h-mid" style="margin:1.5vh 0 2.6vh; max-width:52vw">Everyone leaves with it <span class="o">running.</span></h1>
+    <div class="shotw" style="position:absolute; right:5vw; top:16vh; width:33vw; height:60vh; transform:rotate(1.6deg); z-index:3"><img src="assets/sample-my-job-os.png" alt="A sample My Job OS page for a fictional student"></div>
+    <div class="stick" style="right:7vw; top:12.5vh; transform:rotate(-2deg); z-index:5">A SAMPLE. YOURS OPENS IN A MINUTE.</div>
+    <div class="bigl tight" style="max-width:52vw; gap:1.5vh">
       <div class="pop"><span class="num">01</span><div><b>One folder. Say its name out loud.</b><small>On the desktop with no name? Fix it now.</small></div></div>
       <div class="pop"><span class="num">02</span><div><b>Type <span class="mono">/</span> and read the list.</b><small>Anything missing: type install job-os.md again.</small></div></div>
       <div class="pop"><span class="num">03</span><div><b>Type <span class="mono">/launch</span>.</b><small>It asks two things: the one company you go after first, and your morning time.</small></div></div>
@@ -669,6 +670,7 @@ JS = '''
     const nt = slides[i].dataset.notes || '';
     document.getElementById('ntext').innerHTML = nt || 'No notes for this slide.';
     document.getElementById('nh').textContent = 'NOTES · SLIDE ' + (i + 1) + ' OF ' + slides.length + ' · N TO HIDE';
+    document.getElementById('help').style.opacity = (i === 0 ? 1 : 0);
   }
   let tTick = null;
   function timer(open) {
