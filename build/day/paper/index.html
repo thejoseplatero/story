@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The day without a laptop · Build with Jose</title>
+<style>
+  :root { --paper:#FBF6EF; --ink:#171816; --orange:#E8502F; --dim:#6E6F69; --wash:#EFE8DC; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--paper); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .wrap { max-width:820px; margin:0 auto; padding:40px 24px 80px; }
+  .kick { font:700 12px/1.4 ui-monospace,Menlo,Consolas,monospace; letter-spacing:.2em; color:var(--orange); text-transform:uppercase; }
+  h1 { font:900 clamp(34px,6vw,54px)/1.05 Georgia,serif; margin:10px 0 10px; }
+  h1 span { color:var(--orange); }
+  .sub { font-size:17px; max-width:62ch; }
+  .btn { display:inline-block; margin-top:16px; font:700 13px ui-monospace,Menlo,monospace; letter-spacing:.1em; background:var(--orange); color:#fff; border:0; padding:11px 18px; cursor:pointer; }
+  section { margin-top:34px; border-top:4px solid var(--ink); padding-top:14px; break-inside:avoid; }
+  h2 { font:900 26px/1.15 Georgia,serif; }
+  h2 small { display:block; font:700 12px/1.4 ui-monospace,Menlo,monospace; letter-spacing:.14em; color:var(--orange); margin-bottom:4px; }
+  p { margin:8px 0; }
+  .q { font-weight:700; margin-top:14px; }
+  .line { border-bottom:1.5px solid #9A9B95; height:34px; }
+  .lines2 .line { height:30px; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; }
+  th, td { border:1.5px solid var(--ink); padding:6px 8px; text-align:left; vertical-align:top; font-size:14px; }
+  th { background:var(--ink); color:#fff; font:700 11.5px ui-monospace,Menlo,monospace; letter-spacing:.1em; }
+  td { height:44px; }
+  .box { border:2px solid var(--ink); background:#fff; padding:12px 14px; margin-top:10px; }
+  .say { font:700 17px/1.4 Georgia,serif; }
+  .later { color:var(--dim); font-size:14px; margin-top:10px; }
+  code { font:13.5px ui-monospace,Menlo,monospace; background:var(--wash); padding:1px 5px; }
+  textarea { width:100%; font:16px/1.45 system-ui,-apple-system,sans-serif; border:1.5px solid #9A9B95; background:#fff; padding:8px 10px; margin-top:6px; resize:vertical; min-height:46px; border-radius:0; }
+  td textarea { border:0; margin:0; min-height:40px; padding:2px; background:transparent; }
+  td { height:auto; }
+  @media (max-width:560px) { th, td { font-size:13px; padding:5px; } }
+</style></head><body><div class="wrap">
+
+  <div class="kick">Build with Jose · the full day</div>
+  <h1>The day, <span>without a laptop.</span></h1>
+  <p class="sub">Laptop not working? You lose nothing. Open this page on your phone and do every block here, next to a partner who has Claude running. Your answers save on this phone as you type. At the end, one button copies all of them, ready to paste into Claude.</p>
+  <button class="btn" id="copy" type="button">COPY ALL MY ANSWERS</button> <span id="copied" class="later"></span>
+
+  <section>
+    <h2><small>10:27 · AIM</small>Where three things cross</h2>
+    <p class="q">What have you actually done? Skills, not job titles. Three of them.</p>
+    <div class="line"></div><div class="line"></div><div class="line"></div>
+    <p class="q">What would you still care about in month nine of a hard job?</p>
+    <div class="line"></div><div class="line"></div>
+    <p class="q">Five companies with a problem you have already solved. One line each: what problem?</p>
+    <table><tr><th style="width:34%">COMPANY</th><th>THE PROBLEM OF THEIRS I HAVE ALREADY SOLVED</th></tr>
+      <tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr></table>
+    <p class="later">Later, in Claude: <code>/setup</code> then <code>/aim</code>, and give it this list.</p>
+  </section>
+
+  <section>
+    <h2><small>11:10 · GET FOUND</small>The story you never wrote down</h2>
+    <p>The hardest project you ever ran. Do not polish. Write the way you would say it.</p>
+    <p class="q">What was the situation?</p><div class="line"></div><div class="line"></div>
+    <p class="q">What did you decide, that someone else would have decided differently?</p><div class="line"></div><div class="line"></div>
+    <p class="q">What changed because of it? A number only if it is real.</p><div class="line"></div><div class="line"></div>
+    <p class="q">Your headline: target role + specialty + top win + a number you can defend.</p><div class="line"></div><div class="line"></div>
+    <p class="q">Five real people whose posts you will read and comment on.</p>
+    <div class="lines2"><div class="line"></div><div class="line"></div><div class="line"></div></div>
+    <p class="later">Later: <code>/story-miner</code> and tell it this story. Then <code>/voice-and-tone</code>.</p>
+  </section>
+
+  <section>
+    <h2><small>1:10 · GET ANSWERED</small>Translate one line of your resume</h2>
+    <p class="q">Copy one line from your resume that only says a duty ("Responsible for...").</p><div class="line"></div><div class="line"></div>
+    <table><tr><th style="width:33%">SITUATION</th><th style="width:33%">WHAT I DECIDED</th><th>WHAT CHANGED</th></tr><tr><td style="height:90px"></td><td></td><td></td></tr></table>
+    <p class="q">The line again, now with what changed in it.</p><div class="line"></div><div class="line"></div>
+    <div class="box"><span class="say">Delete any line you cannot defend in an interview.</span></div>
+    <p class="later">Later: <code>/audit</code> then <code>/rewrite</code>.</p>
+  </section>
+
+  <section>
+    <h2><small>2:07 · CONNECT</small>Six real people</h2>
+    <p>No strangers. If you cannot write one true sentence about them, they wait.</p>
+    <table><tr><th style="width:24%">WHO</th><th>WHAT THEY CARE ABOUT, OR ARE WORKING ON</th><th style="width:22%">LAST TALKED</th></tr>
+      <tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table>
+    <p class="q">One message to one of them. Offer something. Do not ask for something.</p>
+    <div class="line"></div><div class="line"></div><div class="line"></div>
+    <div class="box"><span class="say">Would I be happy to receive this?</span></div>
+    <p class="later">Later: <code>/circle add</code> for each person.</p>
+  </section>
+
+  <section>
+    <h2><small>2:58 · INTERVIEWS</small>The interviewer is your user</h2>
+    <table><tr><th style="width:30%">ROUND</th><th>WHAT THEY WANT TO KNOW</th><th style="width:34%">THE STORY I TELL</th></tr>
+      <tr><td>HR screen</td><td>Are you real? Can we afford you?</td><td></td></tr>
+      <tr><td>Hiring manager</td><td>Can you solve my problem?</td><td></td></tr>
+      <tr><td>Team</td><td>Do we want to work with you?</td><td></td></tr>
+      <tr><td>Panel or case</td><td>How do you think under pressure?</td><td></td></tr>
+      <tr><td>Leadership</td><td>Do you see the bigger picture?</td><td></td></tr></table>
+    <div class="box"><p class="kick">Say this out loud to your partner, once</p><p class="say">"I want to give you a number that reflects the full scope of the role. Could you share the budgeted range first?"</p></div>
+    <p>If pressed: a researched range, never one number. Never say your true minimum.</p>
+    <p class="later">Later: <code>/prep Company, round, interviewer name</code>.</p>
+  </section>
+
+  <section>
+    <h2><small>3:40 · LAUNCH</small>The week</h2>
+    <p class="q">The one company I go after first. One, not five.</p><div class="line"></div>
+    <p class="q">The time I open my folder every morning.</p><div class="line"></div>
+    <p class="q">The one thing I will do before Monday.</p><div class="line"></div>
+    <p class="later">When your laptop works: do Step 1 and Step 2 on <b>joseplatero.com/build/start</b>. Then press <b>Copy all my answers</b> at the top, paste them into Claude, and say: <code>these are my notes from the course, use them as my answers</code>. Then type <code>/setup</code>. Everything you wrote here is the hard part.</p>
+  </section>
+
+<script>
+// Turn the blank lines and empty cells into boxes you can type in. Saved on this device only.
+(function () {
+  let n = 0;
+  const mk = (rows, label) => { const t = document.createElement('textarea'); t.rows = rows; t.dataset.k = 'bwj-paper-' + (n++); t.dataset.label = label || ''; return t; };
+  const labelFor = (el) => { let p = el.previousElementSibling; while (p && !p.classList.contains('q')) p = p.previousElementSibling; return p ? p.textContent : ''; };
+  document.querySelectorAll('.lines2').forEach(w => { const lines = w.querySelectorAll('.line'); const t = mk(lines.length + 1, labelFor(w)); w.replaceWith(t); });
+  let run = [];
+  const flush = () => { if (!run.length) return; const t = mk(run.length, labelFor(run[0])); run[0].replaceWith(t); run.slice(1).forEach(x => x.remove()); run = []; };
+  document.querySelectorAll('section').forEach(sec => { [...sec.children].forEach(c => { if (c.classList.contains('line')) run.push(c); else flush(); }); flush(); });
+  document.querySelectorAll('table').forEach(tb => { const heads = [...tb.querySelectorAll('th')].map(h => h.textContent);
+    tb.querySelectorAll('tr').forEach((tr, ri) => { [...tr.querySelectorAll('td')].forEach((td, ci) => { if (td.textContent.trim() === '') { const first = tr.querySelector('td'); const rowName = (first && first !== td && first.textContent.trim()) ? first.textContent.trim() + ', ' : 'row ' + ri + ', '; td.appendChild(mk(2, rowName + (heads[ci] || ''))); } }); }); });
+  const all = [...document.querySelectorAll('textarea')];
+  all.forEach(t => { t.value = localStorage.getItem(t.dataset.k) || ''; t.addEventListener('input', () => localStorage.setItem(t.dataset.k, t.value)); });
+  document.getElementById('copy').addEventListener('click', () => {
+    let out = 'My notes from the Build with Jose day (done without a laptop):\n';
+    document.querySelectorAll('section').forEach(sec => { const h = sec.querySelector('h2'); const parts = [];
+      sec.querySelectorAll('textarea').forEach(t => { if (t.value.trim()) parts.push('- ' + (t.dataset.label ? t.dataset.label.trim() + ' ' : '') + t.value.trim()); });
+      if (parts.length) out += '\n' + h.textContent.trim() + '\n' + parts.join('\n') + '\n'; });
+    const done = () => { document.getElementById('copied').textContent = 'Copied. Paste it into Claude.'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(out).then(done, () => prompt('Copy this:', out)); else prompt('Copy this:', out);
+  });
+})();
+</script>
+</div></body></html>
