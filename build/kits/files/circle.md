@@ -124,7 +124,7 @@ I owe: ...
 Next: 2026-08-25, send the target list.
 ```
 
-Leave out any line that is `unsure` or `none`, except `Next`: if there is no `Last touch` and nothing owed, write "Next: unsure. When did you last talk?" Then the one optional risk line, if any. Then ask at most two short questions, only about things that are missing and would make a future message better: what they care about, what was promised, whether they know the user is looking, which company they work at (when the role is known but the company is not). If the entry is already useful, ask nothing. Never ask for things the user would have to look up.
+Leave out any line that is `unsure` or `none`, except `Next`: if there is no `Last touch` and nothing owed, write "Next: unsure. When did you last talk?" Then the one optional risk line, if any. Before you ask, read `memory/target-list.md`, `memory/facts.md` and `memory/applications.md` for this person's name: if a file already says where they work or how the user knows them, use it and do not ask. Then ask at most two short questions, only about things that are missing and would make a future message better: what they care about, what was promised, whether they know the user is looking, which company they work at (when the role is known but the company is not). If the entry is already useful, ask nothing. Never ask for things the user would have to look up.
 
 If the person is already in the file, update their block instead of adding a second one, append a log line, and say "Updated" instead of "Added".
 

@@ -428,7 +428,7 @@ slide('ink', f'''{blk('1:10', 'Get Answered · build · 20 min')}
     </div>
   </div>
   <div class="stick" style="right:5vw; top:6vh; transform:rotate(-2deg)">FIX THE LINES THAT GET READ FIRST</div>
-  {sysmap('GET ANSWERED')}''', '"We are fixing the lines that get read first, not the whole page." /audit saves your resume exactly once; when it offers to "dig the way an interviewer would", say no today. /rewrite interviews you one question at a time and saves every answer as you go; it will not finish in the core and that is expected. At 1:28: "Type write it if you want to see your draft now." <b>1:22:</b> "Every line on screen should have an outcome. Duties mean you are not done."')
+  {sysmap('GET ANSWERED')}''', '"We are fixing the lines that get read first, not the whole page." /audit saves your resume exactly once; when it offers to "dig the way an interviewer would", say no today. /rewrite interviews you one question at a time and saves every answer as you go; it will not finish in the core and that is expected. <b>1:22:</b> "Type write it now. It writes from what you have answered, and you can keep answering after." That puts real lines on screen for the share. <b>1:26:</b> "Every rewritten line should say what changed. A line that only says a duty is not done."')
 
 slide('hot', f'''{blk('1:20', 'Get Answered · the rule')}
   <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
@@ -530,7 +530,7 @@ slide('ink', f'''{blk('2:58', 'Interviews · build · 16 min')}
     <p class="sub" style="margin-top:3vh; font-size:clamp(18px,1.9vw,30px)"><b class="mono" style="color:var(--orange)">3:00 · </b>while it works: pair up. Say your range answer <b>out loud</b>.</p>
   </div>
   <div class="stick" style="right:5vw; top:6vh; transform:rotate(-2deg)">NO INTERVIEW YET? COMPANY AND ROUND IS ENOUGH</div>
-  {sysmap('INTERVIEWS')}''', '<b>2:58:</b> everyone types /prep Company, hiring manager. No interview booked is fine: it builds a practice sheet. The first run takes about fourteen minutes, so do not wait for it. <b>3:00:</b> "/prep is running. Leave it. Pair up now." Pairs use the salary line from the previous slide, four minutes each. <b>3:08:</b> back to the laptop to read the sheet. The first time you say a number out loud should not be on a real call.')
+  {sysmap('INTERVIEWS')}''', '<b>2:58:</b> everyone types /prep Company, hiring manager. No interview booked is fine: it asks one question, then builds a practice sheet. About fourteen minutes, so answer the question and leave it. <b>3:00:</b> "Answered its question? Leave it running. Pair up now." Pairs use the salary line from the previous slide, four minutes each. <b>3:08:</b> back to the laptop to read the sheet. The first time you say a number out loud should not be on a real call.')
 
 # ------------------------------------------------------------------ LAUNCH
 slide('paper', f'''{blk('3:40', 'Launch · never cut')}

@@ -27,7 +27,7 @@ $ARGUMENTS
 
 ## Rules that are always on
 
-- **Show only what exists.** Every number and name on the page comes from a file in this folder. A kit they have not run shows as "Not started", with the command to start it. Never fill a gap, never round up, never describe work they did not do.
+- **Show only what exists.** Every number and name on the page comes from a file in this folder. A kit they have not run shows as "Not started", with the command to start it. "Not started" cards are only for the six pieces in the template (targets, resume, stories, voice, people, interviews). Kits for later (scout, pitch, offer, teaser video) get no card: they are in "Your commands". Never fill a gap, never round up, never describe work they did not do.
 - **No pay on the page.** Never a salary, a floor, an offer number, or a walk-away, even if a file has it.
 - **Nothing private on the page.** Read "Not in public" in `memory/profile.md`, the Private line in `memory/story-ledger.md`, and off-limits in `memory/voice/setup.md`. The page stays on their computer, but people screenshot things. Leave those names out. Do not list people from the warm circle by name: show the count only.
 - **Quiet search.** If any file says the search is quiet or confidential, the week plan has no posts and no comments, and the page says "Quiet search: nothing public" in the plan.
@@ -57,7 +57,7 @@ If almost nothing exists (no profile, no target list, no resume), say: "There is
 ## Step 2: two questions, one at a time
 
 1. **The first company.** Show their target list in rank order, numbered, and ask: "Which one company do you go after first? One, not five." If `memory/week-one.md` already names one, show it and ask "Still this one?" If there is no target list: "Which one company do you go after first?" and take their words.
-2. **The morning time.** "What time each morning will you open this folder and type /today? Pick a real time." If they will not pick, write "time not set".
+2. **The morning time.** "What time each morning will you open this folder and type /today? Pick a real time." If they will not pick, record `Morning time: not set` and never print those words as a time: the page heading becomes "Week one · every morning", and the closing line drops the time.
 
 ## Step 3: write `memory/week-one.md`
 
@@ -75,9 +75,11 @@ Written YYYY-MM-DD by /launch. First company: <name>. Morning time: <time>.
 
 The one real task per day, in this order. Skip any whose kit is not installed (check `.claude/commands/<kit>.md`, `.claude/agents/scout.md`, `.claude/skills/pitch/SKILL.md`) and say nothing about it:
 
-- **Day 1:** finish what today left open, named exactly: "/rewrite: finish it" if there is no rewrite yet, else "/tailor for <first company>: paste the posting link".
-- **Day 2:** "/tailor for <first company>" if day 1 was the rewrite, else "Send your <first company> application. You send it yourself."
-- **Day 3:** "Send your <first company> application. You send it yourself." if day 2 was the tailoring. Else "/story-miner: one voice note" if the ledger has fewer than 10 entries, else "/voice-and-tone post about <strongest unused entry>".
+- **Days 1 to 3: the application chain.** Take the steps that are still open, in this order, one per day:
+  1. "/rewrite: finish it", if there is no `YYYY-MM-DD-rewrite.md` yet.
+  2. "/tailor for <first company>: paste the posting link", if `memory/resume/` has no tailored file for that company.
+  3. "Send your <first company> application. You send it yourself.", unless `memory/applications.md` says it was sent.
+  If the chain is shorter than three days, fill the free days with: "/story-miner: one voice note" if the ledger has fewer than 10 entries, else "/voice-and-tone post about <strongest unused entry>".
 - **Day 4:** "/circle: add 4 people, then /circle draft one". If someone in the circle has a `Draft:` line, first: "Send or drop your draft to <first name only>."
 - **Day 5:** "/voice-and-tone: build your voice profile from five things you wrote" if there is no `memory/voice/voice-profile.md`. Else "/pitch for <first company>: start the page".
 - **Day 6:** "/voice-and-tone post about one ledger entry, then /story-miner gate".
@@ -155,7 +157,7 @@ In the folder root. Use this template exactly. Replace every `{{...}}`. Remove a
     <div class="card todo"><div class="l">{{PIECE}}</div><div class="n">Not started</div><p>Type <code>{{/command}}</code></p></div>
   </div>
 
-  <h2>Week one · every day at {{MORNING_TIME}}</h2>
+  <h2>Week one · {{"every day at <time>", or "every morning" if no time was set}}</h2>
   <div class="week">
     <!-- One .day per day in memory/week-one.md, same order, same words. -->
     <div class="day"><b>{{Weekday, Mon D}}</b>
@@ -197,7 +199,7 @@ Open the page (macOS `open my-job-os.html`, Windows `start my-job-os.html`, Linu
 Then say exactly three lines, nothing else:
 
 1. "Your system is on one page: my-job-os.html. It is open in your browser."
-2. "Tomorrow, <weekday> <date>, at <time>: open this folder and type /today."
+2. "Tomorrow, <weekday> <date>, at <time>: open this folder and type /today." With no time set: "Tomorrow, <weekday> <date>: open this folder and type /today."
 3. The honest line: "Today built the system. The job comes from running it."
 
 ## /launch refresh

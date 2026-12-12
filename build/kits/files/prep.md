@@ -80,6 +80,8 @@ Read memory first. Ask only for what is missing, one question at a time, never a
 | Earlier rounds | `memory/prep/` and `memory/debriefs/` files for this company | If none, this is the first round. Say "first round" on the sheet. |
 | What they are worried about | Ask directly, once: "What part of this round worries you most?" | If they say nothing, still write the honest gap. Everyone has one. |
 
+**A practice run** (nothing is booked, and they gave a company and a round): ask one question only, the worry, and then build without stopping. Do not ask who is in the room or when: use the "No name yet" path and write "not booked yet". Say at the start, in one line: "Practice sheet for <company>, <round>. One question, then I build it. It takes a few minutes; you can step away."
+
 ### Step 2: research, public and professional only
 
 Do this if web search is available. If it is not, say so in one line, mark the sheet NO RESEARCH, and work from the posting and the role alone.

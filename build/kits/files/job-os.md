@@ -249,7 +249,7 @@ Open with one line that sets the expectation: "First time running Aim. A few sho
 9. **Quiet search**: if the resume's most recent job has no end date, or they said they work there now: "Should this search stay quiet? I will not suggest anything public." If the resume and their answers show they are between jobs, do not ask; write `no (not employed now)`. If you cannot tell, ask it.
 10. **Salary floor** (optional): "Is there a yearly pay below which you would not take the job? A number and a currency. Skip is fine." Record the number they give, or `NOT ANSWERED`. Never suggest a number.
 11. **Already on your mind** (optional): "Any companies you already have in mind, or already applied to?" "None" is a fine answer.
-12. **Anything the profile left open.** If `memory/profile.md` marks something as unconfirmed (a title like CPO, a level, a city), ask it here, one question each. If they do not answer, record `NOT ANSWERED` and leave that title out of every role query.
+12. **Anything the profile left open.** If `memory/profile.md` marks something as unconfirmed (a title like CPO, a level, a city), ask it here, one question each. Not on the same day: if the profile's `Last updated` date is today, they were just asked and said they were not sure. Do not ask again today; treat it as `NOT ANSWERED`. If they do not answer, record `NOT ANSWERED` and leave that title out of every role query.
 
 Turn the answers into the three lists and show them back in five lines before researching: Good at (skill phrases), Cares about (2 to 4 domain phrases, for example "loyalty and rewards" or "money tools for small shops"), Never (the hard nos), Salary floor, Role and level. Ask: "Is this right before I go look at the market?" If every item came unchanged from `memory/profile.md` (the Setup kit already read it back to them), do not ask again: show it in one line ("Using your profile: <role>, <where>, <cares about>.") and start the research. Write these to the Profile block as soon as they confirm, so a stopped session never asks twice.
 
@@ -662,7 +662,7 @@ you when no brief appeared today. Build the habit first. Automate second.
 
 The Resume Audit. Read a resume the way a hiring manager reads one, then tell the truth about it, kindly.
 
-Input, in order of preference: a file path or pasted text in $ARGUMENTS; else the newest `memory/resume/YYYY-MM-DD-rewrite.md` (the current wording, if /rewrite has run), with its facts checked against `memory/resume/original.md`; else `memory/resume/original.md`; else ask for the resume, one line, and stop.
+Input, in order of preference: a file path or pasted text in $ARGUMENTS; else the newest `memory/resume/YYYY-MM-DD-rewrite.md` (the current wording, if /rewrite has run), with its facts checked against `memory/resume/original.md`; else `memory/resume/original.md`; else ask for the resume, one line, and stop. When you read `memory/resume/original.md`, look at its first line: if it names a PDF or DOCX source and that file still exists, the person's real resume is that file. Audit the saved text for the words, and run the PDF check below on the real file, because the saved copy was already repaired and no longer shows what a hiring system sees.
 
 $ARGUMENTS
 
@@ -2119,7 +2119,7 @@ $ARGUMENTS
 
 ## Rules that are always on
 
-- **Show only what exists.** Every number and name on the page comes from a file in this folder. A kit they have not run shows as "Not started", with the command to start it. Never fill a gap, never round up, never describe work they did not do.
+- **Show only what exists.** Every number and name on the page comes from a file in this folder. A kit they have not run shows as "Not started", with the command to start it. "Not started" cards are only for the six pieces in the template (targets, resume, stories, voice, people, interviews). Kits for later (scout, pitch, offer, teaser video) get no card: they are in "Your commands". Never fill a gap, never round up, never describe work they did not do.
 - **No pay on the page.** Never a salary, a floor, an offer number, or a walk-away, even if a file has it.
 - **Nothing private on the page.** Read "Not in public" in `memory/profile.md`, the Private line in `memory/story-ledger.md`, and off-limits in `memory/voice/setup.md`. The page stays on their computer, but people screenshot things. Leave those names out. Do not list people from the warm circle by name: show the count only.
 - **Quiet search.** If any file says the search is quiet or confidential, the week plan has no posts and no comments, and the page says "Quiet search: nothing public" in the plan.
@@ -2149,7 +2149,7 @@ If almost nothing exists (no profile, no target list, no resume), say: "There is
 ## Step 2: two questions, one at a time
 
 1. **The first company.** Show their target list in rank order, numbered, and ask: "Which one company do you go after first? One, not five." If `memory/week-one.md` already names one, show it and ask "Still this one?" If there is no target list: "Which one company do you go after first?" and take their words.
-2. **The morning time.** "What time each morning will you open this folder and type /today? Pick a real time." If they will not pick, write "time not set".
+2. **The morning time.** "What time each morning will you open this folder and type /today? Pick a real time." If they will not pick, record `Morning time: not set` and never print those words as a time: the page heading becomes "Week one · every morning", and the closing line drops the time.
 
 ## Step 3: write `memory/week-one.md`
 
@@ -2167,9 +2167,11 @@ Written YYYY-MM-DD by /launch. First company: <name>. Morning time: <time>.
 
 The one real task per day, in this order. Skip any whose kit is not installed (check `.claude/commands/<kit>.md`, `.claude/agents/scout.md`, `.claude/skills/pitch/SKILL.md`) and say nothing about it:
 
-- **Day 1:** finish what today left open, named exactly: "/rewrite: finish it" if there is no rewrite yet, else "/tailor for <first company>: paste the posting link".
-- **Day 2:** "/tailor for <first company>" if day 1 was the rewrite, else "Send your <first company> application. You send it yourself."
-- **Day 3:** "Send your <first company> application. You send it yourself." if day 2 was the tailoring. Else "/story-miner: one voice note" if the ledger has fewer than 10 entries, else "/voice-and-tone post about <strongest unused entry>".
+- **Days 1 to 3: the application chain.** Take the steps that are still open, in this order, one per day:
+  1. "/rewrite: finish it", if there is no `YYYY-MM-DD-rewrite.md` yet.
+  2. "/tailor for <first company>: paste the posting link", if `memory/resume/` has no tailored file for that company.
+  3. "Send your <first company> application. You send it yourself.", unless `memory/applications.md` says it was sent.
+  If the chain is shorter than three days, fill the free days with: "/story-miner: one voice note" if the ledger has fewer than 10 entries, else "/voice-and-tone post about <strongest unused entry>".
 - **Day 4:** "/circle: add 4 people, then /circle draft one". If someone in the circle has a `Draft:` line, first: "Send or drop your draft to <first name only>."
 - **Day 5:** "/voice-and-tone: build your voice profile from five things you wrote" if there is no `memory/voice/voice-profile.md`. Else "/pitch for <first company>: start the page".
 - **Day 6:** "/voice-and-tone post about one ledger entry, then /story-miner gate".
@@ -2247,7 +2249,7 @@ In the folder root. Use this template exactly. Replace every `{{...}}`. Remove a
     <div class="card todo"><div class="l">{{PIECE}}</div><div class="n">Not started</div><p>Type <code>{{/command}}</code></p></div>
   </div>
 
-  <h2>Week one · every day at {{MORNING_TIME}}</h2>
+  <h2>Week one · {{"every day at <time>", or "every morning" if no time was set}}</h2>
   <div class="week">
     <!-- One .day per day in memory/week-one.md, same order, same words. -->
     <div class="day"><b>{{Weekday, Mon D}}</b>
@@ -2289,7 +2291,7 @@ Open the page (macOS `open my-job-os.html`, Windows `start my-job-os.html`, Linu
 Then say exactly three lines, nothing else:
 
 1. "Your system is on one page: my-job-os.html. It is open in your browser."
-2. "Tomorrow, <weekday> <date>, at <time>: open this folder and type /today."
+2. "Tomorrow, <weekday> <date>, at <time>: open this folder and type /today." With no time set: "Tomorrow, <weekday> <date>: open this folder and type /today."
 3. The honest line: "Today built the system. The job comes from running it."
 
 ## /launch refresh
@@ -2369,7 +2371,7 @@ Collect every item that applies, then order them: Tier 1 first, then Tier 2, the
 - **Sent, then silence.** Newest line says applied or sent, more than 14 days ago, nothing since. This is a "Waiting on" line, not a move, unless the circle has someone at that company: then `/circle draft <name>` is a Tier 3 move.
 - **A debrief's next step.** A next step with a date or time frame that has passed and nothing since: a "Waiting on" line.
 
-**The week-one plan.** If `memory/week-one.md` has a section for today's date, its one real task (not the /today, scout or comment lines) is a Tier 2 item, worded as the plan words it, with "(your week-one plan)" after it. If a tier item already covers the same thing, show it once. If the plan was written today and its first day is tomorrow, add one line after the shape instead: "Week one starts tomorrow: <day 1's task>. First company: <name>."
+**The week-one plan.** If `memory/week-one.md` has a section for today's date, its one real task (not the /today, scout or comment lines) is the first Tier 2 item, ahead of the others in that tier, worded as the plan words it, with "(your week-one plan)" after it. If a tier item already covers the same thing, show it once. If the plan was written today and its first day is tomorrow, add one line after the shape instead: "Week one starts tomorrow: <day 1's task>. First company: <name>."
 
 **The public routine never counts as urgent.** Only if the search is not quiet and voice-and-tone is installed, and only in "Also today" or under "Nothing urgent today", never as the first move. Never suggest installing it from here:
 - `memory/voice/comment-list.md` names at least one person: "Comment on two posts from your list: paste a post and type `/voice-and-tone comment`."
@@ -3198,7 +3200,7 @@ I owe: ...
 Next: 2026-08-25, send the target list.
 ```
 
-Leave out any line that is `unsure` or `none`, except `Next`: if there is no `Last touch` and nothing owed, write "Next: unsure. When did you last talk?" Then the one optional risk line, if any. Then ask at most two short questions, only about things that are missing and would make a future message better: what they care about, what was promised, whether they know the user is looking, which company they work at (when the role is known but the company is not). If the entry is already useful, ask nothing. Never ask for things the user would have to look up.
+Leave out any line that is `unsure` or `none`, except `Next`: if there is no `Last touch` and nothing owed, write "Next: unsure. When did you last talk?" Then the one optional risk line, if any. Before you ask, read `memory/target-list.md`, `memory/facts.md` and `memory/applications.md` for this person's name: if a file already says where they work or how the user knows them, use it and do not ask. Then ask at most two short questions, only about things that are missing and would make a future message better: what they care about, what was promised, whether they know the user is looking, which company they work at (when the role is known but the company is not). If the entry is already useful, ask nothing. Never ask for things the user would have to look up.
 
 If the person is already in the file, update their block instead of adding a second one, append a log line, and say "Updated" instead of "Added".
 
@@ -3470,6 +3472,8 @@ Read memory first. Ask only for what is missing, one question at a time, never a
 | Date, time, length, format | The argument or conversation | If nothing says an interview is booked (no "interview booked" line, and they did not mention a date), do not ask: write "not booked yet" and build a practice sheet. Otherwise ask once. If the interviewer is in another time zone, write the time in both zones. If it is not booked yet, write "not booked yet" and build the sheet: everything except timing still works. |
 | Earlier rounds | `memory/prep/` and `memory/debriefs/` files for this company | If none, this is the first round. Say "first round" on the sheet. |
 | What they are worried about | Ask directly, once: "What part of this round worries you most?" | If they say nothing, still write the honest gap. Everyone has one. |
+
+**A practice run** (nothing is booked, and they gave a company and a round): ask one question only, the worry, and then build without stopping. Do not ask who is in the room or when: use the "No name yet" path and write "not booked yet". Say at the start, in one line: "Practice sheet for <company>, <round>. One question, then I build it. It takes a few minutes; you can step away."
 
 ### Step 2: research, public and professional only
 

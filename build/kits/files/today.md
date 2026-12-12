@@ -85,7 +85,7 @@ Collect every item that applies, then order them: Tier 1 first, then Tier 2, the
 - **Sent, then silence.** Newest line says applied or sent, more than 14 days ago, nothing since. This is a "Waiting on" line, not a move, unless the circle has someone at that company: then `/circle draft <name>` is a Tier 3 move.
 - **A debrief's next step.** A next step with a date or time frame that has passed and nothing since: a "Waiting on" line.
 
-**The week-one plan.** If `memory/week-one.md` has a section for today's date, its one real task (not the /today, scout or comment lines) is a Tier 2 item, worded as the plan words it, with "(your week-one plan)" after it. If a tier item already covers the same thing, show it once. If the plan was written today and its first day is tomorrow, add one line after the shape instead: "Week one starts tomorrow: <day 1's task>. First company: <name>."
+**The week-one plan.** If `memory/week-one.md` has a section for today's date, its one real task (not the /today, scout or comment lines) is the first Tier 2 item, ahead of the others in that tier, worded as the plan words it, with "(your week-one plan)" after it. If a tier item already covers the same thing, show it once. If the plan was written today and its first day is tomorrow, add one line after the shape instead: "Week one starts tomorrow: <day 1's task>. First company: <name>."
 
 **The public routine never counts as urgent.** Only if the search is not quiet and voice-and-tone is installed, and only in "Also today" or under "Nothing urgent today", never as the first move. Never suggest installing it from here:
 - `memory/voice/comment-list.md` names at least one person: "Comment on two posts from your list: paste a post and type `/voice-and-tone comment`."

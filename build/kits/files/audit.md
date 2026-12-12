@@ -17,7 +17,7 @@ KIT CONTENT BELOW THIS LINE -->
 
 The Resume Audit. Read a resume the way a hiring manager reads one, then tell the truth about it, kindly.
 
-Input, in order of preference: a file path or pasted text in $ARGUMENTS; else the newest `memory/resume/YYYY-MM-DD-rewrite.md` (the current wording, if /rewrite has run), with its facts checked against `memory/resume/original.md`; else `memory/resume/original.md`; else ask for the resume, one line, and stop.
+Input, in order of preference: a file path or pasted text in $ARGUMENTS; else the newest `memory/resume/YYYY-MM-DD-rewrite.md` (the current wording, if /rewrite has run), with its facts checked against `memory/resume/original.md`; else `memory/resume/original.md`; else ask for the resume, one line, and stop. When you read `memory/resume/original.md`, look at its first line: if it names a PDF or DOCX source and that file still exists, the person's real resume is that file. Audit the saved text for the words, and run the PDF check below on the real file, because the saved copy was already repaired and no longer shows what a hiring system sees.
 
 $ARGUMENTS
 
