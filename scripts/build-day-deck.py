@@ -156,7 +156,7 @@ slide('ink', f'''{blk('10:15', 'Welcome')}
     </div>
     <p class="sub dimtx" style="margin-top:3vh">Keep your hand up if you heard back from fewer than one in ten.</p>
   </div>''',
-      'Name the pain plainly. Say it as what you see in the people you meet, not as everyone\'s story. Then: <b>nothing is wrong with you.</b>')
+      'Hands are optional: say so. Name the pain plainly, as what you see in the people you meet, not as everyone\'s story. Then: <b>nothing is wrong with you.</b>')
 
 slide('paper', f'''{blk('10:15', 'Welcome')}
   <div class="pad" style="display:grid; grid-template-columns:1.1fr 1fr; gap:3vw; align-items:center">
@@ -181,7 +181,7 @@ slide('paper', f'''{blk('10:15', 'Welcome')}
     <div class="kick">The shape of the day</div>
     <h1 class="h-mid" style="margin:1.5vh 0 4vh">Five builds. <span class="o">Every time: teach, build, share.</span></h1>
     <div class="cards5">
-      <div class="card pop" style="transform:rotate(-1deg)"><div class="n">10:21</div><h3>Aim</h3><p>Who to go after, and why you.</p></div>
+      <div class="card pop" style="transform:rotate(-1deg)"><div class="n">10:23</div><h3>Aim</h3><p>Who to go after, and why you.</p></div>
       <div class="card pop" style="transform:rotate(.8deg)"><div class="n">11:00</div><h3>Get Found</h3><p>A voice and a profile that sound like you.</p></div>
       <div class="card pop" style="transform:rotate(-.6deg)"><div class="n">1:00</div><h3>Get Answered</h3><p>Your resume, translated. Never inflated.</p></div>
       <div class="card pop" style="transform:rotate(1deg)"><div class="n">2:00</div><h3>Connect</h3><p>People who know you before you need them.</p></div>
@@ -194,33 +194,27 @@ slide('paper', f'''{blk('10:15', 'Welcome')}
 slide('ink', f'''{blk('10:15', 'Welcome')}
   <div class="pad">
     <div class="kick">The rules of the room</div>
-    <h1 class="h-mid" style="margin:1.5vh 0 4vh">Four things, <span class="o">said once.</span></h1>
+    <h1 class="h-mid" style="margin:1.5vh 0 3vh">Five things, <span class="o">said once.</span></h1>
     <div class="bigl">
       <div class="pop"><span class="num">01</span><div><b>Stuck for five minutes? Hand up.</b><small>Being stuck quietly is the only way to waste today.</small></div></div>
       <div class="pop"><span class="num">02</span><div><b>Done today means started.</b><small>Every kit picks up where you left off. Nobody is behind.</small></div></div>
       <div class="pop"><span class="num">03</span><div><b>Today builds the system. The job comes from running it.</b><small>I will always be honest about that.</small></div></div>
       <div class="pop"><span class="num">04</span><div><b>Visas and immigration are not my area.</b><small>Ask a licensed professional. I will not pretend.</small></div></div>
+      <div class="pop"><span class="num">05</span><div><b>New block, new chat: type <span class="mono">/clear</span>.</b><small>Your work is saved in your folder, not in the chat. Short answers are fine. Hit a usage limit? Pair up, and pick it up tonight.</small></div></div>
     </div>
-  </div>''', 'Read them, do not explain them. The honesty line early means nobody feels sold to.')
+  </div>''', 'Read them, do not explain them. The honesty line early means nobody feels sold to. /clear at each block keeps Claude fast and saves their usage; the kits read everything from the folder. Answers can be short, dictated, or in their first language.')
 
 slide('paper', f'''{blk('10:15', 'Welcome')}
-  <div class="pad" style="display:grid; grid-template-columns:1fr 1fr; gap:4vw; align-items:center">
-    <div>
-      <div class="kick">Your data, your folder</div>
-      <h1 class="h-mid" style="margin:1.5vh 0 3vh">Everything stays <span class="o">yours.</span></h1>
-      <div class="facts" style="max-width:none">
-        <div><span>WHERE</span><div>Plain text files in <b>your</b> folder, on <b>your</b> laptop. Open them, read them, delete them.</div></div>
-        <div><span>CLAUDE</span><div>What you type goes to Claude to be worked on. That is how it answers.</div></div>
-        <div><span>PAY</span><div>Your salary floor and offer numbers stay out of the shared files.</div></div>
-        <div><span>SEND</span><div>Nothing is ever sent for you. The kits draft. You send.</div></div>
-      </div>
+  <div class="pad">
+    <div class="kick">What today is, honestly</div>
+    <h1 class="h-mid" style="margin:1.5vh 0 4vh">Finished today. Started today. <span class="o">Yours to run after.</span></h1>
+    <div class="cards3">
+      <div class="card pop" style="box-shadow:10px 10px 0 var(--orange)"><div class="n">FINISHED TODAY</div><p class="q">Your profile. Your target list. Your resume, audited. A headline. Your first prep sheet. Your week on real dates.</p></div>
+      <div class="card pop"><div class="n">STARTED TODAY</div><p class="q">Your resume rewrite. Your story ledger. Your warm circle. The kits pick up where you stop.</p></div>
+      <div class="card pop"><div class="n">AFTER TODAY</div><p class="q">Tailoring for each posting. The pitch page. Your voice profile and posts. The offer. All installed, all yours.</p></div>
     </div>
-    <div class="card" style="transform:rotate(1.5deg); text-align:center; padding:5vh 2vw">
-      <div class="n">ONE MORE</div>
-      <h3 style="font-size:clamp(26px,2.8vw,48px)">Photos?</h3>
-      <p class="q">Screens show your job search. I ask before any photo. Say no and nobody takes one.</p>
-    </div>
-  </div>''', 'One minute. Then ask the room about photos and respect any no.')
+    <p class="sub" style="margin-top:4.5vh">Your files stay on <b>your</b> laptop, in plain text. Your pay numbers stay private. Nothing is ever sent for you. <b>I ask before any photo.</b></p>
+  </div>''', 'This is the slide that keeps the promise honest. Say what is finished, what is started, and what is homework. Then the data line, and ask the room about photos; respect any no. Showing hands and typing a salary floor are both optional: say so.')
 
 slide('ink', f'''{blk('10:15', 'Welcome')}
   <div class="pad" style="display:grid; grid-template-columns:1fr 1.1fr; gap:4vw; align-items:center">
@@ -237,6 +231,7 @@ slide('ink', f'''{blk('10:15', 'Welcome')}
    <span class="c">├─</span> profile.md     <span class="c">who you are</span>
    <span class="c">├─</span> target-list.md <span class="c">who to go after</span>
    <span class="c">├─</span> resume/        <span class="c">every version</span>
+   <span class="c">├─</span> story-ledger.md <span class="c">your true stories</span>
    <span class="c">├─</span> facts.md       <span class="c">things you told it</span>
    <span class="c">├─</span> warm-circle.md <span class="c">people</span>
    <span class="c">├─</span> voice/         <span class="c">how you write</span>
@@ -244,11 +239,11 @@ slide('ink', f'''{blk('10:15', 'Welcome')}
   </div>''', 'Nobody installs a second brain. This folder is it. The kits fill it.')
 
 # ------------------------------------------------------------------ AIM
-divider('10:21', 'Aim', 'Aim is about <span class="o">fit,</span><br>never eligibility.',
+divider('10:23', 'Aim', 'Aim is about <span class="o">fit,</span><br>never eligibility.',
         'Eligibility: are you allowed to take the job. Fit: are the job and you right for each other. Only fit is in this room.',
-        'AIM', 'Six minutes of teaching. One idea. Draw nothing, the next slide has the circles.')
+        'AIM', 'Five minutes of teaching, three slides. One idea. The next slide has the circles.')
 
-slide('paper', f'''{blk('10:22', 'Aim · teach')}
+slide('paper', f'''{blk('10:24', 'Aim · teach')}
   <div class="pad" style="display:grid; grid-template-columns:1fr 1.05fr; gap:3vw; align-items:center">
     <div>
       <div class="kick">The target list</div>
@@ -273,7 +268,7 @@ slide('paper', f'''{blk('10:22', 'Aim · teach')}
   </div>
   {sysmap('AIM')}''', '<b>Expertise:</b> what you have actually done, not your title. <b>Interests:</b> what you will still care about in month nine of a hard job. <b>Market:</b> who is actually hiring for this, here, now.')
 
-slide('ink', f'''{blk('10:25', 'Aim · proof')}
+slide('ink', f'''{blk('10:27', 'Aim · proof')}
   <div class="pad">
     <div class="kick">Nobody starts from a blank screen</div>
     <h1 class="h-mid" style="margin-top:1.5vh; max-width:58vw">Where a target list <span class="o">ends up.</span></h1>
@@ -284,16 +279,16 @@ slide('ink', f'''{blk('10:25', 'Aim · proof')}
   <p style="position:absolute; right:5vw; top:12vh; max-width:26vw; font-family:Literata,serif; font-weight:700; font-size:clamp(17px,1.8vw,30px); line-height:1.25; text-align:right">One company. One role.<br>One page. Afternoon overflow.</p>
   {sysmap('AIM')}''', 'One minute. The point is not the pages. It is that the kit already exists. Click one if the wifi is good.')
 
-slide('ink', f'''{blk('10:27', 'Aim · build · 18 min')}
+slide('ink', f'''{blk('10:28', 'Aim · build · 32 min')}
   <div class="pad" style="display:flex; flex-direction:column; justify-content:center; align-items:center">
     {term('setup')}
     <p class="sub" style="margin-top:3vh; font-size:clamp(18px,1.9vw,30px)"><span class="mono hl">/setup resume.pdf</span> &nbsp;then&nbsp; <span class="mono hl">/aim</span> &nbsp;then <b>cut the list</b></p>
   </div>
   <div class="stick" style="right:5vw; top:6vh; transform:rotate(2.5deg)">BUILD · YOUR TARGET LIST</div>
   {sysmap('AIM')}''',
-      '"The kit already knows the format. You bring the truth about yourself." Setup asks once, then Aim researches who is hiring with links. <b>10:34:</b> "Everyone in /setup or past it? Hands up if not." <b>10:40:</b> "Research done? Cut, do not add." Aim has never been timed in a room: if most are still answering at 10:45, skip the share and use the overflow.')
+      '"The kit already knows the format. You bring the truth about yourself." Setup asks once, then Aim researches who is hiring with links. <b>10:38:</b> "Everyone in /setup or past it? Hands up if not." <b>10:50:</b> "Aim researching? Good. When it shows the list, cut, do not add." By the kits\' own numbers this takes about 30 minutes: setup ten to fifteen, aim about twenty. Anyone not done at 11:00 lets Aim finish while you teach; the share is the first three minutes of the next block.')
 
-slide('paper', f'''{blk('10:45', 'Aim · share')}
+slide('paper', f'''{blk('11:00', 'Aim · share · 3 min')}
   <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
     <div class="kick">Read one company and one line</div>
     <h1 class="h-mid" style="margin:1.5vh 0 5vh">The line is <span class="o">the whole lesson.</span></h1>
@@ -303,14 +298,14 @@ slide('paper', f'''{blk('10:45', 'Aim · share')}
     </div>
     <p class="sub" style="margin-top:5vh"><b>Done:</b> 5 to 10 companies in <span class="cmdl">memory/target-list.md</span>, each with one line of why. &nbsp;<b>Tonight:</b> say <span class="cmdl">scout</span> tomorrow morning.</p>
   </div>
-  {sysmap('AIM')}''', 'Table share first, then one volunteer. React to the one-line reason, not the company name. Overflow 10:50 to 11:00: more cutting, a second share, a short break.')
+  {sysmap('AIM')}''', 'Three minutes at 11:00, at tables: one company, one line. One volunteer to the room. React to the one-line reason, not the company name. Never cut a share to make room for a kit: the room is why they came.')
 
 # ------------------------------------------------------------------ GET FOUND
-divider('11:00', 'Get Found', 'Document your journey.<br><span class="o">Do not promote yourself.</span>',
+divider('11:03', 'Get Found', 'Document your journey.<br><span class="o">Do not promote yourself.</span>',
         'A public research notebook. It is easier to write about what you are learning than to claim you are an expert. It also works better.',
-        'GET FOUND', 'Ten minutes of teaching. This block is 75 minutes and ends at lunch.')
+        'GET FOUND', 'Seven minutes of teaching. Say it as a practitioner writing about the work, not a beginner on a journey: many in the room have ten years behind them.')
 
-slide('ink', f'''{blk('11:02', 'Get Found · the pipeline')}
+slide('ink', f'''{blk('11:04', 'Get Found · the pipeline')}
   <div class="pad">
     <div class="kick">You do not think up posts. You notice what already happened.</div>
     <h1 class="h-mid" style="margin:1.5vh 0 4vh">The content pipeline. <span class="o">Four steps, every week.</span></h1>
@@ -320,11 +315,11 @@ slide('ink', f'''{blk('11:02', 'Get Found · the pipeline')}
       <div class="card pop" style="transform:rotate(-.6deg)"><div class="n">03 · POST</div><h3>You</h3><p>From your own account, by your own hand. Nothing posts for you.</p></div>
       <div class="card pop" style="transform:rotate(1deg)"><div class="n">04 · FOLLOW UP</div><h3 class="mono" style="font-size:clamp(18px,1.7vw,28px)">/circle add</h3><p>Whoever replied worth knowing goes in your circle. That is where the job comes from.</p></div>
     </div>
-    <p class="sub" style="margin-top:4.5vh">I made 124 posts this way from my own record. <b>One a week is a strong pace.</b></p>
+    <p class="sub" style="margin-top:4.5vh">I made 124 posts this way from my own record. <b>One or two a week is a strong pace.</b></p>
   </div>
   {sysmap('GET FOUND')}''', 'This is the spine of the block. Capture, draft, post, follow up. Say: the best content you will ever post already happened to you; you just never wrote it down.')
 
-slide('paper', f'''{blk('11:02', 'Get Found · teach')}
+slide('paper', f'''{blk('11:06', 'Get Found · teach')}
   <div class="pad">
     <div class="kick">Three choices</div>
     <h1 class="h-mid" style="margin:1.5vh 0 4vh">One audience. One lane. <span class="o">Comments first.</span></h1>
@@ -335,26 +330,26 @@ slide('paper', f'''{blk('11:02', 'Get Found · teach')}
     </div>
     <p class="sub dimtx" style="margin-top:4.5vh">Blog posts quote multipliers for comments. LinkedIn does not publish them. The behaviour works on the humans reading.</p>
   </div>
-  {sysmap('GET FOUND')}''', 'Say the honest caveat once and refuse to quote a multiplier. Then: <b>save everything</b>. The ledger is one file, memory/ledger.md, where every mention and screenshot goes.')
+  {sysmap('GET FOUND')}''', 'Say the honest caveat once and refuse to quote a multiplier. Write comments yourself, by hand: an AI-written comment is easy to spot. The kit can check one, not write it for you. Then: <b>save everything</b>, every mention and screenshot of your work.')
 
-slide('paper', f'''{blk('11:10', 'Get Found · build · 26 min')}
+slide('paper', f'''{blk('11:10', 'Get Found · build · 30 min')}
   <div class="pad">
-    <div class="kick">Three sprints · I call the time</div>
-    <h1 class="h-mid" style="margin:1.5vh 0 4vh">Capture, then voice, <span class="o">then the headline.</span></h1>
+    <div class="kick">Two sprints · I call the time</div>
+    <h1 class="h-mid" style="margin:1.5vh 0 4vh">Capture your stories. <span class="o">Then the headline.</span></h1>
     <div class="cards3">
-      <div class="sprint pop" style="box-shadow:8px 8px 0 var(--orange)"><div class="tm">11:10 · 10 MIN</div><h3>Your stories</h3><p>Type <span class="cmdl">/story-miner</span>. Then talk, in chat, for ten minutes about the hardest project you ever ran. Do not write. Talk. It builds your ledger.</p></div>
-      <div class="sprint pop"><div class="tm">11:20 · 8 MIN</div><h3>Your voice</h3><p>Drop writing you did yourself into the folder: posts, emails, a cover letter. Type <span class="cmdl">/voice-and-tone</span>. It learns how you actually write.</p></div>
-      <div class="sprint pop"><div class="tm">11:28 · 8 MIN</div><h3>Your headline</h3><p>Role + specialty + top win + a number you can defend. Prompt on the next slide. If it does not sound like you, it is wrong.</p></div>
+      <div class="sprint pop" style="box-shadow:8px 8px 0 var(--orange)"><div class="tm">11:10 · 18 MIN</div><h3>Your stories</h3><p>Type <span class="cmdl">/story-miner</span>. Answer its questions, then tell it about the hardest project you ever ran. Type the way you talk. Five minutes of it is enough today.</p></div>
+      <div class="sprint pop"><div class="tm">11:28 · 12 MIN</div><h3>Your headline</h3><p>Role + specialty + top win + a number you can defend. The prompt is on the next slide. You edit it by hand. If it does not sound like you, it is wrong.</p></div>
+      <div class="sprint pop" style="border-style:dashed; box-shadow:none"><div class="tm">TONIGHT</div><h3>Your voice</h3><p><span class="cmdl">/voice-and-tone</span> needs five things you wrote yourself, about 1,000 words. I show it now. You run it at home, with your own writing next to you.</p></div>
     </div>
   </div>
-  {sysmap('GET FOUND')}''', 'Call the time at every change: <b>11:20</b> and <b>11:28</b>: "Sprint over, move on even if it is not perfect." Story miner first, because voice-and-tone drafts from its ledger. Nobody has timed these in a room: if the ledger runs long, let it, and cut the headline to the overflow.')
+  {sysmap('GET FOUND')}''', 'Call the time at <b>11:28</b>: "Stories saved? Move to the headline even if the ledger is short." Voice and tone is a two-minute demo here, not a build: its first run needs their own writing samples and that does not fit the room. Nobody has timed story-miner with a real student: if it runs long, let it, and the headline becomes homework.')
 
 slide('ink', f'''{blk('11:28', 'Get Found · the headline prompt')}
   <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
     <div class="kick">There is no headline kit. Type this.</div>
     <h1 class="h-mid" style="margin:1.5vh 0 4vh">Role, specialty, win, <span class="o">a number you can defend.</span></h1>
     <div class="board">Read <span class="o">memory/target-list.md</span>, my resume, <span class="o">memory/facts.md</span>
-and my voice profile. Write three LinkedIn headlines using:
+and my story ledger. Write three LinkedIn headlines using:
 target role + specialization + top win + a number I can defend.
 Use only facts from those files. No number I did not give you.
 Save the one I pick to <span class="o">memory/voice/headline.md</span>.</div>
@@ -367,7 +362,7 @@ slide('ink', f'''{blk('11:45', 'Get Found · overflow')}
       <div class="kick">Your first post, from your own ledger</div>
       <h1 class="h-mid" style="margin:1.5vh 0 3.5vh">One story. <span class="o">One post. Then the gate.</span></h1>
       <div class="steps3" style="max-width:none">
-        <div class="pop"><span class="n">1</span><div class="t"><span class="cmdl">/voice-and-tone post about</span> one ledger entry<small>Its strongest story, in your voice.</small></div></div>
+        <div class="pop"><span class="n">1</span><div class="t">Start <span class="cmdl">/voice-and-tone</span> if you brought writing<small>Then: post about one ledger entry, in your voice.</small></div></div>
         <div class="pop"><span class="n">2</span><div class="t"><span class="cmdl">/story-miner gate</span> on the draft<small>Every fact traced. Every line defensible. Nobody named who did not say yes.</small></div></div>
         <div class="pop"><span class="n">3</span><div class="t">Name 5 to 10 people whose posts you will comment on<small>Then comment first, every day.</small></div></div>
       </div>
@@ -375,7 +370,7 @@ slide('ink', f'''{blk('11:45', 'Get Found · overflow')}
     <div style="text-align:center">
       <video src="assets/never-wrote-back-teaser.mp4" autoplay muted loop playsinline style="width:min(26vw,44vh*0.8); border:3px solid var(--paper); box-shadow:12px 12px 0 rgba(0,0,0,.6)"></video>
       <p class="meta" style="margin-top:2vh; color:var(--orange); font-weight:700">ADVANCED · <span class="mono">/teaser-video</span></p>
-      <p class="meta dimtx" style="margin-top:.6vh">One story, 25 seconds, no sound needed.</p>
+      <p class="meta dimtx" style="margin-top:.6vh">One story, 20 to 25 seconds, no sound needed.</p>
     </div>
   </div>
   {sysmap('GET FOUND')}''', 'Whatever is unfinished at 12:15 becomes homework, said as such. The video is a demo, not a build: it needs Chrome and ffmpeg on their laptop and one or two a month is enough. Show it, say it came from one ledger entry, move on. Last two minutes before lunch: logistics, and look at one target-list person on LinkedIn.')
@@ -450,10 +445,10 @@ slide('paper', f'''{blk('1:36', 'Get Answered · overflow')}
     <div class="cards3">
       <div class="card pop"><div class="n">FIRST</div><h3>Finish /rewrite</h3><p>It makes the PDF itself at the end.</p></div>
       <div class="card pop" style="box-shadow:10px 10px 0 var(--orange)"><div class="n">THEN</div><h3><span class="mono" style="font-size:.8em">/tailor</span> + a link</h3><p>The single job you most want from this morning's list. Shaped for it. No new facts.</p></div>
-      <div class="card pop"><div class="n">IF THERE IS TIME</div><h3><span class="mono" style="font-size:.8em">/pitch</span></h3><p>The page for that company. Draft about 15 minutes. You are starting it, not finishing it.</p></div>
+      <div class="card pop"><div class="n">IF THERE IS TIME</div><h3><span class="mono" style="font-size:.8em">/pitch</span></h3><p>The page for that company. It stays on your laptop until you choose to share it. Best in a direct note to one person. You are starting it, not finishing it.</p></div>
     </div>
   </div>
-  {sysmap('GET ANSWERED')}''', 'This is the slowest hour of the day. Stand people up for 90 seconds before 2:00.')
+  {sysmap('GET ANSWERED')}''', 'This is the slowest hour of the day: stand people up for 90 seconds at 1:30, before the share. A pitch page suits a direct note to a person at a tech company; at a bank or in the public sector, the tailored resume alone is the safer move.')
 
 # ------------------------------------------------------------------ CONNECT
 divider('2:00', 'Connect', 'Most people only reach out<br>when they need something.<br><span class="o">That is why it does not work.</span>',
@@ -500,7 +495,7 @@ slide('paper', f'''{blk('2:52', 'Interviews · the loop')}
     <div class="kick">One line each · move fast</div>
     <h1 class="h-mid" style="margin:1.5vh 0 4vh">Five rooms. <span class="o">Five different questions.</span></h1>
     <div class="cards5">
-      <div class="card pop"><div class="n">HR SCREEN</div><p class="q">Are you real? Can we afford you?</p></div>
+      <div class="card pop"><div class="n">HR SCREEN</div><p class="q">Are you real? Can you work here? Can we afford you?</p></div>
       <div class="card pop" style="box-shadow:10px 10px 0 var(--orange)"><div class="n">HIRING MANAGER</div><p class="q">Can you solve my problem?</p></div>
       <div class="card pop"><div class="n">TEAM ROUND</div><p class="q">Do we want to work with you?</p></div>
       <div class="card pop"><div class="n">PANEL OR CASE</div><p class="q">How do you think under pressure?</p></div>
@@ -508,7 +503,7 @@ slide('paper', f'''{blk('2:52', 'Interviews · the loop')}
     </div>
     <p class="sub" style="margin-top:4.5vh">Hiring manager: learn their pain first, then show you solved it. Case: structure out loud, decide, say why.</p>
   </div>
-  {sysmap('INTERVIEWS')}''', 'Four minutes here, four on money.')
+  {sysmap('INTERVIEWS')}''', 'Four minutes here, four on money. On "can you work here": have your one true sentence ready before the call. I give no advice on status; a licensed professional does.')
 
 slide('ink', f'''{blk('2:54', 'Interviews · the money')}
   <div class="pad" style="display:grid; grid-template-columns:1.1fr 1fr; gap:4vw; align-items:center">
@@ -516,18 +511,18 @@ slide('ink', f'''{blk('2:54', 'Interviews · the money')}
       <div class="kick">Where people quietly lose the most</div>
       <h1 class="h-mid" style="margin:1.5vh 0 3vh">The HR screen is not where you anchor. <span class="o">It is where you get their range.</span></h1>
       <div class="facts" style="max-width:none">
-        <div><span>01</span><div>Look for a posted range first. Arrive informed.</div></div>
-        <div><span>02</span><div>If pressed, a researched <b>range</b>, never one number.</div></div>
+        <div><span>01</span><div>Read the posted range first, if there is one. Place yourself in it.</div></div>
+        <div><span>02</span><div>No posted range? Ask for theirs first. If pressed, a researched <b>range</b>, never one number.</div></div>
         <div><span>03</span><div>Your real target near the bottom of the range you say.</div></div>
         <div><span>04</span><div><b>Never say your true minimum.</b> It becomes your ceiling.</div></div>
       </div>
     </div>
     <div class="card" style="transform:rotate(1.4deg)">
-      <div class="n">SAY THIS ONCE</div>
+      <div class="n">WHEN NO RANGE IS POSTED</div>
       <p class="q" style="font-size:clamp(18px,1.9vw,32px)">"I want to give you a number that reflects the full scope of the role. Could you share the budgeted range first?"</p>
     </div>
   </div>
-  {sysmap('INTERVIEWS')}''', 'To anchor means to say the first number. Both failures are real: too high and you are screened out, too low and you negotiated against yourself. Say where this comes from: you have set these ranges and watched people leave money on the table.')
+  {sysmap('INTERVIEWS')}''', 'To anchor means to say the first number. Both failures are real: too high and you are screened out, too low and you negotiated against yourself. Say where this comes from: you have set these ranges and watched people leave money on the table. Many Ontario postings now show a pay range; I could not confirm the exact rule tonight, so check it before you quote the law.')
 
 slide('ink', f'''{blk('2:58', 'Interviews · build · 16 min')}
   <div class="pad" style="display:flex; flex-direction:column; justify-content:center; align-items:center">
