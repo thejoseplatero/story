@@ -193,7 +193,7 @@ Read `memory/target-list.md`, the profile, and the newest file in `memory/briefs
 Then:
 
 1. Recheck the market for every company on the list: one search or fetch each for matching open roles. Update Evidence and Market with today's date. Anything older than four weeks gets rechecked, never carried forward as current.
-2. Ask any open question the list or profile still flags as unconfirmed, one at a time.
+2. Ask any open question the list or profile still flags as unconfirmed, one at a time. Not on the same day: if the profile's `Last updated` or the list's `Updated` date is today, they were just asked. Treat open items as `NOT ANSWERED` and do not ask again today. Never re-ask anything a file already answers (hard nos, deadline, where a person works).
 3. If the old list has no scores, its order is the person's own ranking. Keep it. Show the scores you would give and ask for Pull; never reorder their list by your scores alone.
 4. Propose changes, never make them silently: moves up or down with the reason, cuts with the reason, and up to three new candidates found the same way as a first run. Each new one shown in the candidate block shape.
 5. Apply only what they approve. Facts you rechecked (Evidence, Market, Careers marks) and a format update apply on their own. Any cut, add, or move they did not answer goes under a `## Proposed, waiting for you` heading at the end of the list, one line each with the reason, and stays there until they answer.

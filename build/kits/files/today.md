@@ -54,7 +54,7 @@ Skip any file that does not exist. A missing file is information, not an error.
 - `memory/warm-circle.md`: each person's `Next:` line and `I owe:` line.
 - `memory/week-one.md`, if /launch wrote one: the first company, and today's line in the plan.
 - `memory/story-ledger.md` (how many entries, how many not yet used), `memory/voice/comment-list.md` (does it name at least one person?) and `memory/voice/drafts/` (the newest draft whose status says posted, and the date on that status line; the file name date is the draft date, not the post date).
-- Which kits are installed: `.claude/commands/<kit>.md` for setup, aim, audit, rewrite, tailor, story-miner, voice-and-tone, teaser-video, circle, prep, offer, launch and today; `.claude/agents/scout.md` for scout; `.claude/skills/pitch/SKILL.md` for pitch.
+- Which kits are installed: `.claude/commands/<kit>.md` for setup, aim, audit, rewrite, tailor, story-miner, brand, voice-and-tone, teaser-video, circle, prep, offer, launch and today; `.claude/agents/scout.md` for scout; `.claude/skills/pitch/SKILL.md` for pitch.
 
 ## Before the tiers: two stops
 
@@ -73,7 +73,7 @@ Collect every item that applies, then order them: Tier 1 first, then Tier 2, the
 **Tier 2: ready, and only waiting on the person.**
 - **An open offer with no reply-by date**, or one more than 3 days away. Move: `/offer`, and say in one line that the first step is to get the terms and the date in writing.
 - **A likely next interview.** A debrief's next step with a time frame ("in about a week"): count it from the debrief's date as an `about` date. If that date is within the next 7 days and there is no prep sheet for that company's next round, move: `/prep <Company>, <the round the debrief names>`.
-- **Built or tailored, not sent.** A pitch page or a tailored resume for a role, and the newest line for that role says not sent or not applied, or there is no line at all. An applications.md line that names a built page is enough; the page folder may sit outside `memory/`. A tailored resume is `memory/resume/YYYY-MM-DD-<company>.md` (never `-rewrite`); find its role in the file's own heading or in `memory/postings/` with the same date and company. Move: "Send your <Company> application: <the files>. You send it yourself. Then tell /tailor or /pitch it is sent, so it is logged." Most recent first.
+- **Built or tailored, not sent.** If `memory/week-one.md` still has an open step of the application chain dated today or earlier (rewrite or tailor) before its send step, the plan's step is the move instead, and the send waits for its own day. Otherwise: a pitch page or a tailored resume for a role, and the newest line for that role says not sent or not applied, or there is no line at all. An applications.md line that names a built page is enough; the page folder may sit outside `memory/`. A tailored resume is `memory/resume/YYYY-MM-DD-<company>.md` (never `-rewrite`); find its role in the file's own heading or in `memory/postings/` with the same date and company. Move: "Send your <Company> application: <the files>. You send it yourself. Then tell /tailor or /pitch it is sent, so it is logged." Most recent first.
 - **A new role nobody acted on.** The newest brief marks a role NEW and applications.md has no line for that company and role. Move: `/tailor <posting link>`, then `/pitch` if they really want it. Name the company, the role, and the link from the brief.
 - **A message drafted, not sent.** A person in the circle with a `Draft:` line. Move: "Send your message to <name>, or drop it. You drafted it on <date>. When it is out, tell /circle it is sent." Never suggest drafting again for someone who has a Draft line.
 - **Someone is owed something.** A person whose `I owe:` is not `nothing` and who has no `Draft:` line. Move: `/circle draft <name>`, with what is owed.
@@ -89,7 +89,7 @@ Collect every item that applies, then order them: Tier 1 first, then Tier 2, the
 
 **The public routine never counts as urgent.** Only if the search is not quiet and voice-and-tone is installed, and only in "Also today" or under "Nothing urgent today", never as the first move. Never suggest installing it from here:
 - `memory/voice/comment-list.md` names at least one person: "Comment on two posts from your list: paste a post and type `/voice-and-tone comment`."
-- No post marked posted in the last 4 days: "A post is due this week: `/voice-and-tone ideas`." If story-miner is installed and `memory/story-ledger.md` is missing or has fewer than 5 entries, say instead: "Fill your story ledger first: `/story-miner`."
+- No post marked posted in the last 4 days: "A post is due this week: `/voice-and-tone ideas`." If `memory/brand.md` lists Posting days, say it on those days only: "Today is a posting day: `/voice-and-tone ideas`." If story-miner is installed and `memory/story-ledger.md` is missing or has fewer than 5 entries, say instead: "Fill your story ledger first: `/story-miner`."
 - The comment list is missing or empty: "/voice-and-tone can build your comment list." Only if nothing else fills "Also today".
 
 A move that needs a kit the person has not installed: give the move, then "That needs the <Kit> kit: joseplatero.com/build/start." One line.

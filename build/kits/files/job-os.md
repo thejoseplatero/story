@@ -1,12 +1,12 @@
 <!-- INSTALL INSTRUCTIONS FOR CLAUDE
 The person giving you this file wants the whole job-search system installed:
-all sixteen Build with Jose kits at once. Do it for them, do not make them
+all seventeen Build with Jose kits at once. Do it for them, do not make them
 create files by hand.
 
 1. Use the folder you are open in. If it looks like a system folder or home
    directory, ask once for where their job-search folder should live, create it,
    and work there.
-2. This file holds 18 files, each between a line
+2. This file holds 19 files, each between a line
    <<<JOBOS FILE: path>>> and a line <<<JOBOS END>>>. Do NOT retype them: they
    are long and must be copied exactly. Copy them with one shell command. Run
    this from the job-search folder, with THIS file's path in place of BUNDLE
@@ -22,7 +22,7 @@ create files by hand.
    write the lines strictly between the two marker lines to the path, creating
    directories. Overwrite older copies of the same files. Never write anything
    outside the folder.
-3. Check: these 18 files exist and none is empty:
+3. Check: these 19 files exist and none is empty:
    .claude/commands/setup.md
    .claude/commands/aim.md
    .claude/agents/scout.md
@@ -36,13 +36,14 @@ create files by hand.
    .claude/commands/launch.md
    .claude/commands/today.md
    .claude/commands/story-miner.md
+   .claude/commands/brand.md
    .claude/commands/voice-and-tone.md
    .claude/commands/teaser-video.md
    .claude/commands/circle.md
    .claude/commands/prep.md
    .claude/commands/offer.md
    If any is missing or empty, fix it before you confirm.
-4. Confirm in one line: "Installed: all sixteen kits." Then tell them the one
+4. Confirm in one line: "Installed: all seventeen kits." Then tell them the one
    thing to try first: /setup and give it your resume file. If the new commands
    do not show when they type /, tell them to type /reload-skills, or close this
    session and start a new one in the same folder. They can delete job-os.md
@@ -377,7 +378,7 @@ Read `memory/target-list.md`, the profile, and the newest file in `memory/briefs
 Then:
 
 1. Recheck the market for every company on the list: one search or fetch each for matching open roles. Update Evidence and Market with today's date. Anything older than four weeks gets rechecked, never carried forward as current.
-2. Ask any open question the list or profile still flags as unconfirmed, one at a time.
+2. Ask any open question the list or profile still flags as unconfirmed, one at a time. Not on the same day: if the profile's `Last updated` or the list's `Updated` date is today, they were just asked. Treat open items as `NOT ANSWERED` and do not ask again today. Never re-ask anything a file already answers (hard nos, deadline, where a person works).
 3. If the old list has no scores, its order is the person's own ranking. Keep it. Show the scores you would give and ask for Pull; never reorder their list by your scores alone.
 4. Propose changes, never make them silently: moves up or down with the reason, cuts with the reason, and up to three new candidates found the same way as a first run. Each new one shown in the candidate block shape.
 5. Apply only what they approve. Facts you rechecked (Evidence, Market, Careers marks) and a format update apply on their own. Any cut, add, or move they did not answer goes under a `## Proposed, waiting for you` heading at the end of the list, one line each with the reason, and stays there until they answer.
@@ -2169,10 +2170,10 @@ The one real task per day, in this order. Skip any whose kit is not installed (c
 
 - **Days 1 to 3: the application chain.** Take the steps that are still open, in this order, one per day:
   1. "/rewrite: finish it", if there is no `YYYY-MM-DD-rewrite.md` yet.
-  2. "/tailor for <first company>: paste the posting link", if `memory/resume/` has no tailored file for that company.
+  2. "/tailor for <first company>: paste the posting link", if `memory/resume/` has no tailored file for that company, or the newest tailored file is older than the newest rewrite (the rewrite replaces what it was made from).
   3. "Send your <first company> application. You send it yourself.", unless `memory/applications.md` says it was sent.
   If the chain is shorter than three days, fill the free days with: "/story-miner: one voice note" if the ledger has fewer than 10 entries, else "/voice-and-tone post about <strongest unused entry>".
-- **Day 4:** "/circle: add 4 people, then /circle draft one". If someone in the circle has a `Draft:` line, first: "Send or drop your draft to <first name only>."
+- **Day 4:** "/circle: add 4 people, then /circle draft one". If someone in the circle has a `Draft:` line, first: "Send or drop the message you drafted in /circle." Never a name: this line goes on the page.
 - **Day 5:** "/voice-and-tone: build your voice profile from five things you wrote" if there is no `memory/voice/voice-profile.md`. Else "/pitch for <first company>: start the page".
 - **Day 6:** "/voice-and-tone post about one ledger entry, then /story-miner gate".
 - **Day 7:** "/today week, then /launch refresh. Decide the second company."
@@ -2183,7 +2184,7 @@ Do not add tasks that are not on this list. A week that can be done beats a week
 
 ## Step 4: write `my-job-os.html`
 
-In the folder root. Use this template exactly. Replace every `{{...}}`. Remove a whole `<li>` or block when its content does not exist, except in "What you built", where a missing piece becomes a `todo` row. Escape `<`, `>` and `&` in their text.
+In the folder root. Use this template exactly. Replace every `{{...}}`. Colors: if `memory/brand.md` exists and its Look uses a light background, use its Background, Words and Accent; for a dark background, keep the defaults (the page is built for a light ground) and use only its Accent. Fonts stay as in the template so the page always renders. Remove a whole `<li>` or block when its content does not exist, except in "What you built", where a missing piece becomes a `todo` row. Escape `<`, `>` and `&` in their text.
 
 ```html
 <!doctype html>
@@ -2192,7 +2193,7 @@ In the folder root. Use this template exactly. Replace every `{{...}}`. Remove a
 <meta name="robots" content="noindex, nofollow">
 <title>{{NAME}} · My Job OS</title>
 <style>
-  :root { --paper:#FBF6EF; --ink:#171816; --orange:#E8502F; --dim:#6E6F69; --wash:#EFE8DC; }
+  :root { --paper:{{BACKGROUND or #FBF6EF}}; --ink:{{WORDS or #171816}}; --orange:{{ACCENT or #E8502F}}; --dim:#6E6F69; --wash:#EFE8DC; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { background:radial-gradient(rgba(232,80,47,.10) 1.2px, transparent 1.2px) 0 0/26px 26px, var(--paper);
          color:var(--ink); font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
@@ -2280,7 +2281,7 @@ In the folder root. Use this template exactly. Replace every `{{...}}`. Remove a
 </body></html>
 ```
 
-The command lines for "Your commands", only for installed kits: `/today` every morning: the one thing to do · `scout` the morning check on your list · `/aim` change your target list · `/audit` and `/rewrite` your resume · `/tailor` one resume for one posting · `/pitch` a page for one company · `/story-miner` fill your story ledger · `/voice-and-tone` draft a post or a comment · `/circle` people, and who is due · `/prep` before an interview, and the debrief after · `/offer` when the offer lands · `/launch refresh` rebuild this page.
+The command lines for "Your commands", only for installed kits: `/today` every morning: the one thing to do · `scout` the morning check on your list · `/aim` change your target list · `/audit` and `/rewrite` your resume · `/tailor` one resume for one posting · `/pitch` a page for one company · `/story-miner` fill your story ledger · `/voice-and-tone` draft a post or a comment · `/circle` people, and who is due · `/prep` before an interview, and the debrief after · `/offer` when the offer lands · `/brand` change how your posts look and run · `/launch refresh` rebuild this page.
 
 Before you finish, read the HTML back once and check: no `{{` left, no pay number, no name from the private lists, every count matches its file, every date is real.
 
@@ -2340,7 +2341,7 @@ Skip any file that does not exist. A missing file is information, not an error.
 - `memory/warm-circle.md`: each person's `Next:` line and `I owe:` line.
 - `memory/week-one.md`, if /launch wrote one: the first company, and today's line in the plan.
 - `memory/story-ledger.md` (how many entries, how many not yet used), `memory/voice/comment-list.md` (does it name at least one person?) and `memory/voice/drafts/` (the newest draft whose status says posted, and the date on that status line; the file name date is the draft date, not the post date).
-- Which kits are installed: `.claude/commands/<kit>.md` for setup, aim, audit, rewrite, tailor, story-miner, voice-and-tone, teaser-video, circle, prep, offer, launch and today; `.claude/agents/scout.md` for scout; `.claude/skills/pitch/SKILL.md` for pitch.
+- Which kits are installed: `.claude/commands/<kit>.md` for setup, aim, audit, rewrite, tailor, story-miner, brand, voice-and-tone, teaser-video, circle, prep, offer, launch and today; `.claude/agents/scout.md` for scout; `.claude/skills/pitch/SKILL.md` for pitch.
 
 ## Before the tiers: two stops
 
@@ -2359,7 +2360,7 @@ Collect every item that applies, then order them: Tier 1 first, then Tier 2, the
 **Tier 2: ready, and only waiting on the person.**
 - **An open offer with no reply-by date**, or one more than 3 days away. Move: `/offer`, and say in one line that the first step is to get the terms and the date in writing.
 - **A likely next interview.** A debrief's next step with a time frame ("in about a week"): count it from the debrief's date as an `about` date. If that date is within the next 7 days and there is no prep sheet for that company's next round, move: `/prep <Company>, <the round the debrief names>`.
-- **Built or tailored, not sent.** A pitch page or a tailored resume for a role, and the newest line for that role says not sent or not applied, or there is no line at all. An applications.md line that names a built page is enough; the page folder may sit outside `memory/`. A tailored resume is `memory/resume/YYYY-MM-DD-<company>.md` (never `-rewrite`); find its role in the file's own heading or in `memory/postings/` with the same date and company. Move: "Send your <Company> application: <the files>. You send it yourself. Then tell /tailor or /pitch it is sent, so it is logged." Most recent first.
+- **Built or tailored, not sent.** If `memory/week-one.md` still has an open step of the application chain dated today or earlier (rewrite or tailor) before its send step, the plan's step is the move instead, and the send waits for its own day. Otherwise: a pitch page or a tailored resume for a role, and the newest line for that role says not sent or not applied, or there is no line at all. An applications.md line that names a built page is enough; the page folder may sit outside `memory/`. A tailored resume is `memory/resume/YYYY-MM-DD-<company>.md` (never `-rewrite`); find its role in the file's own heading or in `memory/postings/` with the same date and company. Move: "Send your <Company> application: <the files>. You send it yourself. Then tell /tailor or /pitch it is sent, so it is logged." Most recent first.
 - **A new role nobody acted on.** The newest brief marks a role NEW and applications.md has no line for that company and role. Move: `/tailor <posting link>`, then `/pitch` if they really want it. Name the company, the role, and the link from the brief.
 - **A message drafted, not sent.** A person in the circle with a `Draft:` line. Move: "Send your message to <name>, or drop it. You drafted it on <date>. When it is out, tell /circle it is sent." Never suggest drafting again for someone who has a Draft line.
 - **Someone is owed something.** A person whose `I owe:` is not `nothing` and who has no `Draft:` line. Move: `/circle draft <name>`, with what is owed.
@@ -2375,7 +2376,7 @@ Collect every item that applies, then order them: Tier 1 first, then Tier 2, the
 
 **The public routine never counts as urgent.** Only if the search is not quiet and voice-and-tone is installed, and only in "Also today" or under "Nothing urgent today", never as the first move. Never suggest installing it from here:
 - `memory/voice/comment-list.md` names at least one person: "Comment on two posts from your list: paste a post and type `/voice-and-tone comment`."
-- No post marked posted in the last 4 days: "A post is due this week: `/voice-and-tone ideas`." If story-miner is installed and `memory/story-ledger.md` is missing or has fewer than 5 entries, say instead: "Fill your story ledger first: `/story-miner`."
+- No post marked posted in the last 4 days: "A post is due this week: `/voice-and-tone ideas`." If `memory/brand.md` lists Posting days, say it on those days only: "Today is a posting day: `/voice-and-tone ideas`." If story-miner is installed and `memory/story-ledger.md` is missing or has fewer than 5 entries, say instead: "Fill your story ledger first: `/story-miner`."
 - The comment list is missing or empty: "/voice-and-tone can build your comment list." Only if nothing else fills "Also today".
 
 A move that needs a kit the person has not installed: give the move, then "That needs the <Kit> kit: joseplatero.com/build/start." One line.
@@ -2593,6 +2594,98 @@ Then: "Post it yourself, from your own account. When it is up, tell /voice-and-t
 Some weeks nothing is worth posting. Saying nothing is a valid week. The ledger will still be there.
 <<<JOBOS END>>>
 
+<<<JOBOS FILE: .claude/commands/brand.md>>>
+---
+description: Make your content pipeline yours. Sets your colors, fonts, name, sign-off and link, plus how your pipeline runs (which formats, which days, which language). Shows a live preview of a post, a carousel slide and a video frame in your look. Change anything later with one sentence.
+argument-hint: (nothing) | defaults | a link to your site or a screenshot | change <what> | preview
+---
+
+Brand. One file, `memory/brand.md`, that every visual and every content kit reads: carousels and teaser videos use its look, `/launch` uses its colors on the person's page, and Voice and tone and `/today` use its pipeline settings. One short interview, then a preview page they can open, and every choice can be changed in one sentence.
+
+Text after /brand, if any:
+
+$ARGUMENTS
+
+## Rules that are always on
+
+- **Every question has a default.** Saying "default", "skip" or "not sure" is always fine and never blocks anything. Nobody should spend more than five minutes here.
+- **One question at a time.** Short, plain English. No em dashes. No design jargon: say "the color of the big words", not "foreground".
+- **Show, do not describe.** After any change, rebuild the preview page and say "Open brand-preview.html to see it." Never ask them to imagine a color.
+- **Readable first.** Check contrast whenever colors change: text on background must be easy to read on a phone in sunlight (a contrast ratio of at least 4.5 to 1). If a choice fails, say so in one line, show the nearest readable version, and let them choose.
+- **Their link only.** The link on visuals must be theirs: a LinkedIn profile, a site, a newsletter. If they have none, visuals end with their name and sign-off only.
+- **Nothing private.** Read Not in public in `memory/profile.md` and the Private line in `memory/story-ledger.md`. None of those names go in a label or sign-off.
+- **This kit changes only `memory/brand.md` and `brand-preview.html`.** Nothing is posted.
+
+## Route by what they asked
+
+- **"defaults"**: write the default brand below with their name filled in from `memory/profile.md` or the resume, build the preview, and say: "Clean defaults are set. Open brand-preview.html. Say /brand change <anything> to make it yours."
+- **A link or a screenshot**: read it. From a site, take the background, text and accent colors and the heading font from its styles; from a screenshot, read the three main colors. Show them as a starting point, then ask only the questions those did not answer.
+- **"change" plus anything** ("change the accent to teal", "bigger headline font", "post on Tuesdays and Thursdays", "add French"): change just that, check contrast, rebuild the preview, confirm in one line.
+- **"preview"**: rebuild the preview page only.
+- **Empty**: if `memory/brand.md` exists, show it in eight lines and ask "What do you want to change?". If it does not exist, run the interview.
+
+## The interview
+
+Open with one line: "Five quick choices for how your posts look and run. Every one has a default; say default any time."
+
+1. **A starting point.** "Do you already have a look you like? A personal site, a portfolio, your LinkedIn banner. Paste a link or a screenshot, or say no." Use what they give, as above.
+2. **Colors.** "Pick a look: Ink (dark background, warm white words, one orange accent), Paper (light background, near black words, one accent), or Bold (one strong background color, white words). Or give me your own three colors, in words or codes." Defaults: Ink `#171816` / `#FBF6EF` / accent `#E8502F`; Paper `#FBF6EF` / `#171816` / accent `#E8502F`; Bold `#1F3A5F` / `#FFFFFF` / accent `#F2B134`. Ask after: "Any color you never want?" only if they gave their own.
+3. **Fonts.** "Classic (a serif for the big words), Clean (a plain modern font), or Typewriter (a monospace)? Or name a font you like." Defaults that are already on every computer: Classic = Georgia; Clean = system-ui, Helvetica, Arial; Typewriter = Menlo, Consolas, monospace. The small labels are always the monospace. If they name a Google Font, note it, and note that it needs the internet when the visuals are made.
+4. **Name and sign-off.** "How should your name appear on your posts, and one short line under it? For example: Leila Haddad, Product Designer." Prefill from the profile and ask them to confirm.
+5. **Link.** "The one link your visuals point to?" Prefill from the profile or voice setup if one is on file.
+6. **How your pipeline runs.** Ask as one question with a default: "How do you want to post? Default: one text post a week, comments every day, carousels and videos only when a story deserves it. Or tell me your own: which formats, which days, and which language." Record formats (text, carousel, video), posting days, and languages. If they post in two languages, record which one is first. If the search is quiet (profile, target list or voice setup says so), say: "Your search is quiet, so I will save this for later. Nothing will be suggested for posting until you say so." and record `Quiet search: yes`.
+
+## Write `memory/brand.md`, exactly this shape
+
+```
+# Brand
+
+Updated YYYY-MM-DD by /brand.
+
+## Look
+Background: <hex>
+Words: <hex>
+Accent: <hex>
+Muted: <hex, a mix of the background and words colors, for dimmed lines>
+Never: <colors they never want, or none>
+Big font: <font stack>
+Small font: <font stack>
+Big font needs internet: <yes / no>
+Corner label: <their name, as they want it on visuals>
+Sign-off: <name and one short line>
+Link: <their link, or none>
+Contrast: <ratio of words on background, for example 15.2 to 1>
+
+## Pipeline
+Formats: <text posts, carousels, teaser videos: the ones they want>
+Posting days: <for example Tuesday and Thursday, or "one day a week, any day">
+Comments: <every day / weekdays / not now>
+Language: <first language for posts, then any second>
+Quiet search: <yes / no>
+```
+
+`/teaser-video` reads this file before asking any style question. `/launch` uses the Look colors on `my-job-os.html`. Voice and tone drafts in the Language line's first language and only suggests the Formats listed. `/today` uses Posting days to say when a post is due.
+
+## Build `brand-preview.html`
+
+In the folder root. One page, their background color, showing four things side by side (stacked on a phone), each labeled in small text:
+
+1. **Swatches**: the three colors and the muted color, each with its code, and the contrast ratio.
+2. **A post card**: a white card like a LinkedIn post, with their name, the sign-off, and three lines of sample text. Use a real unused entry title from `memory/story-ledger.md` if one exists and is not private; otherwise the words "Your first story goes here."
+3. **A carousel slide**: a 4:5 card at small size, in their look: the corner label top left, one big line in the big font with one word in the accent, the sign-off bottom left.
+4. **A video frame**: the same 4:5 shape, three short lines stacked, the earlier two in the muted color, the newest bright.
+
+Plain HTML and inline CSS, nothing loaded from the internet except a Google Font if they chose one. Then open it (macOS `open brand-preview.html`, Windows `start brand-preview.html`, Linux `xdg-open brand-preview.html`).
+
+## The end
+
+Three lines, nothing else:
+
+1. "Your brand is saved in memory/brand.md. The preview is open."
+2. "Change anything with /brand change <what>, for example /brand change the accent to green."
+3. If story-miner or teaser-video is installed: "Your carousels and videos will use this look: /teaser-video carousel <a story>."
+<<<JOBOS END>>>
+
 <<<JOBOS FILE: .claude/commands/voice-and-tone.md>>>
 ---
 name: voice-and-tone
@@ -2655,7 +2748,7 @@ Nobody edits this file. The first time the kit runs, check `memory/voice/setup.m
 
 Open with one line that sets expectations, something like: "First time running Voice and Tone. A few quick questions, then I read your writing and show you how you sound." Then ask only what is still missing from `setup.md`, `memory/profile.md`, and `memory/facts.md`, one question per message, and wait for each answer:
 
-1. "What is the one topic you want to be known for?" Skip this if the `Lane:` line at the top of `memory/story-ledger.md` already names one: use it, and say so in one line. If they name three, ask them to pick one for the next month. Do not pick for them. If they cannot pick, record all of them and "lane: not chosen yet", and ask again before the next post. This does not block drafting: each post stays on one of the topics they named. If a post sits between topics, name the closest one in the draft file.
+1. "What is the one topic you want to be known for?" Skip this if the `Lane:` line at the top of `memory/story-ledger.md` already names one: use it, and say so in one line. If it says "not chosen yet" and the ledger was written in the last 7 days, do not ask now either: record "lane: not chosen yet" and ask once, before the first post. If they name three, ask them to pick one for the next month. Do not pick for them. If they cannot pick, record all of them and "lane: not chosen yet", and ask again before the next post. This does not block drafting: each post stays on one of the topics they named. If a post sits between topics, name the closest one in the draft file.
 2. "Who do you want to notice you? Name two real people who fit." Use those two as the definition of the audience. If they say "people in tech", ask once more for two names. If they still cannot name anyone, write "not answered" and move on. Audience helps; it does not block drafting.
 3. "What have you actually worked on in the last two weeks, paid or not?" If the answer is nothing, say so plainly and suggest they build or try something small first. Real past work in their samples and memory files is still fair material. Do not invent post ideas about work that did not happen.
 4. "Is there anything you must not write about in public? An employer, a client, a colleague, a project under NDA?" If `memory/profile.md` (Not in public) or `memory/story-ledger.md` (its Private line) already answers it, do not ask: say in one line what is on file ("On file: nothing about <names>. Tell me if that changed.") and go on. Ask only when no file answers it. If two sources disagree (their notes say "never name my employer" but their website names it), say so in one line and follow the stricter rule until they answer.
@@ -2673,7 +2766,7 @@ You cannot learn a voice from nothing. You need to read them.
 
 Before you count, look in `memory/sources/`: voice notes and typed "the way I would say it" answers saved there by the story-miner kit are their own spoken words and count as samples. Do not ask for a voice note they already gave.
 
-"You gave me <N> pieces, <W> words. I can build from that, but the profile will be thin. Want to add a little first? Either record a five minute voice note about your work and paste the transcript, or answer three short questions here, the way you would say it out loud."
+"You gave me <N> pieces, <W> words. I can build from that, but the profile will be thin. Want to add a little first? Either record a five minute voice note about your work and paste the transcript, or answer three short questions here, the way you would say it out loud." If `memory/sources/` already has a voice note from them, offer only the three questions.
 
 If they pick the questions, ask them one at a time and wait for each answer:
 
@@ -2788,7 +2881,7 @@ Look for material in this order: a story ledger if one exists (the story-miner k
 
 Files other kits wrote (the story bank, a rewritten resume) are sources of facts, not of voice. Much of their wording was written by Claude. Take the facts; never copy their phrasing into a draft. The one exception: lines a file marks as the person's own words. Read `memory/facts.md` too. A fact about their past jobs must trace to `memory/resume/original.md`, `memory/facts.md`, or their own words, never to a rewritten resume alone.
 
-When you read a story ledger, respect its marks. Skip entries marked `private: private`, `parked`, or "off-lane, park it", and entries whose `used:` line says posted. An entry marked `check first` may be offered as an idea with "(check first)" after it, but before drafting from it, ask the one question that clears it (for example "Can <company> be named?") and follow the answer. If its private line says `fine if worded as "..."`, use that wording. The entry's `lane:` line is Claude's sentence: never quote it. One story per draft: do not mix different stories from the ledger. If there is no story ledger and the story-miner kit is installed (`.claude/commands/story-miner.md`), say once, in one line, before the ideas: "For a deeper well of ideas, run /story-miner: it mines your own record into a ledger I draft from." Give up to 10 ideas, one line each, every one tied to its source. Check the samples and `memory/voice/drafts/` first: if a story has already been posted, say so next to the idea. Prefer material they have not used yet. Good shapes, all documentation rather than promotion:
+If `memory/brand.md` exists, read its Pipeline section: draft in its first Language unless they ask for another, suggest only the Formats it lists, and if it says Quiet search: yes, suggest nothing for posting. When you read a story ledger, respect its marks. Skip entries marked `private: private`, `parked`, or "off-lane, park it", and entries whose `used:` line says posted. An entry marked `check first` may be offered as an idea with "(check first)" after it, but before drafting from it, ask the one question that clears it (for example "Can <company> be named?") and follow the answer. If its private line says `fine if worded as "..."`, use that wording. The entry's `lane:` line is Claude's sentence: never quote it. One story per draft: do not mix different stories from the ledger. If there is no story ledger and the story-miner kit is installed (`.claude/commands/story-miner.md`), say once, in one line, before the ideas: "For a deeper well of ideas, run /story-miner: it mines your own record into a ledger I draft from." Give up to 10 ideas, one line each, every one tied to its source. Check the samples and `memory/voice/drafts/` first: if a story has already been posted, say so next to the idea. Prefer material they have not used yet. Good shapes, all documentation rather than promotion:
 
 | Shape | Example |
 |---|---|
@@ -2974,8 +3067,8 @@ That morning she had left four comments on posts from her list. A design directo
 
 <<<JOBOS FILE: .claude/commands/teaser-video.md>>>
 ---
-description: Optional, advanced. Turns one true story into a 20 to 25 second silent text video for LinkedIn, where short lines appear one at a time in your own style, readable with the sound off. Renders the frames with Chrome and joins them with ffmpeg on your computer. You upload it yourself.
-argument-hint: a story ledger entry title | paste a post or a carousel outline
+description: Optional, advanced. Turns one true story into a LinkedIn carousel (a PDF you upload) or a 20 to 25 second silent text video, in your own brand. Renders on your computer with Chrome (and ffmpeg for video). You upload it yourself.
+argument-hint: a story ledger entry title | carousel <story> | paste a post or a carousel outline
 ---
 
 Teaser Video. LinkedIn does not play GIFs in the feed. It plays native video, silently, to people scrolling with their thumb. A video of short text lines, appearing one at a time, is cheap to make, readable with no sound, and stops the scroll.
@@ -3000,13 +3093,23 @@ $ARGUMENTS
 
 **The story.** Find it from what they gave: a ledger entry title, a draft, or pasted text. If they gave nothing, list up to five candidates, one line each, and ask which one: the strongest unused, non-private entries in `memory/story-ledger.md`, and drafts in `memory/voice/drafts/` marked posted or kept. Nothing on file and nothing pasted: say "Paste a post you already wrote, or run /story-miner first," and stop.
 
-**The style**, once. Read `memory/voice/brand.md`. If it does not exist, ask one question at a time and save the answers there:
+**The style.** Read `memory/brand.md` (the Brand kit writes it). If it exists, use its Look section and ask nothing about style. If only an older `memory/voice/brand.md` exists, use that. If neither exists and `.claude/commands/brand.md` is installed, say: "Quick first: /brand sets your colors and fonts in two minutes, or say defaults and I use clean ones." If they say defaults or the Brand kit is not installed, ask one question at a time and save the answers to `memory/brand.md`:
 
 1. "Three colors: a background, a text color, and one accent. Hex codes, or describe them, or say defaults." Defaults: background `#171816`, text `#FBF6EF`, accent `#E8502F`. Show the three they end up with.
 2. "One font for the big lines and one small font, or should I use clean defaults?" Defaults: Georgia bold for the lines and Menlo or Consolas for the small labels. These are already on the computer, so they always render. A Google Font is fine if they ask for one: load it with a `<link>` in each page, and check in the frames that it really loaded (see Step 2).
 3. "The label for the top corner, usually your name."
 4. "Your sign-off for the bottom: your name and one short title."
 5. "The one link the last frame points to." It must be theirs: a LinkedIn profile, a site, a newsletter. If they have none, the last frame carries their name and sign-off only.
+
+## Carousel mode (carousel, plus a story)
+
+A LinkedIn carousel is a PDF of square-ish slides that people swipe. It needs no ffmpeg, so it works on more computers than the video.
+
+1. **The slides.** If the story already has a carousel outline in `memory/voice/drafts/` (Story miner's shape step writes one), use it. Otherwise build one from the story: up to six slides, each only if the story has the material: hook, scene, turn, what they believed before, the lesson in their words, the close. Every line traces to the story. Show the slide text and get a yes before rendering.
+2. **The page.** One HTML file, `memory/videos/YYYY-MM-DD-<slug>/carousel.html`, with one `<section>` per slide, each exactly 1080 by 1350 pixels, in the Look from `memory/brand.md`: background, words, one accent phrase per slide at most, the corner label top left, the sign-off bottom left on the last slide, and the link on the last slide only. Add this CSS so each slide becomes one PDF page: `@page { size: 1080px 1350px; margin: 0 } section { width:1080px; height:1350px; page-break-after: always; overflow: hidden }`.
+3. **The PDF.** With Chrome, headless, as in Step 2 below: `"<chrome>" --headless=new --user-data-dir="<folder>/.chrome-tmp" --no-pdf-header-footer --virtual-time-budget=3000 --print-to-pdf="<folder>/<slug>-carousel.pdf" "file://<folder>/carousel.html"`. Delete `.chrome-tmp` after.
+4. **Check.** The PDF has one page per slide, nothing cut off, every word matches the approved text. Open it and look.
+5. **Say:** "Done: <path to the PDF>, <N> slides. On LinkedIn, start a post, add a document, upload the PDF, and give it a short title. Put your link in the first comment." Mark the ledger entry `used: carousel posted YYYY-MM-DD` only when they say it is up.
 
 ## Step 1: the script
 
@@ -3314,7 +3417,7 @@ Rules for every draft:
 
 Never send anything. Never offer to send. Never open an email client or a messaging app. The user sends from their own account.
 
-Do not log a touch when you draft. A draft is not a touch. But do record that a draft exists, so nobody drafts the same message twice: add or replace one line in that person's block, `- Draft: YYYY-MM-DD, <what it offers, a few words>, not sent`. When they say it went out, log the touch and remove the Draft line. If a Draft line less than 14 days old is already there when they ask for a draft, show them that draft's line first and ask: "You drafted this on <date>. Send it, change it, or start again?"
+Do not log a touch when you draft. A draft is not a touch. But do record that a draft exists, so nobody drafts the same message twice: add or replace one line in that person's block, `- Draft: YYYY-MM-DD, <what it offers, a few words>, not sent`, and save the draft itself to `memory/circle-drafts/YYYY-MM-DD-<first-name>.md` so a new session can show it. When they say it went out, log the touch and remove the Draft line. If a Draft line less than 14 days old is already there when they ask for a draft, show them that draft's line first and ask: "You drafted this on <date>. Send it, change it, or start again?"
 
 ## Log a touch
 

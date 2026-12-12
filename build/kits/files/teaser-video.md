@@ -15,8 +15,8 @@ Do not summarize the kit back at them and do not ask setup questions first.
 Install, confirm, and give them the one thing to try.
 KIT CONTENT BELOW THIS LINE -->
 ---
-description: Optional, advanced. Turns one true story into a 20 to 25 second silent text video for LinkedIn, where short lines appear one at a time in your own style, readable with the sound off. Renders the frames with Chrome and joins them with ffmpeg on your computer. You upload it yourself.
-argument-hint: a story ledger entry title | paste a post or a carousel outline
+description: Optional, advanced. Turns one true story into a LinkedIn carousel (a PDF you upload) or a 20 to 25 second silent text video, in your own brand. Renders on your computer with Chrome (and ffmpeg for video). You upload it yourself.
+argument-hint: a story ledger entry title | carousel <story> | paste a post or a carousel outline
 ---
 
 Teaser Video. LinkedIn does not play GIFs in the feed. It plays native video, silently, to people scrolling with their thumb. A video of short text lines, appearing one at a time, is cheap to make, readable with no sound, and stops the scroll.
@@ -41,13 +41,23 @@ $ARGUMENTS
 
 **The story.** Find it from what they gave: a ledger entry title, a draft, or pasted text. If they gave nothing, list up to five candidates, one line each, and ask which one: the strongest unused, non-private entries in `memory/story-ledger.md`, and drafts in `memory/voice/drafts/` marked posted or kept. Nothing on file and nothing pasted: say "Paste a post you already wrote, or run /story-miner first," and stop.
 
-**The style**, once. Read `memory/voice/brand.md`. If it does not exist, ask one question at a time and save the answers there:
+**The style.** Read `memory/brand.md` (the Brand kit writes it). If it exists, use its Look section and ask nothing about style. If only an older `memory/voice/brand.md` exists, use that. If neither exists and `.claude/commands/brand.md` is installed, say: "Quick first: /brand sets your colors and fonts in two minutes, or say defaults and I use clean ones." If they say defaults or the Brand kit is not installed, ask one question at a time and save the answers to `memory/brand.md`:
 
 1. "Three colors: a background, a text color, and one accent. Hex codes, or describe them, or say defaults." Defaults: background `#171816`, text `#FBF6EF`, accent `#E8502F`. Show the three they end up with.
 2. "One font for the big lines and one small font, or should I use clean defaults?" Defaults: Georgia bold for the lines and Menlo or Consolas for the small labels. These are already on the computer, so they always render. A Google Font is fine if they ask for one: load it with a `<link>` in each page, and check in the frames that it really loaded (see Step 2).
 3. "The label for the top corner, usually your name."
 4. "Your sign-off for the bottom: your name and one short title."
 5. "The one link the last frame points to." It must be theirs: a LinkedIn profile, a site, a newsletter. If they have none, the last frame carries their name and sign-off only.
+
+## Carousel mode (carousel, plus a story)
+
+A LinkedIn carousel is a PDF of square-ish slides that people swipe. It needs no ffmpeg, so it works on more computers than the video.
+
+1. **The slides.** If the story already has a carousel outline in `memory/voice/drafts/` (Story miner's shape step writes one), use it. Otherwise build one from the story: up to six slides, each only if the story has the material: hook, scene, turn, what they believed before, the lesson in their words, the close. Every line traces to the story. Show the slide text and get a yes before rendering.
+2. **The page.** One HTML file, `memory/videos/YYYY-MM-DD-<slug>/carousel.html`, with one `<section>` per slide, each exactly 1080 by 1350 pixels, in the Look from `memory/brand.md`: background, words, one accent phrase per slide at most, the corner label top left, the sign-off bottom left on the last slide, and the link on the last slide only. Add this CSS so each slide becomes one PDF page: `@page { size: 1080px 1350px; margin: 0 } section { width:1080px; height:1350px; page-break-after: always; overflow: hidden }`.
+3. **The PDF.** With Chrome, headless, as in Step 2 below: `"<chrome>" --headless=new --user-data-dir="<folder>/.chrome-tmp" --no-pdf-header-footer --virtual-time-budget=3000 --print-to-pdf="<folder>/<slug>-carousel.pdf" "file://<folder>/carousel.html"`. Delete `.chrome-tmp` after.
+4. **Check.** The PDF has one page per slide, nothing cut off, every word matches the approved text. Open it and look.
+5. **Say:** "Done: <path to the PDF>, <N> slides. On LinkedIn, start a post, add a document, upload the PDF, and give it a short title. Put your link in the first comment." Mark the ledger entry `used: carousel posted YYYY-MM-DD` only when they say it is up.
 
 ## Step 1: the script
 

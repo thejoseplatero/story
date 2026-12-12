@@ -77,10 +77,10 @@ The one real task per day, in this order. Skip any whose kit is not installed (c
 
 - **Days 1 to 3: the application chain.** Take the steps that are still open, in this order, one per day:
   1. "/rewrite: finish it", if there is no `YYYY-MM-DD-rewrite.md` yet.
-  2. "/tailor for <first company>: paste the posting link", if `memory/resume/` has no tailored file for that company.
+  2. "/tailor for <first company>: paste the posting link", if `memory/resume/` has no tailored file for that company, or the newest tailored file is older than the newest rewrite (the rewrite replaces what it was made from).
   3. "Send your <first company> application. You send it yourself.", unless `memory/applications.md` says it was sent.
   If the chain is shorter than three days, fill the free days with: "/story-miner: one voice note" if the ledger has fewer than 10 entries, else "/voice-and-tone post about <strongest unused entry>".
-- **Day 4:** "/circle: add 4 people, then /circle draft one". If someone in the circle has a `Draft:` line, first: "Send or drop your draft to <first name only>."
+- **Day 4:** "/circle: add 4 people, then /circle draft one". If someone in the circle has a `Draft:` line, first: "Send or drop the message you drafted in /circle." Never a name: this line goes on the page.
 - **Day 5:** "/voice-and-tone: build your voice profile from five things you wrote" if there is no `memory/voice/voice-profile.md`. Else "/pitch for <first company>: start the page".
 - **Day 6:** "/voice-and-tone post about one ledger entry, then /story-miner gate".
 - **Day 7:** "/today week, then /launch refresh. Decide the second company."
@@ -91,7 +91,7 @@ Do not add tasks that are not on this list. A week that can be done beats a week
 
 ## Step 4: write `my-job-os.html`
 
-In the folder root. Use this template exactly. Replace every `{{...}}`. Remove a whole `<li>` or block when its content does not exist, except in "What you built", where a missing piece becomes a `todo` row. Escape `<`, `>` and `&` in their text.
+In the folder root. Use this template exactly. Replace every `{{...}}`. Colors: if `memory/brand.md` exists and its Look uses a light background, use its Background, Words and Accent; for a dark background, keep the defaults (the page is built for a light ground) and use only its Accent. Fonts stay as in the template so the page always renders. Remove a whole `<li>` or block when its content does not exist, except in "What you built", where a missing piece becomes a `todo` row. Escape `<`, `>` and `&` in their text.
 
 ```html
 <!doctype html>
@@ -100,7 +100,7 @@ In the folder root. Use this template exactly. Replace every `{{...}}`. Remove a
 <meta name="robots" content="noindex, nofollow">
 <title>{{NAME}} · My Job OS</title>
 <style>
-  :root { --paper:#FBF6EF; --ink:#171816; --orange:#E8502F; --dim:#6E6F69; --wash:#EFE8DC; }
+  :root { --paper:{{BACKGROUND or #FBF6EF}}; --ink:{{WORDS or #171816}}; --orange:{{ACCENT or #E8502F}}; --dim:#6E6F69; --wash:#EFE8DC; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { background:radial-gradient(rgba(232,80,47,.10) 1.2px, transparent 1.2px) 0 0/26px 26px, var(--paper);
          color:var(--ink); font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
@@ -188,7 +188,7 @@ In the folder root. Use this template exactly. Replace every `{{...}}`. Remove a
 </body></html>
 ```
 
-The command lines for "Your commands", only for installed kits: `/today` every morning: the one thing to do · `scout` the morning check on your list · `/aim` change your target list · `/audit` and `/rewrite` your resume · `/tailor` one resume for one posting · `/pitch` a page for one company · `/story-miner` fill your story ledger · `/voice-and-tone` draft a post or a comment · `/circle` people, and who is due · `/prep` before an interview, and the debrief after · `/offer` when the offer lands · `/launch refresh` rebuild this page.
+The command lines for "Your commands", only for installed kits: `/today` every morning: the one thing to do · `scout` the morning check on your list · `/aim` change your target list · `/audit` and `/rewrite` your resume · `/tailor` one resume for one posting · `/pitch` a page for one company · `/story-miner` fill your story ledger · `/voice-and-tone` draft a post or a comment · `/circle` people, and who is due · `/prep` before an interview, and the debrief after · `/offer` when the offer lands · `/brand` change how your posts look and run · `/launch refresh` rebuild this page.
 
 Before you finish, read the HTML back once and check: no `{{` left, no pay number, no name from the private lists, every count matches its file, every date is real.
 

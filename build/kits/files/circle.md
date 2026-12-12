@@ -238,7 +238,7 @@ Rules for every draft:
 
 Never send anything. Never offer to send. Never open an email client or a messaging app. The user sends from their own account.
 
-Do not log a touch when you draft. A draft is not a touch. But do record that a draft exists, so nobody drafts the same message twice: add or replace one line in that person's block, `- Draft: YYYY-MM-DD, <what it offers, a few words>, not sent`. When they say it went out, log the touch and remove the Draft line. If a Draft line less than 14 days old is already there when they ask for a draft, show them that draft's line first and ask: "You drafted this on <date>. Send it, change it, or start again?"
+Do not log a touch when you draft. A draft is not a touch. But do record that a draft exists, so nobody drafts the same message twice: add or replace one line in that person's block, `- Draft: YYYY-MM-DD, <what it offers, a few words>, not sent`, and save the draft itself to `memory/circle-drafts/YYYY-MM-DD-<first-name>.md` so a new session can show it. When they say it went out, log the touch and remove the Draft line. If a Draft line less than 14 days old is already there when they ask for a draft, show them that draft's line first and ask: "You drafted this on <date>. Send it, change it, or start again?"
 
 ## Log a touch
 

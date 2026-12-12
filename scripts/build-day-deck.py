@@ -221,11 +221,11 @@ slide('ink', f'''{blk('10:15', 'Welcome')}
     <div>
       <div class="kick">What you installed at the door</div>
       <h1 class="h-mid" style="margin:1.5vh 0 3vh">One folder is your <span class="o">second brain.</span></h1>
-      <p class="sub" style="max-width:40ch">Sixteen kits live in it. Everything they learn about you goes in <span class="cmdl">memory/</span>, so you never answer the same question twice.</p>
+      <p class="sub" style="max-width:40ch">Seventeen kits live in it. Everything they learn about you goes in <span class="cmdl">memory/</span>, so you never answer the same question twice.</p>
       <p class="sub dimtx" style="margin-top:2.4vh; max-width:40ch">Open a different folder and the kits know nothing about you. Always the same folder.</p>
     </div>
     <div class="folder">my-job-search/
-<span class="c">├─</span> <span class="o">.claude/</span>        <span class="c">the 16 kits</span>
+<span class="c">├─</span> <span class="o">.claude/</span>        <span class="c">the 17 kits</span>
 <span class="c">├─</span> resume.pdf
 <span class="c">└─</span> <span class="o">memory/</span>
    <span class="c">├─</span> profile.md     <span class="c">who you are</span>
@@ -339,7 +339,7 @@ slide('paper', f'''{blk('11:10', 'Get Found · build · 30 min')}
     <div class="cards3">
       <div class="sprint pop" style="box-shadow:8px 8px 0 var(--orange)"><div class="tm">11:10 · 18 MIN</div><h3>Your stories</h3><p>Type <span class="cmdl">/story-miner</span>. Answer its questions, then tell it about the hardest project you ever ran. Type the way you talk. Five minutes of it is enough today.</p></div>
       <div class="sprint pop"><div class="tm">11:28 · 12 MIN</div><h3>Your headline</h3><p>Role + specialty + top win + a number you can defend. The prompt is on the next slide. You edit it by hand. If it does not sound like you, it is wrong.</p></div>
-      <div class="sprint pop" style="border-style:dashed; box-shadow:none"><div class="tm">TONIGHT</div><h3>Your voice</h3><p><span class="cmdl">/voice-and-tone</span> needs five things you wrote yourself, about 1,000 words. I show it now. You run it at home, with your own writing next to you.</p></div>
+      <div class="sprint pop" style="border-style:dashed; box-shadow:none"><div class="tm">TONIGHT</div><h3>Your voice</h3><p><span class="cmdl">/voice-and-tone</span> needs five things you wrote yourself, about 1,000 words. Then <span class="cmdl">/brand</span> makes your posts look like you. Both at home.</p></div>
     </div>
   </div>
   {sysmap('GET FOUND')}''', 'Call the time at <b>11:28</b>: "Stories saved? Move to the headline even if the ledger is short." Voice and tone is a two-minute demo here, not a build: its first run needs their own writing samples and that does not fit the room. Nobody has timed story-miner with a real student: if it runs long, let it, and the headline becomes homework.')
@@ -364,13 +364,13 @@ slide('ink', f'''{blk('11:45', 'Get Found · overflow')}
       <div class="steps3" style="max-width:none">
         <div class="pop"><span class="n">1</span><div class="t">Start <span class="cmdl">/voice-and-tone</span> if you brought writing<small>Then: post about one ledger entry, in your voice.</small></div></div>
         <div class="pop"><span class="n">2</span><div class="t"><span class="cmdl">/story-miner gate</span> on the draft<small>Every fact traced. Every line defensible. Nobody named who did not say yes.</small></div></div>
-        <div class="pop"><span class="n">3</span><div class="t">Name 5 to 10 people whose posts you will comment on<small>Then comment first, every day.</small></div></div>
+        <div class="pop"><span class="n">3</span><div class="t">Make it yours: <span class="cmdl">/brand</span><small>Your colors, fonts, name and link, and which days you post. Five minutes, with a live preview.</small></div></div>
       </div>
     </div>
     <div style="text-align:center">
       <video src="assets/never-wrote-back-teaser.mp4" autoplay muted loop playsinline style="width:min(26vw,44vh*0.8); border:3px solid var(--paper); box-shadow:12px 12px 0 rgba(0,0,0,.6)"></video>
       <p class="meta" style="margin-top:2vh; color:var(--orange); font-weight:700">ADVANCED · <span class="mono">/teaser-video</span></p>
-      <p class="meta dimtx" style="margin-top:.6vh">One story, 20 to 25 seconds, no sound needed.</p>
+      <p class="meta dimtx" style="margin-top:.6vh">One story as a video, or a carousel PDF, in your brand.</p>
     </div>
   </div>
   {sysmap('GET FOUND')}''', 'Whatever is unfinished at 12:15 becomes homework, said as such. The video is a demo, not a build: it needs Chrome and ffmpeg on their laptop and one or two a month is enough. Show it, say it came from one ledger entry, move on. Last two minutes before lunch: logistics, and look at one target-list person on LinkedIn.')
@@ -554,7 +554,7 @@ slide('ink', f'''{blk('3:46', 'Launch · tomorrow morning')}
     {term('today')}
     <p class="sub" style="margin-top:3vh; font-size:clamp(18px,1.9vw,30px)"><b class="mono" style="color:var(--orange)">EVERY MORNING · </b>one command: <span class="mono hl">/today</span></p>
   </div>
-  <div class="stick" style="right:5vw; top:6vh; transform:rotate(2deg)">SIXTEEN KITS. ONE HABIT.</div>
+  <div class="stick" style="right:5vw; top:6vh; transform:rotate(2deg)">SEVENTEEN KITS. ONE HABIT.</div>
   {sysmap('LAUNCH')}''', 'Run /today on the projector first, then everyone runs it. It reads what they built today and names tomorrow\'s first move. It never changes a file. "Nothing urgent today" is a real answer.')
 
 slide('paper', f'''{blk('3:50', 'Launch · the bonus and the limits')}
