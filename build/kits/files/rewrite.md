@@ -29,6 +29,8 @@ later rule can catch. If an audit for this resume exists in this conversation or
 
 Standing alone is normal. If /audit is not installed here, do not send the person off to get it: read the resume yourself, form the three biggest fixes with the same honesty rules that govern everything below, show them in short form, and proceed. This kit never requires another kit.
 
+**Save as you go.** After every answer, append it to `memory/resume/YYYY-MM-DD-rewrite-notes.md` (today's date): the question in one line, then their answer in their exact words. Create the file at the first answer. If the session ends early, nothing is lost: on the next run, read the newest rewrite-notes file first, say "You answered <N> questions on <date>. I will pick up from there.", and never ask those questions again. The notes file is their words, so it is a source for facts.
+
 Say up front, before the first question: "This is the slow kit. Twenty to forty minutes of questions, one at a time, and your answers become the resume. Say 'write it' whenever you want and I will build it from what we have so far." Honor 'write it' immediately, at any point.
 
 Then work, in this order:

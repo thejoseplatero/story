@@ -428,7 +428,7 @@ slide('ink', f'''{blk('1:10', 'Get Answered · build · 20 min')}
     </div>
   </div>
   <div class="stick" style="right:5vw; top:6vh; transform:rotate(-2deg)">FIX THE LINES THAT GET READ FIRST</div>
-  {sysmap('GET ANSWERED')}''', '"We are fixing the lines that get read first, not the whole page." /audit saves your resume exactly once. /rewrite interviews you one question at a time; it will not finish in the core and that is expected. <b>1:22:</b> "Every line on screen should have an outcome. Duties mean you are not done."')
+  {sysmap('GET ANSWERED')}''', '"We are fixing the lines that get read first, not the whole page." /audit saves your resume exactly once; when it offers to "dig the way an interviewer would", say no today. /rewrite interviews you one question at a time and saves every answer as you go; it will not finish in the core and that is expected. At 1:28: "Type write it if you want to see your draft now." <b>1:22:</b> "Every line on screen should have an outcome. Duties mean you are not done."')
 
 slide('hot', f'''{blk('1:20', 'Get Answered · the rule')}
   <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
@@ -460,8 +460,8 @@ slide('ink', f'''{blk('2:07', 'Connect · build · 17 min')}
     {term('circle')}
     <p class="sub" style="margin-top:3vh; font-size:clamp(18px,1.9vw,30px)"><b class="mono" style="color:var(--orange)">THE RULE · </b>no strangers. One true sentence about each person, or they wait.</p>
   </div>
-  <div class="stick" style="right:5vw; top:6vh; transform:rotate(2deg)">6 REAL PEOPLE · THEN ONE MESSAGE</div>
-  {sysmap('CONNECT')}''', '<b>2:07 to 2:15:</b> /circle add, six people: what they care about, what they are working on, when you last spoke. <b>2:15:</b> "Move to the message even with three people." /circle draft plus a name. If there is nothing real to send, the kit says wait, and that is a correct answer. Nobody sends anything today.')
+  <div class="stick" style="right:5vw; top:6vh; transform:rotate(2deg)">3 REAL PEOPLE · THEN ONE MESSAGE</div>
+  {sysmap('CONNECT')}''', '<b>2:07 to 2:15:</b> /circle add, three people (each add takes two to three minutes): what they care about, what they are working on, when you last spoke. <b>2:15:</b> "Move to the message even with two people." /circle draft plus a name. If there is nothing real to send, the kit says wait, and that is a correct answer. Nobody sends anything today.')
 
 slide('hot', f'''{blk('2:24', 'Connect · the test')}
   <div class="pad" style="display:flex; flex-direction:column; justify-content:center">
@@ -527,10 +527,10 @@ slide('ink', f'''{blk('2:54', 'Interviews · the money')}
 slide('ink', f'''{blk('2:58', 'Interviews · build · 16 min')}
   <div class="pad" style="display:flex; flex-direction:column; justify-content:center; align-items:center">
     {term('prep')}
-    <p class="sub" style="margin-top:3vh; font-size:clamp(18px,1.9vw,30px)"><b class="mono" style="color:var(--orange)">3:08 · </b>stop building. Pair up. Say your range answer <b>out loud</b>.</p>
+    <p class="sub" style="margin-top:3vh; font-size:clamp(18px,1.9vw,30px)"><b class="mono" style="color:var(--orange)">3:00 · </b>while it works: pair up. Say your range answer <b>out loud</b>.</p>
   </div>
   <div class="stick" style="right:5vw; top:6vh; transform:rotate(-2deg)">NO INTERVIEW YET? COMPANY AND ROUND IS ENOUGH</div>
-  {sysmap('INTERVIEWS')}''', '<b>2:58:</b> /prep Company, round, interviewer name. No name: leave it out, the kit reads the role. The first run builds a story bank from the resume, so it is slower. <b>3:08:</b> "Stop building, start talking." Pairs, three minutes each. The first time you say a number out loud should not be on a real call.')
+  {sysmap('INTERVIEWS')}''', '<b>2:58:</b> everyone types /prep Company, hiring manager. No interview booked is fine: it builds a practice sheet. The first run takes about fourteen minutes, so do not wait for it. <b>3:00:</b> "/prep is running. Leave it. Pair up now." Pairs use the salary line from the previous slide, four minutes each. <b>3:08:</b> back to the laptop to read the sheet. The first time you say a number out loud should not be on a real call.')
 
 # ------------------------------------------------------------------ LAUNCH
 slide('paper', f'''{blk('3:40', 'Launch · never cut')}

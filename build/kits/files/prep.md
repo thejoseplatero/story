@@ -52,7 +52,7 @@ If it does not exist:
 
 1. Find the resume, in this order: a resume given after /prep, the resume file named in `memory/profile.md` (the fuller Job OS writes it; absent is normal for a kit-only install), `memory/resume/original.md` for facts, and the newest `memory/resume/YYYY-MM-DD-rewrite.md` for wording only. Take the name from the profile or the resume.
 2. If there is still no resume, ask for it, one line: "First time running prep. Give me your resume, a file path or pasted text. I read it once and keep it, so I never ask again." Then stop and wait. When a resume arrives and `memory/resume/original.md` does not exist yet, save an exact copy there: the pasted text, or the text taken from the PDF or DOCX, with the source file path on the first line. Never overwrite it.
-3. Ask one more question, always: "Is there anything from your work you cannot talk about in an interview? A client name, a secret project?" "No" is a fine answer.
+3. What they cannot talk about. If `memory/profile.md` (Not in public), `memory/story-ledger.md` (its Private line) or `memory/voice/setup.md` (off-limits) already answers it, do not ask: say in one line what is on file ("On file: nothing about <names>.") and go on. Only if no file answers it, ask: "Is there anything from your work you cannot talk about in an interview? A client name, a secret project?" "No" is a fine answer.
 4. Draft the story bank from the resume and profile. A story is one piece of real work with a situation, what the person did, and what happened. Take six to ten. For each, write:
    - **Name**: three to six words they will remember, for example "Loyalty relaunch".
    - **Source**: the resume line it comes from, quoted.
@@ -72,11 +72,11 @@ Read memory first. Ask only for what is missing, one question at a time, never a
 
 | Need | Look here first | If missing |
 |---|---|---|
-| Company and role | $ARGUMENTS, then `memory/applications.md` (if the argument is empty and exactly one application says "interview booked", use it) | Ask which interview this is, one line, and stop. |
-| The job posting | A path, URL or pasted text in the argument; a posting file already in the folder; the posting link in `memory/applications.md` | Ask for it. Work from the real text, never from the job title. If the posting is gone, say so and mark the posting section NO POSTING. Never imagine what it said. |
+| Company and role | $ARGUMENTS, then `memory/applications.md` (if the argument is empty and exactly one application says "interview booked", use it). If the argument names a company but no role, take the role from that company's entry in `memory/target-list.md` (its live posting or "Watch for" titles), then from the Roles line in `memory/profile.md`, and say which you used. | Ask which interview this is, one line, and stop. |
+| The job posting | A path, URL or pasted text in the argument; a posting file already in the folder (`memory/postings/`); the posting link in `memory/applications.md`; the posting link under that company in `memory/target-list.md` | Ask for it. Work from the real text, never from the job title. If the posting is gone, say so and mark the posting section NO POSTING. Never imagine what it said. |
 | Round type | The argument or conversation | Ask: "Which round is this, and who set it up?" The calendar invite title is not proof. |
 | Who is in the room | The argument or conversation | Ask for name and job title of everyone they know will be there, and a LinkedIn URL if they have one. If they do not know, give them the line to send the recruiter: "Could you tell me who I will be meeting and their roles, so I can prepare properly?" It is a normal question and recruiters answer it. Then build the sheet anyway: see "No name yet" below. |
-| Date, time, length, format | The argument or conversation | Ask once. If the interviewer is in another time zone, write the time in both zones. If it is not booked yet, write "not booked yet" and build the sheet: everything except timing still works. |
+| Date, time, length, format | The argument or conversation | If nothing says an interview is booked (no "interview booked" line, and they did not mention a date), do not ask: write "not booked yet" and build a practice sheet. Otherwise ask once. If the interviewer is in another time zone, write the time in both zones. If it is not booked yet, write "not booked yet" and build the sheet: everything except timing still works. |
 | Earlier rounds | `memory/prep/` and `memory/debriefs/` files for this company | If none, this is the first round. Say "first round" on the sheet. |
 | What they are worried about | Ask directly, once: "What part of this round worries you most?" | If they say nothing, still write the honest gap. Everyone has one. |
 

@@ -43,7 +43,7 @@ Skip what is missing. Missing is information.
 |---|---|---|
 | Who they are | `memory/profile.md`, else the Profile block of `memory/target-list.md` | Name, the role they are going for, where |
 | Targets | `memory/target-list.md` | Count the `## ` headings that carry `(bucket: ...)`. The names, in rank order |
-| Resume | `memory/resume/` | Is there `original.md`? The newest `YYYY-MM-DD-rewrite.md`? Any tailored `YYYY-MM-DD-<company>.md`? |
+| Resume | `memory/resume/` | Is there `original.md`? The newest `YYYY-MM-DD-rewrite.md`? Any tailored `YYYY-MM-DD-<company>.md`? If there is no rewrite file but a `YYYY-MM-DD-rewrite-notes.md` exists, the rewrite is started, not finished: say "rewrite started, <N> questions answered". |
 | Audit | `memory/audits/` | The newest audit's date |
 | Stories | `memory/story-ledger.md` | How many entries, how many not used |
 | Voice | `memory/voice/voice-profile.md`, `memory/voice/headline.md`, `memory/voice/comment-list.md` | Is there a profile? The headline they chose, if saved. How many people on the comment list |
@@ -77,13 +77,13 @@ The one real task per day, in this order. Skip any whose kit is not installed (c
 
 - **Day 1:** finish what today left open, named exactly: "/rewrite: finish it" if there is no rewrite yet, else "/tailor for <first company>: paste the posting link".
 - **Day 2:** "/tailor for <first company>" if day 1 was the rewrite, else "Send your <first company> application. You send it yourself."
-- **Day 3:** "/story-miner: one voice note" if the ledger has fewer than 10 entries, else "/voice-and-tone post about <strongest unused entry>".
-- **Day 4:** "/circle: add 4 people, then /circle draft one".
-- **Day 5:** "/pitch for <first company>: start the page".
+- **Day 3:** "Send your <first company> application. You send it yourself." if day 2 was the tailoring. Else "/story-miner: one voice note" if the ledger has fewer than 10 entries, else "/voice-and-tone post about <strongest unused entry>".
+- **Day 4:** "/circle: add 4 people, then /circle draft one". If someone in the circle has a `Draft:` line, first: "Send or drop your draft to <first name only>."
+- **Day 5:** "/voice-and-tone: build your voice profile from five things you wrote" if there is no `memory/voice/voice-profile.md`. Else "/pitch for <first company>: start the page".
 - **Day 6:** "/voice-and-tone post about one ledger entry, then /story-miner gate".
 - **Day 7:** "/today week, then /launch refresh. Decide the second company."
 
-Under every day, unless the search is quiet, add: `- [ ] Comment on 2 posts from your list`. If scout is installed, add to every day: `- [ ] scout`.
+Under every day, unless the search is quiet, add `- [ ] Comment on 2 posts from your list`, but only if `memory/voice/comment-list.md` names at least one person. If it does not, add to Day 2 only: `- [ ] Name 5 people whose posts you will comment on`, and add the comment line from Day 3 on. If scout is installed, add to every day: `- [ ] scout`.
 
 Do not add tasks that are not on this list. A week that can be done beats a week that looks impressive.
 

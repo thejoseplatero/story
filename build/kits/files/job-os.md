@@ -251,7 +251,7 @@ Open with one line that sets the expectation: "First time running Aim. A few sho
 11. **Already on your mind** (optional): "Any companies you already have in mind, or already applied to?" "None" is a fine answer.
 12. **Anything the profile left open.** If `memory/profile.md` marks something as unconfirmed (a title like CPO, a level, a city), ask it here, one question each. If they do not answer, record `NOT ANSWERED` and leave that title out of every role query.
 
-Turn the answers into the three lists and show them back in five lines before researching: Good at (skill phrases), Cares about (2 to 4 domain phrases, for example "loyalty and rewards" or "money tools for small shops"), Never (the hard nos), Salary floor, Role and level. Ask: "Is this right before I go look at the market?" Write these to the Profile block as soon as they confirm, so a stopped session never asks twice.
+Turn the answers into the three lists and show them back in five lines before researching: Good at (skill phrases), Cares about (2 to 4 domain phrases, for example "loyalty and rewards" or "money tools for small shops"), Never (the hard nos), Salary floor, Role and level. Ask: "Is this right before I go look at the market?" If every item came unchanged from `memory/profile.md` (the Setup kit already read it back to them), do not ask again: show it in one line ("Using your profile: <role>, <where>, <cares about>.") and start the research. Write these to the Profile block as soon as they confirm, so a stopped session never asks twice.
 
 ## The market: real research, right now
 
@@ -396,7 +396,7 @@ Plain language always. Short sentences. Common words. No em dashes anywhere: a p
 
 Two lines, no more. First: what changed, for example "8 companies, 3 with a matching role open today. The list is in memory/target-list.md and open in the browser." Then the next move, the first of these that applies:
 
-- If `.claude/commands/pitch.md` exists and a company has a live matching role (Market 5, or 4 at a level they agreed to): "There is a live role at <company>. Want me to run /pitch on it now?" If scout is also installed, add: "Scout starts watching the rest tomorrow morning."
+- If `.claude/skills/pitch/SKILL.md` exists and a company has a live matching role (Market 5, or 4 at a level they agreed to): "There is a live role at <company>. Want me to run /pitch on it now?" If scout is also installed, add: "Scout starts watching the rest tomorrow morning."
 - If `.claude/agents/scout.md` or `.claude/commands/scout.md` exists: "Run scout tomorrow morning. It checks every company on this list for news and new matching roles."
 - If neither is installed: "Run /aim again in four weeks, or sooner if something changes. Check the careers links above once a week until then."
 <<<JOBOS END>>>
@@ -782,6 +782,8 @@ line of the conversation. A rewrite of the wrong source is thin in ways no
 later rule can catch. If an audit for this resume exists in this conversation or `memory/audits/`, start from its three fixes and its probe answers. Anything the probe already answered is material: use it as given and never ask it again. Read `memory/facts.md` too, before the first question, and never ask what is already there. If not, run the /audit rubric first and show the short version.
 
 Standing alone is normal. If /audit is not installed here, do not send the person off to get it: read the resume yourself, form the three biggest fixes with the same honesty rules that govern everything below, show them in short form, and proceed. This kit never requires another kit.
+
+**Save as you go.** After every answer, append it to `memory/resume/YYYY-MM-DD-rewrite-notes.md` (today's date): the question in one line, then their answer in their exact words. Create the file at the first answer. If the session ends early, nothing is lost: on the next run, read the newest rewrite-notes file first, say "You answered <N> questions on <date>. I will pick up from there.", and never ask those questions again. The notes file is their words, so it is a source for facts.
 
 Say up front, before the first question: "This is the slow kit. Twenty to forty minutes of questions, one at a time, and your answers become the resume. Say 'write it' whenever you want and I will build it from what we have so far." Honor 'write it' immediately, at any point.
 
@@ -2133,7 +2135,7 @@ Skip what is missing. Missing is information.
 |---|---|---|
 | Who they are | `memory/profile.md`, else the Profile block of `memory/target-list.md` | Name, the role they are going for, where |
 | Targets | `memory/target-list.md` | Count the `## ` headings that carry `(bucket: ...)`. The names, in rank order |
-| Resume | `memory/resume/` | Is there `original.md`? The newest `YYYY-MM-DD-rewrite.md`? Any tailored `YYYY-MM-DD-<company>.md`? |
+| Resume | `memory/resume/` | Is there `original.md`? The newest `YYYY-MM-DD-rewrite.md`? Any tailored `YYYY-MM-DD-<company>.md`? If there is no rewrite file but a `YYYY-MM-DD-rewrite-notes.md` exists, the rewrite is started, not finished: say "rewrite started, <N> questions answered". |
 | Audit | `memory/audits/` | The newest audit's date |
 | Stories | `memory/story-ledger.md` | How many entries, how many not used |
 | Voice | `memory/voice/voice-profile.md`, `memory/voice/headline.md`, `memory/voice/comment-list.md` | Is there a profile? The headline they chose, if saved. How many people on the comment list |
@@ -2167,13 +2169,13 @@ The one real task per day, in this order. Skip any whose kit is not installed (c
 
 - **Day 1:** finish what today left open, named exactly: "/rewrite: finish it" if there is no rewrite yet, else "/tailor for <first company>: paste the posting link".
 - **Day 2:** "/tailor for <first company>" if day 1 was the rewrite, else "Send your <first company> application. You send it yourself."
-- **Day 3:** "/story-miner: one voice note" if the ledger has fewer than 10 entries, else "/voice-and-tone post about <strongest unused entry>".
-- **Day 4:** "/circle: add 4 people, then /circle draft one".
-- **Day 5:** "/pitch for <first company>: start the page".
+- **Day 3:** "Send your <first company> application. You send it yourself." if day 2 was the tailoring. Else "/story-miner: one voice note" if the ledger has fewer than 10 entries, else "/voice-and-tone post about <strongest unused entry>".
+- **Day 4:** "/circle: add 4 people, then /circle draft one". If someone in the circle has a `Draft:` line, first: "Send or drop your draft to <first name only>."
+- **Day 5:** "/voice-and-tone: build your voice profile from five things you wrote" if there is no `memory/voice/voice-profile.md`. Else "/pitch for <first company>: start the page".
 - **Day 6:** "/voice-and-tone post about one ledger entry, then /story-miner gate".
 - **Day 7:** "/today week, then /launch refresh. Decide the second company."
 
-Under every day, unless the search is quiet, add: `- [ ] Comment on 2 posts from your list`. If scout is installed, add to every day: `- [ ] scout`.
+Under every day, unless the search is quiet, add `- [ ] Comment on 2 posts from your list`, but only if `memory/voice/comment-list.md` names at least one person. If it does not, add to Day 2 only: `- [ ] Name 5 people whose posts you will comment on`, and add the comment line from Day 3 on. If scout is installed, add to every day: `- [ ] scout`.
 
 Do not add tasks that are not on this list. A week that can be done beats a week that looks impressive.
 
@@ -2357,16 +2359,17 @@ Collect every item that applies, then order them: Tier 1 first, then Tier 2, the
 - **A likely next interview.** A debrief's next step with a time frame ("in about a week"): count it from the debrief's date as an `about` date. If that date is within the next 7 days and there is no prep sheet for that company's next round, move: `/prep <Company>, <the round the debrief names>`.
 - **Built or tailored, not sent.** A pitch page or a tailored resume for a role, and the newest line for that role says not sent or not applied, or there is no line at all. An applications.md line that names a built page is enough; the page folder may sit outside `memory/`. A tailored resume is `memory/resume/YYYY-MM-DD-<company>.md` (never `-rewrite`); find its role in the file's own heading or in `memory/postings/` with the same date and company. Move: "Send your <Company> application: <the files>. You send it yourself. Then tell /tailor or /pitch it is sent, so it is logged." Most recent first.
 - **A new role nobody acted on.** The newest brief marks a role NEW and applications.md has no line for that company and role. Move: `/tailor <posting link>`, then `/pitch` if they really want it. Name the company, the role, and the link from the brief.
-- **Someone is owed something.** A person whose `I owe:` is not `nothing`. Move: `/circle draft <name>`, with what is owed.
+- **A message drafted, not sent.** A person in the circle with a `Draft:` line. Move: "Send your message to <name>, or drop it. You drafted it on <date>. When it is out, tell /circle it is sent." Never suggest drafting again for someone who has a Draft line.
+- **Someone is owed something.** A person whose `I owe:` is not `nothing` and who has no `Draft:` line. Move: `/circle draft <name>`, with what is owed.
 - **An interview more than 3 days away with no prep.** Move: `/prep ...` as in Tier 1.
 
 **Tier 3: the routine.**
 - **No morning check yet.** Scout is installed and there is no brief dated today. Move: say `scout`. Never run it from here. If scout is not installed, skip this silently.
-- **Someone in the circle is due.** A `Next:` date today or earlier. Move: `/circle draft <name>`, the most overdue one, with the reason from `Next:`. If more than one is due and this item is shown, add after the shape: "Others are due too: /circle review." If the item is cut by the three-move limit, leave that line out too.
+- **Someone in the circle is due.** A `Next:` date today or earlier, and no `Draft:` line. Move: `/circle draft <name>`, the most overdue one, with the reason from `Next:`. If more than one is due and this item is shown, add after the shape: "Others are due too: /circle review." If the item is cut by the three-move limit, leave that line out too.
 - **Sent, then silence.** Newest line says applied or sent, more than 14 days ago, nothing since. This is a "Waiting on" line, not a move, unless the circle has someone at that company: then `/circle draft <name>` is a Tier 3 move.
 - **A debrief's next step.** A next step with a date or time frame that has passed and nothing since: a "Waiting on" line.
 
-**The week-one plan.** If `memory/week-one.md` has a section for today's date, its one real task (not the /today, scout or comment lines) is a Tier 2 item, worded as the plan words it, with "(your week-one plan)" after it. If a tier item already covers the same thing, show it once.
+**The week-one plan.** If `memory/week-one.md` has a section for today's date, its one real task (not the /today, scout or comment lines) is a Tier 2 item, worded as the plan words it, with "(your week-one plan)" after it. If a tier item already covers the same thing, show it once. If the plan was written today and its first day is tomorrow, add one line after the shape instead: "Week one starts tomorrow: <day 1's task>. First company: <name>."
 
 **The public routine never counts as urgent.** Only if the search is not quiet and voice-and-tone is installed, and only in "Also today" or under "Nothing urgent today", never as the first move. Never suggest installing it from here:
 - `memory/voice/comment-list.md` names at least one person: "Comment on two posts from your list: paste a post and type `/voice-and-tone comment`."
@@ -2482,7 +2485,7 @@ Skip any file that does not exist.
 ## The first run
 
 1. **The lane.** If `memory/voice/setup.md` or the profile names one, use it. If one of them already records "not chosen" or "not sure", do not ask again: write "lane: not chosen yet". Only if nothing is on file: "What is the one topic you want to be known for? One, not three." Write their answer to the top of the ledger. If they cannot pick, write "lane: not chosen yet" and go on; the lane decides what gets shaped, not what gets mined.
-2. **Private.** Confirm in one line what is already on file ("Nothing about <names from Not in public>. Anything else that must never appear in public?"). If nothing is on file, ask it. Record the answer at the top of the ledger.
+2. **Private.** If the profile (Not in public) or `memory/voice/setup.md` (off-limits) already answers it, do not ask: say in one line what is on file ("On file: nothing about <names>.") and go on. If nothing is on file, ask: "Is there any name or project that must never appear in public?" Record the answer at the top of the ledger.
 3. **Quiet search.** If the profile says the search is quiet, say once: "Your search is quiet, so we mine and keep the ledger private. Nothing gets shaped for posting until you say the search can be public."
 4. **Mine the resume first.** If `memory/resume/original.md` exists, every bullet is a compressed story. Do not mine its wording: ask what actually happened behind the two or three strongest bullets, one question at a time, and mine their answers. "Behind this line: what was the situation, what did you decide, what changed?" Skip any bullet whose story is already on file in their own words (in `memory/stories.md`, the audit probe answers, or `memory/facts.md`): mine those words instead of asking again.
 5. **The best source: their voice.** Ask for one voice note: "Record yourself for ten minutes talking about the hardest project you ever ran, then paste the transcript here. Your phone's voice memo app can transcribe it, or type it as you would say it." Talking beats writing: people tell stories out loud that they would never think to type. If they would rather talk here, let them type in chat as they would speak. Save their messages, exactly as typed, to `memory/sources/YYYY-MM-DD-voice-note.md`, and use that file as the source, so every entry can be checked later.
@@ -2650,10 +2653,10 @@ Nobody edits this file. The first time the kit runs, check `memory/voice/setup.m
 
 Open with one line that sets expectations, something like: "First time running Voice and Tone. A few quick questions, then I read your writing and show you how you sound." Then ask only what is still missing from `setup.md`, `memory/profile.md`, and `memory/facts.md`, one question per message, and wait for each answer:
 
-1. "What is the one topic you want to be known for?" If they name three, ask them to pick one for the next month. Do not pick for them. If they cannot pick, record all of them and "lane: not chosen yet", and ask again before the next post. This does not block drafting: each post stays on one of the topics they named. If a post sits between topics, name the closest one in the draft file.
+1. "What is the one topic you want to be known for?" Skip this if the `Lane:` line at the top of `memory/story-ledger.md` already names one: use it, and say so in one line. If they name three, ask them to pick one for the next month. Do not pick for them. If they cannot pick, record all of them and "lane: not chosen yet", and ask again before the next post. This does not block drafting: each post stays on one of the topics they named. If a post sits between topics, name the closest one in the draft file.
 2. "Who do you want to notice you? Name two real people who fit." Use those two as the definition of the audience. If they say "people in tech", ask once more for two names. If they still cannot name anyone, write "not answered" and move on. Audience helps; it does not block drafting.
 3. "What have you actually worked on in the last two weeks, paid or not?" If the answer is nothing, say so plainly and suggest they build or try something small first. Real past work in their samples and memory files is still fair material. Do not invent post ideas about work that did not happen.
-4. "Is there anything you must not write about in public? An employer, a client, a colleague, a project under NDA?" Always ask, even if memory has an answer; confirm it in one line. If two sources disagree (their notes say "never name my employer" but their website names it), say so in one line and follow the stricter rule until they answer.
+4. "Is there anything you must not write about in public? An employer, a client, a colleague, a project under NDA?" If `memory/profile.md` (Not in public) or `memory/story-ledger.md` (its Private line) already answers it, do not ask: say in one line what is on file ("On file: nothing about <names>. Tell me if that changed.") and go on. Ask only when no file answers it. If two sources disagree (their notes say "never name my employer" but their website names it), say so in one line and follow the stricter rule until they answer.
 5. "Where is your writing? A folder, some files, or paste it here." (Step 1 explains what counts.)
 6. "Did you write these yourself, or did AI help with any of them?" Ask this for every batch of samples.
 7. "Do you already have a voice guide or style notes?" If yes, read it. Rules in it about what not to name go straight into off-limits. Its descriptions of their voice are claims to check against the samples, not facts to copy.
@@ -2665,6 +2668,8 @@ Write the answers to `memory/voice/setup.md` as you go, so nothing is asked twic
 You cannot learn a voice from nothing. You need to read them.
 
 **A full profile needs both: at least 5 pieces, and at least about 1,000 words in total, by them, written or spoken.** A profile is THIN if it has fewer than 5 pieces OR fewer than about 1,000 words. Five pieces of 40 words each is THIN. Many people have far less. Below the full minimum, do not refuse. Count what they gave you, then offer one short way to add more, once:
+
+Before you count, look in `memory/sources/`: voice notes and typed "the way I would say it" answers saved there by the story-miner kit are their own spoken words and count as samples. Do not ask for a voice note they already gave.
 
 "You gave me <N> pieces, <W> words. I can build from that, but the profile will be thin. Want to add a little first? Either record a five minute voice note about your work and paste the transcript, or answer three short questions here, the way you would say it out loud."
 
@@ -3157,7 +3162,7 @@ Then one block per person, newest at the bottom:
 
 Field rules:
 
-- `Who`, `Cares about`, `Last touch`, `Next` are read by other Job OS commands (/start). Keep those four names exactly.
+- `Who`, `Cares about`, `Last touch`, `Next` are read by other kits (/today, /launch). Keep those four names exactly.
 - Write only what the user said. If they did not say it, the field says `unsure`. "Young daughter, age unsure" is right. A plausible guess is wrong.
 - `I owe`: small promises the user made. `nothing` when clear. Unkept small promises are the fastest way a relationship goes cold.
 - `Knows I am looking`: `yes`, `no`, or `unsure`. Only `yes` lets a draft mention the search. If `memory/profile.md` says the search is confidential, that means: never to anyone marked `no` or `unsure`. Someone marked `yes` already knows, so a draft to them may mention it when it fits. A recruiter who talked with the user about a role counts as `yes`.
@@ -3307,7 +3312,7 @@ Rules for every draft:
 
 Never send anything. Never offer to send. Never open an email client or a messaging app. The user sends from their own account.
 
-Do not log a touch when you draft. A draft is not a touch.
+Do not log a touch when you draft. A draft is not a touch. But do record that a draft exists, so nobody drafts the same message twice: add or replace one line in that person's block, `- Draft: YYYY-MM-DD, <what it offers, a few words>, not sent`. When they say it went out, log the touch and remove the Draft line. If a Draft line less than 14 days old is already there when they ask for a draft, show them that draft's line first and ask: "You drafted this on <date>. Send it, change it, or start again?"
 
 ## Log a touch
 
@@ -3438,7 +3443,7 @@ If it does not exist:
 
 1. Find the resume, in this order: a resume given after /prep, the resume file named in `memory/profile.md` (the fuller Job OS writes it; absent is normal for a kit-only install), `memory/resume/original.md` for facts, and the newest `memory/resume/YYYY-MM-DD-rewrite.md` for wording only. Take the name from the profile or the resume.
 2. If there is still no resume, ask for it, one line: "First time running prep. Give me your resume, a file path or pasted text. I read it once and keep it, so I never ask again." Then stop and wait. When a resume arrives and `memory/resume/original.md` does not exist yet, save an exact copy there: the pasted text, or the text taken from the PDF or DOCX, with the source file path on the first line. Never overwrite it.
-3. Ask one more question, always: "Is there anything from your work you cannot talk about in an interview? A client name, a secret project?" "No" is a fine answer.
+3. What they cannot talk about. If `memory/profile.md` (Not in public), `memory/story-ledger.md` (its Private line) or `memory/voice/setup.md` (off-limits) already answers it, do not ask: say in one line what is on file ("On file: nothing about <names>.") and go on. Only if no file answers it, ask: "Is there anything from your work you cannot talk about in an interview? A client name, a secret project?" "No" is a fine answer.
 4. Draft the story bank from the resume and profile. A story is one piece of real work with a situation, what the person did, and what happened. Take six to ten. For each, write:
    - **Name**: three to six words they will remember, for example "Loyalty relaunch".
    - **Source**: the resume line it comes from, quoted.
@@ -3458,11 +3463,11 @@ Read memory first. Ask only for what is missing, one question at a time, never a
 
 | Need | Look here first | If missing |
 |---|---|---|
-| Company and role | $ARGUMENTS, then `memory/applications.md` (if the argument is empty and exactly one application says "interview booked", use it) | Ask which interview this is, one line, and stop. |
-| The job posting | A path, URL or pasted text in the argument; a posting file already in the folder; the posting link in `memory/applications.md` | Ask for it. Work from the real text, never from the job title. If the posting is gone, say so and mark the posting section NO POSTING. Never imagine what it said. |
+| Company and role | $ARGUMENTS, then `memory/applications.md` (if the argument is empty and exactly one application says "interview booked", use it). If the argument names a company but no role, take the role from that company's entry in `memory/target-list.md` (its live posting or "Watch for" titles), then from the Roles line in `memory/profile.md`, and say which you used. | Ask which interview this is, one line, and stop. |
+| The job posting | A path, URL or pasted text in the argument; a posting file already in the folder (`memory/postings/`); the posting link in `memory/applications.md`; the posting link under that company in `memory/target-list.md` | Ask for it. Work from the real text, never from the job title. If the posting is gone, say so and mark the posting section NO POSTING. Never imagine what it said. |
 | Round type | The argument or conversation | Ask: "Which round is this, and who set it up?" The calendar invite title is not proof. |
 | Who is in the room | The argument or conversation | Ask for name and job title of everyone they know will be there, and a LinkedIn URL if they have one. If they do not know, give them the line to send the recruiter: "Could you tell me who I will be meeting and their roles, so I can prepare properly?" It is a normal question and recruiters answer it. Then build the sheet anyway: see "No name yet" below. |
-| Date, time, length, format | The argument or conversation | Ask once. If the interviewer is in another time zone, write the time in both zones. If it is not booked yet, write "not booked yet" and build the sheet: everything except timing still works. |
+| Date, time, length, format | The argument or conversation | If nothing says an interview is booked (no "interview booked" line, and they did not mention a date), do not ask: write "not booked yet" and build a practice sheet. Otherwise ask once. If the interviewer is in another time zone, write the time in both zones. If it is not booked yet, write "not booked yet" and build the sheet: everything except timing still works. |
 | Earlier rounds | `memory/prep/` and `memory/debriefs/` files for this company | If none, this is the first round. Say "first round" on the sheet. |
 | What they are worried about | Ask directly, once: "What part of this round worries you most?" | If they say nothing, still write the honest gap. Everyone has one. |
 

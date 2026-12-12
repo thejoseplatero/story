@@ -67,7 +67,7 @@ Open with one line that sets the expectation: "First time running Aim. A few sho
 11. **Already on your mind** (optional): "Any companies you already have in mind, or already applied to?" "None" is a fine answer.
 12. **Anything the profile left open.** If `memory/profile.md` marks something as unconfirmed (a title like CPO, a level, a city), ask it here, one question each. If they do not answer, record `NOT ANSWERED` and leave that title out of every role query.
 
-Turn the answers into the three lists and show them back in five lines before researching: Good at (skill phrases), Cares about (2 to 4 domain phrases, for example "loyalty and rewards" or "money tools for small shops"), Never (the hard nos), Salary floor, Role and level. Ask: "Is this right before I go look at the market?" Write these to the Profile block as soon as they confirm, so a stopped session never asks twice.
+Turn the answers into the three lists and show them back in five lines before researching: Good at (skill phrases), Cares about (2 to 4 domain phrases, for example "loyalty and rewards" or "money tools for small shops"), Never (the hard nos), Salary floor, Role and level. Ask: "Is this right before I go look at the market?" If every item came unchanged from `memory/profile.md` (the Setup kit already read it back to them), do not ask again: show it in one line ("Using your profile: <role>, <where>, <cares about>.") and start the research. Write these to the Profile block as soon as they confirm, so a stopped session never asks twice.
 
 ## The market: real research, right now
 
@@ -212,6 +212,6 @@ Plain language always. Short sentences. Common words. No em dashes anywhere: a p
 
 Two lines, no more. First: what changed, for example "8 companies, 3 with a matching role open today. The list is in memory/target-list.md and open in the browser." Then the next move, the first of these that applies:
 
-- If `.claude/commands/pitch.md` exists and a company has a live matching role (Market 5, or 4 at a level they agreed to): "There is a live role at <company>. Want me to run /pitch on it now?" If scout is also installed, add: "Scout starts watching the rest tomorrow morning."
+- If `.claude/skills/pitch/SKILL.md` exists and a company has a live matching role (Market 5, or 4 at a level they agreed to): "There is a live role at <company>. Want me to run /pitch on it now?" If scout is also installed, add: "Scout starts watching the rest tomorrow morning."
 - If `.claude/agents/scout.md` or `.claude/commands/scout.md` exists: "Run scout tomorrow morning. It checks every company on this list for news and new matching roles."
 - If neither is installed: "Run /aim again in four weeks, or sooner if something changes. Check the careers links above once a week until then."

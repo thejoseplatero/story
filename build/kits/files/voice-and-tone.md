@@ -75,10 +75,10 @@ Nobody edits this file. The first time the kit runs, check `memory/voice/setup.m
 
 Open with one line that sets expectations, something like: "First time running Voice and Tone. A few quick questions, then I read your writing and show you how you sound." Then ask only what is still missing from `setup.md`, `memory/profile.md`, and `memory/facts.md`, one question per message, and wait for each answer:
 
-1. "What is the one topic you want to be known for?" If they name three, ask them to pick one for the next month. Do not pick for them. If they cannot pick, record all of them and "lane: not chosen yet", and ask again before the next post. This does not block drafting: each post stays on one of the topics they named. If a post sits between topics, name the closest one in the draft file.
+1. "What is the one topic you want to be known for?" Skip this if the `Lane:` line at the top of `memory/story-ledger.md` already names one: use it, and say so in one line. If they name three, ask them to pick one for the next month. Do not pick for them. If they cannot pick, record all of them and "lane: not chosen yet", and ask again before the next post. This does not block drafting: each post stays on one of the topics they named. If a post sits between topics, name the closest one in the draft file.
 2. "Who do you want to notice you? Name two real people who fit." Use those two as the definition of the audience. If they say "people in tech", ask once more for two names. If they still cannot name anyone, write "not answered" and move on. Audience helps; it does not block drafting.
 3. "What have you actually worked on in the last two weeks, paid or not?" If the answer is nothing, say so plainly and suggest they build or try something small first. Real past work in their samples and memory files is still fair material. Do not invent post ideas about work that did not happen.
-4. "Is there anything you must not write about in public? An employer, a client, a colleague, a project under NDA?" Always ask, even if memory has an answer; confirm it in one line. If two sources disagree (their notes say "never name my employer" but their website names it), say so in one line and follow the stricter rule until they answer.
+4. "Is there anything you must not write about in public? An employer, a client, a colleague, a project under NDA?" If `memory/profile.md` (Not in public) or `memory/story-ledger.md` (its Private line) already answers it, do not ask: say in one line what is on file ("On file: nothing about <names>. Tell me if that changed.") and go on. Ask only when no file answers it. If two sources disagree (their notes say "never name my employer" but their website names it), say so in one line and follow the stricter rule until they answer.
 5. "Where is your writing? A folder, some files, or paste it here." (Step 1 explains what counts.)
 6. "Did you write these yourself, or did AI help with any of them?" Ask this for every batch of samples.
 7. "Do you already have a voice guide or style notes?" If yes, read it. Rules in it about what not to name go straight into off-limits. Its descriptions of their voice are claims to check against the samples, not facts to copy.
@@ -90,6 +90,8 @@ Write the answers to `memory/voice/setup.md` as you go, so nothing is asked twic
 You cannot learn a voice from nothing. You need to read them.
 
 **A full profile needs both: at least 5 pieces, and at least about 1,000 words in total, by them, written or spoken.** A profile is THIN if it has fewer than 5 pieces OR fewer than about 1,000 words. Five pieces of 40 words each is THIN. Many people have far less. Below the full minimum, do not refuse. Count what they gave you, then offer one short way to add more, once:
+
+Before you count, look in `memory/sources/`: voice notes and typed "the way I would say it" answers saved there by the story-miner kit are their own spoken words and count as samples. Do not ask for a voice note they already gave.
 
 "You gave me <N> pieces, <W> words. I can build from that, but the profile will be thin. Want to add a little first? Either record a five minute voice note about your work and paste the transcript, or answer three short questions here, the way you would say it out loud."
 

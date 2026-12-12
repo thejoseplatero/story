@@ -88,7 +88,7 @@ Then one block per person, newest at the bottom:
 
 Field rules:
 
-- `Who`, `Cares about`, `Last touch`, `Next` are read by other Job OS commands (/start). Keep those four names exactly.
+- `Who`, `Cares about`, `Last touch`, `Next` are read by other kits (/today, /launch). Keep those four names exactly.
 - Write only what the user said. If they did not say it, the field says `unsure`. "Young daughter, age unsure" is right. A plausible guess is wrong.
 - `I owe`: small promises the user made. `nothing` when clear. Unkept small promises are the fastest way a relationship goes cold.
 - `Knows I am looking`: `yes`, `no`, or `unsure`. Only `yes` lets a draft mention the search. If `memory/profile.md` says the search is confidential, that means: never to anyone marked `no` or `unsure`. Someone marked `yes` already knows, so a draft to them may mention it when it fits. A recruiter who talked with the user about a role counts as `yes`.
@@ -238,7 +238,7 @@ Rules for every draft:
 
 Never send anything. Never offer to send. Never open an email client or a messaging app. The user sends from their own account.
 
-Do not log a touch when you draft. A draft is not a touch.
+Do not log a touch when you draft. A draft is not a touch. But do record that a draft exists, so nobody drafts the same message twice: add or replace one line in that person's block, `- Draft: YYYY-MM-DD, <what it offers, a few words>, not sent`. When they say it went out, log the touch and remove the Draft line. If a Draft line less than 14 days old is already there when they ask for a draft, show them that draft's line first and ask: "You drafted this on <date>. Send it, change it, or start again?"
 
 ## Log a touch
 
