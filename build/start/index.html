@@ -149,8 +149,9 @@
       <li><b>Move it into your folder.</b> Drag it from Downloads into <code>my-job-search</code>.</li>
       <li><b>In Claude, type</b> <code>install job-os.md</code> and press Enter.</li>
       <li><b>Claude asks to run one command</b> that copies the kits into your folder. Read what it says, then allow it.</li>
-      <li><b>It says "Installed: all seventeen kits."</b> Type <code>/</code> to see them. If they do not show, type <code>/reload-skills</code>, or close Claude and open the same folder again.</li>
+      <li><b>It says "Installed: all seventeen kits, plus /guide."</b> Type <code>/</code> to see them. If they do not show, type <code>/reload-skills</code>, or close Claude and open the same folder again.</li>
       <li><b>Start with</b> <code>/setup</code> and the name of your resume file, for example <code>/setup resume.pdf</code></li>
+      <li><b>Lost at any point?</b> Type <code>/guide</code>. It shows where you are and the one thing to type next. Ask it anything: <code>/guide how do I add a company</code>.</li>
     </ol>
   </div>
   <p class="note" style="margin-top:14px;"><b>That is the only download.</b> It holds every kit below. <b>All of it lives in one folder:</b> the kits share what they learn through a <code>memory/</code> folder inside it. If you open a different folder, the kits are not there and they know nothing about you.</p>
@@ -403,6 +404,16 @@ For a contract question, pay a lawyer for an hour.</pre></details>
     </div>
   </div>
 
+  <h2>Make your plan last</h2>
+  <div class="box"><ul>
+    <li><b>Use Sonnet.</b> It costs less than Opus and runs every kit well. Terminal: type <code>/model sonnet</code>. Desktop app: pick Sonnet in the model picker next to the prompt box.</li>
+    <li><b>Type <code>/clear</code> before every new kit.</b> A long chat is re-sent with every message. Your files stay.</li>
+    <li><b>Short answers. One kit at a time.</b> Never paste your resume twice: it is saved.</li>
+    <li><b>Research kits cost the most</b> (<code>/aim</code>, <code>/scout</code>, <code>/prep</code>). Run them once.</li>
+    <li><b>See what is left:</b> <code>/usage</code> in the terminal, or the usage ring next to the prompt box in the desktop app.</li>
+    <li><b>Slow typist?</b> Talk instead: Fn twice on Mac, Windows key + H on Windows. <code>/guide typing</code> has more.</li>
+  </ul></div>
+
   <h2>When something breaks</h2>
   <div class="box"><ul>
     <li>Paste the error into Claude and say: <b>fix it</b>. That is not a joke. That is how this whole way of working goes.</li>
@@ -410,7 +421,7 @@ For a contract question, pay a lawyer for an hour.</pre></details>
     <li>Want something gone? Say "delete it". Every file is yours, in <b>memory/</b>.</li>
     <li><b>A kit "knows nothing" about you?</b> You are in a different folder. Close it and open <code>my-job-search</code> again.</li>
     <li><b>Typing <code>/</code> does not show the kits?</b> Type <code>/reload-skills</code>, or close Claude and open the same folder again. Still missing: type <code>install job-os.md</code> again.</li>
-    <li><b>"Usage limit reached"?</b> Your plan's limit resets after a few hours. Everything is saved in your folder; pick up where you stopped.</li>
+    <li><b>"Usage limit reached"?</b> It resets within 5 hours and says when. Everything is saved in your folder; pick up where you stopped.</li>
   </ul></div>
 
   <p class="note">Claude can get facts wrong, confidently. Every kit tells you where to check its work. Do that part. It is the difference between a system and a mess. More detail on every kit: <a href="/build/kits/">joseplatero.com/build/kits</a>.</p>

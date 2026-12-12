@@ -7,7 +7,7 @@ const DIR = 'build/kits/files';
 const MARK = 'KIT CONTENT BELOW THIS LINE -->';
 // Run order, the same as the start page.
 const KITS = ['setup', 'aim', 'scout', 'audit', 'rewrite', 'tailor', 'pitch', 'resume-formats',
-  'launch', 'today', 'story-miner', 'brand', 'voice-and-tone', 'teaser-video', 'circle', 'prep', 'offer'];
+  'launch', 'today', 'story-miner', 'brand', 'voice-and-tone', 'teaser-video', 'circle', 'prep', 'offer', 'guide'];
 
 function entries() {
   const out = [];
@@ -36,8 +36,12 @@ export function buildBundle() {
   const paths = list.map(([p]) => `   ${p}`).join('\n');
   const head = `<!-- INSTALL INSTRUCTIONS FOR CLAUDE
 The person giving you this file wants the whole job-search system installed:
-all seventeen Build with Jose kits at once. Do it for them, do not make them
-create files by hand.
+all seventeen Build with Jose kits at once, plus /guide, the help command. Do it
+for them, do not make them create files by hand.
+
+Read only this comment, up to the KIT CONTENT line. Do not read the rest of this
+file: it is long, and reading it uses up the person's plan for nothing. The
+shell command below copies it without you reading it.
 
 1. Use the folder you are open in. If it looks like a system folder or home
    directory, ask once for where their job-search folder should live, create it,
@@ -61,8 +65,9 @@ create files by hand.
 3. Check: these ${list.length} files exist and none is empty:
 ${paths}
    If any is missing or empty, fix it before you confirm.
-4. Confirm in one line: "Installed: all seventeen kits." Then tell them the one
-   thing to try first: /setup and give it your resume file. If the new commands
+4. Confirm in one line: "Installed: all seventeen kits, plus /guide." Then say,
+   exactly: "Type /guide any time you are lost. Start with /setup and give it your
+   resume file." If the new commands
    do not show when they type /, tell them to type /reload-skills, or close this
    session and start a new one in the same folder. They can delete job-os.md
    now; the kits are installed.

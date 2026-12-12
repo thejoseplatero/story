@@ -201,9 +201,9 @@ slide('ink', f'''{blk('10:15', 'Welcome')}
       <div class="pop"><span class="num">02</span><div><b>Done today means started.</b><small>Every kit picks up where you left off. Nobody is behind.</small></div></div>
       <div class="pop"><span class="num">03</span><div><b>Today builds the system. The job comes from running it.</b><small>I will always be honest about that.</small></div></div>
       <div class="pop"><span class="num">04</span><div><b>Visas and immigration are not my area.</b><small>Ask a licensed professional. I will not pretend.</small></div></div>
-      <div class="pop"><span class="num">05</span><div><b>New block, new chat: type <span class="mono">/clear</span>.</b><small>Your work is saved in your folder, not in the chat. Short answers are fine. Hit a usage limit? Pair up, and pick it up tonight.</small></div></div>
+      <div class="pop"><span class="num">05</span><div><b>Sonnet, and <span class="mono">/clear</span> every block.</b><small>Type <span class="mono">/model sonnet</span> now: it makes your plan last. Your work is saved in your folder, not the chat. Lost? <span class="mono">/guide</span>. Hit a limit? Pair up.</small></div></div>
     </div>
-  </div>''', 'Read them, do not explain them. The honesty line early means nobody feels sold to. /clear at each block keeps Claude fast and saves their usage; the kits read everything from the folder. Answers can be short, dictated, or in their first language.')
+  </div>''', 'Read them, do not explain them. The honesty line early means nobody feels sold to. Have everyone type /model sonnet right now (desktop: model picker by the prompt box); on the $20 plan the default is Opus, which burns the limit faster. /clear at each block keeps Claude fast and saves their usage; /guide answers what do I type; the kits read everything from the folder. Answers can be short, dictated, or in their first language.')
 
 slide('paper', f'''{blk('10:15', 'Welcome')}
   <div class="pad">
